@@ -1,0 +1,13 @@
+#!/bin/sh
+# Refuses a commit message that credits an AI assistant: a co-author line
+# that names one, or a "generated with" line (docs/WORKFLOW.md, "Commit
+# messages"). Enable with: git config core.hooksPath .githooks
+tools='claude|anthropic|copilot|chatgpt|openai|gemini|cursor|codex'
+grep -Eiq "^(co-authored-by:.*($tools)|[^[:alnum:]]*generated (with|by) \[?($tools))" "$1"
+case $? in
+  0) echo "commit-msg: remove the AI co-author or \"generated with\" line from the message." >&2
+     exit 1 ;;
+  1) exit 0 ;;
+  *) echo "commit-msg: could not read the message; refusing the commit." >&2
+     exit 1 ;;
+esac

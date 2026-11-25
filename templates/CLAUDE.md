@@ -35,7 +35,7 @@ the spec. Use the architect agent to draft spec and stack options.
 - `docs/STATUS.md`: what each epic delivered and the gaps it left,
   written by each epic's fold task.
 - `docs/WORKFLOW.md`: local development, branching, epic plans, code
-  style, pull requests, checks, and secret scanning.
+  style, commit messages, pull requests, checks, and secret scanning.
 - `docs/adr/`: decision records, one for any choice a reader asks "why"
   of. Copy `docs/adr/0000-template.md`.
 - GitHub issues (labels `enhancement` and `bug`): wanted work that is not

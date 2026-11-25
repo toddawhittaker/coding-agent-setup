@@ -62,12 +62,20 @@ off the verify hook for one agent, tell the orchestrator not to use that
 agent; do not edit the shared agent file, because the next sync replaces
 it.
 
-## The git hook
+## The git hooks
 
-`.githooks/pre-commit` is a git hook, not a Claude Code hook. It runs
-gitleaks on staged changes and refuses a commit that contains something
-shaped like a password or key. Enable it once per clone with
+These are git hooks, not Claude Code hooks: git runs them when you
+commit. Enable them once per clone with
 `git config core.hooksPath .githooks`.
+
+| Hook | What it does |
+|---|---|
+| `pre-commit` | Runs gitleaks on staged changes and refuses a commit that contains something shaped like a password or key |
+| `commit-msg` | Refuses a commit message that credits an AI assistant with a co-author or "generated with" line |
+
+The starter `.claude/settings.json` also sets `attribution` to empty, so
+Claude Code does not add such a line itself. The hook is there for the
+message an agent writes by hand.
 
 ## Output styles
 

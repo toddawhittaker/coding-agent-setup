@@ -105,10 +105,19 @@ conflicts. It reruns `make verify` up to twice when a failure looks like a
 flake, and escalates anything else. It never edits code to make a check
 pass.
 
+## Commit messages
+
+Write a commit message in plain English: what changed and why, in
+complete sentences. A commit message credits no AI assistant: no
+co-author line that names one and no "generated with" line. The person
+who commits owns the change, whatever helped write it. The `commit-msg`
+hook in `.githooks/` refuses a message that has such a line, and
+`.claude/settings.json` stops Claude Code adding its own.
+
 ## Secret scanning
 
 A pre-commit hook runs gitleaks on staged changes, so a password or key
-is caught before it reaches Git history. Enable it once per clone:
+is caught before it reaches Git history. Enable the hooks once per clone:
 
 ```sh
 git config core.hooksPath .githooks

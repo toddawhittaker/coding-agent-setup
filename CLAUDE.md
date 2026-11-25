@@ -77,6 +77,9 @@ work is done. Task status never goes in memory.
 - Do not run `scripts/sync.sh` against a project unless the user names
   it. It replaces files there.
 - Commit and push only when asked. Never `git add -A`; stage paths
-  explicitly.
+  explicitly. A commit message credits no AI assistant.
+- Enable the git hooks once per clone, so this repository checks itself
+  with the hooks it gives to projects:
+  `git config core.hooksPath templates/.githooks`.
 - Other people pull from `main`, so it must always work. Larger changes
   go on a branch and reach `main` by pull request.

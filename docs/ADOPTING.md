@@ -27,7 +27,7 @@ The script prints each file it adds. Then, in the project:
 1. Read the changes with `git status` and commit them.
 2. Open `CLAUDE.md` and fill in the parts in angle brackets. Do the same
    in `docs/WORKFLOW.md`.
-3. Turn on the pre-commit hook: `git config core.hooksPath .githooks`.
+3. Turn on the git hooks: `git config core.hooksPath .githooks`.
 4. Start `claude` in the project and write `docs/VISION.md` with it, then
    the spec, then the stack. The starter `CLAUDE.md` gives the order.
 5. When the stack is chosen, add a `verify` target to the project's
@@ -41,7 +41,7 @@ The script prints each file it adds. Then, in the project:
 | Kind | Files | On each sync |
 |---|---|---|
 | Shared | `.claude/agents/`, `.claude/skills/`, `.claude/hooks/`, `.claude/output-styles/` | Replaced with the copy from here |
-| Starter | `CLAUDE.md`, `.claude/settings.json`, `docs/WORKFLOW.md`, `docs/adr/0000-template.md`, `.githooks/pre-commit` | Written only if missing. After that they are the project's |
+| Starter | `CLAUDE.md`, `.claude/settings.json`, `docs/WORKFLOW.md`, `docs/adr/0000-template.md`, `.githooks/pre-commit`, `.githooks/commit-msg` | Written only if missing. After that they are the project's |
 
 It also adds three lines to `.gitignore` (Claude Code's two local files
 and `HANDOFF.md`), and writes the version it copied to
