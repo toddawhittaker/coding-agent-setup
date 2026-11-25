@@ -30,6 +30,12 @@ A feature moves through the team like this:
 
 The `epic-run` skill is the step-by-step version of this list.
 
+The `refactor-audit` skill is for improving code that already works. It
+has architect audit each area, sorts what comes back into refactorings,
+defects and matters of taste, ranks the refactorings, and runs the
+approved ones through `epic-run` as a batch of fixes. A refactoring
+never changes behaviour; a defect it uncovers becomes its own task.
+
 ## Keeping your place
 
 Long work outlives one session. The orchestrator keeps a file,

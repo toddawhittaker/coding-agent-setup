@@ -1,0 +1,100 @@
+---
+name: refactor-audit
+description: Use when the user asks to audit the code's quality, clean up or refactor the codebase or one area of it, or pay down technical debt, with no single change already named. Finds and ranks the problems, then fixes the approved ones as a fix batch without changing behaviour.
+---
+
+# Auditing and refactoring a codebase
+
+A refactoring changes how the code is built and leaves what it does
+alone. This skill finds the problems worth fixing, ranks them, and hands
+the approved ones to the `epic-run` skill as a batch of fixes. The main
+session orchestrates; agents read and edit (CLAUDE.md, "How work gets
+done here").
+
+The model already knows what bad code looks like. The rules below are the
+ones that go against habit, so follow them exactly.
+
+## Steps
+
+1. **Baseline.** Write down the commit you start from. Run `make verify`
+   and record every failure as one that was there before. Leave changes
+   already in the working tree alone.
+2. **Map.** Read CLAUDE.md, docs/SPEC.md and docs/STACK.md. Run Explore
+   to list the areas of the code (a module, a layer, a feature folder),
+   their sizes, and which have tests. If the user named one area, audit
+   only that.
+3. **Audit each area.** Give each area to architect as a whole-system
+   review, several in parallel. Ask it to cover, beyond structure:
+   - code that is hard to read or does too many jobs;
+   - the same rule written in more than one place;
+   - state kept twice, hidden changes to shared data, loose types;
+   - errors that are swallowed or hidden by a fallback value;
+   - dead code and workarounds whose cause is gone;
+   - waste that can be shown, not guessed;
+   - behaviour that no test would notice breaking.
+
+   Give security-reviewer any area that takes input from outside.
+4. **Sort the findings** into three piles:
+   - **Refactorings**: the behaviour is right and the build of it is
+     poor. These become tasks.
+   - **Defects**: the behaviour is wrong. Fixing one changes behaviour,
+     so it is never folded into a refactoring. It becomes its own task
+     that starts with a failing test, or a GitHub issue.
+   - **Preferences**: a matter of taste, or a finding with no simpler
+     shape named. Drop these.
+5. **Rank the refactorings.** Put first what makes wrong behaviour
+   likely, what stands in the way of the next epics in SPEC.md, and what
+   sits in code that changes often. Put last what is risky to change and
+   rarely touched. Cut the list where the value stops paying for the
+   risk; say what you cut.
+6. **Plan and stop.** Write the ranked list as the plan of a fix batch
+   and follow `epic-run` from its step 1. Its approval stop is the one
+   stop: show each task with the problem, the files, the simpler shape,
+   and what proves the behaviour did not change.
+7. **Run the batch** with `epic-run`, adding the refactoring rules below
+   to its shared rules file.
+8. **Report.** In the epic pull request: each problem fixed and why the
+   new shape is simpler, the checks run with their results, failures that
+   were there before, and anything that could not be checked. File what
+   was left undone as GitHub issues, defects marked apart from debt.
+
+## Refactoring rules for task agents
+
+Add these to the shared rules file for the batch:
+
+```markdown
+- This task changes how the code is built, not what it does. These stay
+  exactly as they are: public interfaces and HTTP APIs, database schemas,
+  file and storage formats, URLs, error messages a caller could depend
+  on, and anything a user sees.
+- Pin the behaviour first. Before restructuring code that no test would
+  notice breaking, add tests that pass on the code as it is now. Commit
+  them alone, then refactor.
+- Never weaken, skip or delete a test to get a pass. A test that fails
+  after your change means the change is wrong. A test may change only
+  when it tested how the code was built, and the report names each one.
+- If you find wrong behaviour, leave it as it is and report it. Do not
+  fix it here.
+- Similar code is not always the same rule. Join two pieces only when a
+  change to one would always have to be made to the other.
+- Delete code only when you can show nothing reaches it. A search that
+  finds no caller is not enough where code is loaded by name, by
+  configuration, or by a framework.
+- Touch only what the task names. No renaming, moving or reformatting of
+  code you are not fixing.
+- If the simpler shape turns out to need a change to anything in the
+  first rule, or a product decision, stop that part, report it, and
+  finish the rest.
+```
+
+## Gotchas
+
+- A task that pins behaviour and the task that then restructures the same
+  code overlap in files. Chain them: tester first, then builder from
+  tester's head.
+- An audit of a large repository returns more than one batch can hold.
+  Run the top of the list and leave the rest as issues, rather than
+  growing the batch.
+- A refactoring that makes a measured number better (fewer lines, a
+  lower complexity score) and the code harder to read is not an
+  improvement. Judge by whether the next change is easier.

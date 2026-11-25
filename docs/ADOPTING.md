@@ -38,6 +38,8 @@ The script prints each file it adds. Then, in the project:
 
 ## What the script copies
 
+7. To clean up code that already works, ask Claude to "audit the code
+   quality", and it follows the `refactor-audit` skill.
 | Kind | Files | On each sync |
 |---|---|---|
 | Shared | `.claude/agents/`, `.claude/skills/`, `.claude/hooks/`, `.claude/output-styles/` | Replaced with the copy from here |
