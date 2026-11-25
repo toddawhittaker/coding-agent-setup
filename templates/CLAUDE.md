@@ -54,7 +54,7 @@ drafting the vision, spec and stack with the user. Agents live in
 
 | Agent | Use for |
 |---|---|
-| explorer | Finding where things are. Cheap. Feed its report to other agents. |
+| Explore | Finding where things are, on the smallest model. Run it first and feed its paths to other agents. |
 | architect | Read-only design before a feature epic's plan, spec and stack options, and the review at each milestone gate. |
 | builder | Implementing a scoped change against a named SPEC.md section. |
 | tester | Designing tests that pin SPEC.md invariants, then running them. |
@@ -74,8 +74,10 @@ Orchestration rules:
 - Put each decision the user must make in AskUserQuestion, never as a
   question buried in a block of text. Give each a reasoned recommendation,
   listed first, and plausible alternatives with what each gains and costs.
-- Delegate to the cheapest agent that can do the job. Run explorer first
-  when a location is unknown and pass its paths on. When a builder or
+- Find before you delegate. When the files a task touches are not
+  already known, run Explore and put its paths in the prompt. An agent on
+  a large model that searches for itself pays large-model prices for it.
+- Delegate to the cheapest agent that can do the job. When a builder or
   tester prompt settles every choice, spawn it on Sonnet at high effort
   and tell it to stop and report any choice the prompt leaves open.
 - Run independent agents in parallel. Never let two agents edit the same

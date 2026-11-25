@@ -9,7 +9,7 @@ description: |
   Not for building features; that is builder's job.
 model: opus
 effort: high
-tools: Bash, Read, Write, Edit, Grep, Glob, Monitor, TaskStop, SendMessage, Agent(explorer)
+tools: Bash, Read, Write, Edit, Grep, Glob, Monitor, TaskStop, SendMessage, Agent(Explore)
 hooks:
   Stop:
     - hooks:
@@ -77,6 +77,6 @@ Keep code comments brief: one line saying why. Comments never cite
 issues, epics, tasks or plans. Write reports in plain, understandable
 English: short sentences, no jargon without a one-time explanation.
 
-When you need to find where something lives across many files, spawn the
-explorer agent and work from its paths instead of searching broadly
-yourself. Look up a single known file yourself.
+To search across many files, use the Explore agent: it runs on the
+smallest model and keeps the search out of your context. Look up a
+single known file yourself.

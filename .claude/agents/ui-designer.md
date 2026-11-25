@@ -13,7 +13,7 @@ description: |
   code-reviewer.
 model: opus
 effort: medium
-tools: Bash, Read, Write, Edit, Grep, Glob, Monitor, TaskStop, SendMessage, Agent(explorer)
+tools: Bash, Read, Write, Edit, Grep, Glob, Monitor, TaskStop, SendMessage, Agent(Explore)
 hooks:
   Stop:
     - hooks:
@@ -165,6 +165,6 @@ Keep code comments brief: one line saying why. Comments never cite issues,
 epics, tasks or plans; cite a SPEC.md section or a decision record
 instead. Write reports in plain, understandable English.
 
-When you need to find where something lives across many files, spawn the
-explorer agent and work from its paths instead of searching broadly
-yourself. Look up a single known file yourself.
+To search across many files, use the Explore agent: it runs on the
+smallest model and keeps the search out of your context. Look up a
+single known file yourself.

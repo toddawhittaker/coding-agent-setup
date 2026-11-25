@@ -13,7 +13,8 @@ you.
 
 A feature moves through the team like this:
 
-1. **explorer** finds where things are, cheaply, and hands paths on.
+1. **Explore** finds where things are, on the smallest model, and hands
+   paths on.
 2. **architect** designs where the new code goes and what each parallel
    task owns. It does not edit.
 3. **builder**, **tester** and **ui-designer** each take a task with its
@@ -45,11 +46,21 @@ Two rules keep this cheap and tidy:
   something lives. Task status in memory is loaded into every later
   session and is out of date by the next day.
 
+## Searching is the cheap agent's job
+
+Claude Code has a built-in search agent called Explore, and it runs on
+whatever model the session uses. The team's agent has the same name on
+purpose: it takes the built-in one's place, so every search that is
+handed off runs on the smallest model instead. Two habits make the most
+of it. The orchestrator runs Explore before it writes a prompt whose
+files it cannot name. And an agent that needs a sweep across many files
+hands that to Explore, and looks up a single known file itself.
+
 ## The agents
 
 | Agent | Job | Model, effort | Edits files |
 |---|---|---|---|
-| explorer | Finds files and lines; quotes, never judges | Haiku, low | No |
+| Explore | Finds files and lines; quotes, never judges | Haiku, low | No |
 | architect | Placement, reuse, task ownership, spec and stack options, milestone reviews | Opus, high | No |
 | builder | Implements one scoped change against a spec section | Opus, low | Yes |
 | tester | Decides what must be true and proves it with tests | Opus, low | Yes |

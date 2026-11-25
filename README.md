@@ -41,7 +41,7 @@ docs/              how it works
 
 | Agent | Job |
 |---|---|
-| explorer | Finds where things are, cheaply |
+| Explore | Finds where things are, on the smallest model |
 | architect | Designs before code is written; never edits |
 | builder | Implements one scoped change |
 | tester | Proves what must be true with tests |
