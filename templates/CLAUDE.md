@@ -28,7 +28,7 @@ The `project-setup` skill runs steps 1 to 3 in order, through the
 
 Open questions in the vision belong to the user: give two to four
 options with gains and costs, recommend one, and record the answer in
-the spec. Use the architect agent to draft spec and stack options.
+the spec. The `spec` and `stack` skills say when to use the architect.
 
 ## Where things are documented
 

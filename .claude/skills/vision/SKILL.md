@@ -35,19 +35,24 @@ wish that vanishes without a word looks like a wish that was ignored.
 
    Ask the first three in the first round, as far as the person's
    description has not already answered them. They have no right answer
-   you could know, so recommend nothing for them. Do recommend on
-   principles, limits and what the product will not do, and explain why:
-   a principle is only useful if it rules something out, and a short
-   list of things the product will not do saves more work than any
-   feature.
+   you could know, so recommend nothing for them. The limits are facts
+   about the person's situation, not choices: ask for them plainly,
+   offer the likely answers, and recommend nothing. Do recommend on
+   principles and on what the product will not do, and explain why: a
+   principle is only useful if it rules something out, and a short list
+   of things the product will not do saves more work than any feature.
+
+   Ask what the product is called. If it has no name yet, use a working
+   title and say that it is one.
 3. **Write** `docs/VISION.md` in the shape given in
    [VISION-FORMAT.md](./VISION-FORMAT.md), in the person's own words
    where they gave them. Keep it to one page. Put anything not yet
    decided under "Open questions"; never fill a gap with a guess.
-4. **Read it back.** Give a summary of five lines or fewer in the chat,
-   and name the one or two parts most worth reading in full. Then ask in
-   a dialog whether it says what they mean: yes, change a part, or talk
-   a part through again.
+4. **Read it back.** Give a summary of five lines or fewer in the chat.
+   Then ask in a dialog whether it says what they mean: yes, show me the
+   whole document here, change a part, or talk a part through again. Do
+   not send the person to open a file; show the text in the chat when
+   they ask for it.
 5. **Approve.** When they approve, set the status line to `approved` with
    today's date and commit the file the way docs/WORKFLOW.md, "Branches",
    says. Say in a sentence that the file is now saved in the project's
@@ -57,5 +62,7 @@ wish that vanishes without a word looks like a wish that was ignored.
 
 Ask only what the change needs, not the whole interview again. Edit that
 part, show only the changed part for approval, add `changed <date>` to
-the status line, and commit. If the change affects the spec or the
+the status line, and commit. When the person has just decided the change
+in a dialog, do not ask them to approve it again: make it and say in one
+line what changed. If the change affects the spec or the
 stack, say so and make the matching change there in the same way.

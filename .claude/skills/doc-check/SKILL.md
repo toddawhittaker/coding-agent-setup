@@ -47,13 +47,15 @@ It changes nothing itself.
    useful of the "worth knowing" group and offer the rest on request. If
    nothing is wrong, say so plainly.
 6. **Settle them.**
-   - Wording: list the fixes and ask once, in a dialog, whether to make
-     them all.
+   - Wording: say how many there are and give two or three as examples,
+     not the whole list. Ask once, in a dialog, whether to make them
+     all or to see the list first.
    - Needs a decision: ask each one as its own question, following the
      `interview` skill, four to a round at most.
    - Then make every change through the "Changing an approved ..."
-     section of the skill that owns the document. That path asks nothing
-     more than the change needs and shows only the changed part.
+     section of the skill that owns the document. The person has just
+     decided these, so do not ask them to approve the text again: make
+     the changes and say in a line or two what changed.
 7. **Check once more.** After the changes, read the changed sections and
    the sections that cite them, yourself, and confirm nothing new
    disagrees. Do not run the whole check again.

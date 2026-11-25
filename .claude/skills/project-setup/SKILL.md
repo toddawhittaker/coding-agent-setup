@@ -29,12 +29,12 @@ time.
 3. **Run the next skill.** Call the Skill tool with `vision`, `spec` or
    `stack`, whichever is next. That skill interviews the person, writes
    its document and gets it approved.
-4. **Stop between documents.** When a document is approved, ask in a
-   dialog whether to go on to the next one now or stop here. These
+4. **Stop between steps.** After each of the three documents is
+   approved, ask in a dialog whether to go on now or stop here. These
    documents need thought, and a break often improves the next one. If
    they stop, tell them how to come back: start Claude in this folder
    and say "set up the project", and it will carry on from the next
-   document.
+   step. Say roughly how long the next step takes.
 5. **Check.** When all three are approved, call the Skill tool with
    `doc-check` and settle what it finds that needs a decision.
 6. **Get the project ready to build.**
@@ -47,12 +47,16 @@ time.
    - Do not create the `Makefile` or a `verify` target. The first epic
      does, because a check that cannot pass yet would stop every agent
      that edits code.
-   - Building needs the project on GitHub, where each piece of work is
-     reviewed before it is accepted. If `git remote` shows none, explain
-     that in a sentence and ask in a dialog whether to create a private
-     repository now. Create it only on a yes.
-7. **Hand over.** Tell the person the project is ready for its first
-   build step, and that saying "run epic 1" starts it.
+   - Building needs a copy of the project on GitHub, a website that
+     keeps the project and its history and is where each piece of work
+     is checked before it is accepted. If `git remote` shows none, say
+     that in those words and ask in a dialog whether to create a private
+     copy now, under which account, or later. Create it only on a yes,
+     then put its address in `docs/WORKFLOW.md`.
+7. **Hand over.** If the project is on GitHub, tell the person it is
+   ready for its first build step and that saying "run epic 1" starts
+   it. If it is not, say that building cannot start until it is, say
+   what they need to do first, and write that in `HANDOFF.md`.
 
 Never write two documents in one step, and never start a document
 before the one before it is approved.

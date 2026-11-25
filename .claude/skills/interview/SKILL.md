@@ -115,7 +115,11 @@ needs no recommendation. Put "Yes" first.
   which one stands.
 - When the person says "I don't know" or "you choose", take your
   recommendation and record it as an assumption, so it is easy to find
-  and change later.
+  and change later. Where you recommended nothing, record an open
+  question.
+- Offer only options that fit what the person has already told you. An
+  option that ignores an earlier answer tells them you were not
+  listening.
 - When the person answers and also asks something, keep the answer. Do
   not ask the question again. Reply to what they asked in plain text
   before the next round, with one example. Ask again only if they did
@@ -125,8 +129,9 @@ needs no recommendation. Put "Yes" first.
   which step will settle it and write it down where that step will find
   it. Never let a question or a wish drop without a word.
 
-After each round, say in two or three sentences what was settled and
-roughly how many rounds are left. Do not repeat the whole history.
+After each round, reply to anything the person asked, then say in two or
+three sentences what was settled and roughly how many rounds are left.
+Do not repeat the whole history.
 
 ## For a fluent reader
 
@@ -148,7 +153,11 @@ Everything above holds, with these changes:
 ## Know when to stop
 
 Ask only what would change the document or the plan. A decision that can
-safely wait is written down as an open question, not asked now. Most
+safely wait is written down as an open question, not asked now. Where a
+sensible default exists and the person is unlikely to care, take it and
+list it as an assumption. People tire: by the fourth round they skim and
+pick whatever is marked recommended, and an answer given that way is not
+a decision. Most
 interviews need three to five rounds; more than that usually means the
 questions are too small, or are choices you should make yourself.
 

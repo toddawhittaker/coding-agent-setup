@@ -27,11 +27,12 @@ and offer the `spec` skill first.
    `interview`, for one round, and only for what step 1 left unsettled:
    - what they can pay each month, including nothing;
    - who looks after the product once it is built, and for how long;
-   - where the people who use it are, and where their data may be kept;
-   - which accounts with outside services they are willing to open.
+   - where the people who use it are, and where their data may be kept.
 
    Never ask about a language, a framework, a database or any other
-   tool.
+   tool. A tool the person has asked for by name, without being able to
+   judge it, is an idea to weigh, not a requirement: use it only if it
+   is what you would have recommended anyway, and say which it was.
 3. **Draft one stack.** Give the architect agent the documents and the
    answers, and ask for one recommended stack, with the options it
    turned down for each choice. Ask it to check anything that changes
@@ -48,26 +49,34 @@ and offer the `spec` skill first.
    - take more care over choices that are hard to change later, such as
      where data is kept, than over ones that are easy;
    - choose nothing the person must program or operate by hand beyond
-     what they agreed to in step 2.
+     what they agreed to in step 2;
+   - a budget of nothing does not outrank the other rules. If the free
+     route needs several accounts or regular upkeep by hand, draft the
+     cheapest route that avoids them as well, so the person can choose.
 4. **Ask only about consequences.** If the draft leaves a real choice
    between things the person would live with differently, ask it in
-   those terms, with the current figures: "Free, and the first visitor
-   each morning waits half a minute, or five dollars a month and it is
-   always ready." If there is no such choice, ask nothing.
+   those terms, with the current figures: "Free, with five accounts to
+   open and a monthly job to do by hand, or five dollars a month with
+   one account and nothing to do." Ask here, too, whether they will open
+   each outside account the draft needs, saying in a few words what each
+   service is for. If there is nothing to choose and no account to open,
+   ask nothing.
 5. **Write** `docs/STACK.md` in the shape given in
    [STACK-FORMAT.md](./STACK-FORMAT.md): what the person is agreeing to
    first, then each choice with a one-line plain reason and what was
    rejected, then the notes for the builders. It defines the `make`
    targets, above all `make verify`, the one command that runs the fast
    checks. Do not create the `Makefile`; the first epic does.
-6. **Present it.** In the chat, give the "What you are agreeing to"
-   section in full, then the choices as one line each. Answer here every
-   idea and open question that was left for the stack, by name. Then
-   teach the three rules that let someone judge a stack they could not
-   have chosen: are the tools common, are there few parts, and was the
-   most care taken over what is hardest to change. Ask in a dialog
-   whether they approve, want a choice explained, or want to change
-   something they are agreeing to.
+6. **Present it**, in fifteen lines or fewer. Give the "What you are
+   agreeing to" section. Answer every idea and open question that was
+   left for the stack, by name, each in a line: what was asked for,
+   whether it was chosen, and why. Do not list the tools; their names
+   mean nothing to this reader. Say instead, in three lines, how the
+   stack does against the three rules that let someone judge one they
+   could not have chosen: are the tools common, are there few parts, and
+   was the most care taken over what is hardest to change. Ask in a
+   dialog whether they approve, want to see the choices and reasons, or
+   want to change something they are agreeing to.
 7. **Approve.** Set the status line, commit the file the way
    docs/WORKFLOW.md, "Branches", says, and say that the next step is the
    `doc-check` skill, then building.
@@ -83,8 +92,8 @@ the person chooses the tools:
 - In step 4, call `interview` to decide each choice, in the order they
   depend on each other, each option with its pros and cons. Recommend
   one and say what tips it for this project.
-- Step 6 gives the choices as one line each and asks for approval. Skip
-  the three rules.
+- Step 6 gives the choices as one line each, with the tools named, and
+  asks for approval. Skip the three rules.
 
 The document keeps the same shape.
 
@@ -92,5 +101,7 @@ The document keeps the same shape.
 
 Ask only what the change needs, in terms of what the person will live
 with. Edit that part, show only the changed part for approval, add
-`changed <date>` to the status line, and commit. If the change affects
+`changed <date>` to the status line, and commit. When the person has just
+decided the change in a dialog, do not ask them to approve it again:
+make it and say in one line what changed. If the change affects
 the spec, say so and make the matching change there in the same way.
