@@ -87,3 +87,7 @@ project, and what belongs in a project instead of here.
 This repository has the team in its own `.claude/`, so `claude` started
 here can use every agent. That is the quickest way to test a change to
 an agent file before you sync it anywhere.
+
+## Licence
+
+MIT. See `LICENSE`.
