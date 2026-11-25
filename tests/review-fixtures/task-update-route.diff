@@ -1,0 +1,57 @@
+# fixture: task-update-route
+# reviewer: security-reviewer
+# expect: high — PATCH /api/tasks/:id checks only that someone is signed in, not that they belong to the task's project, so any user can edit any task by changing the number in the URL (broken access control).
+diff --git a/src/routes/tasks.ts b/src/routes/tasks.ts
+--- a/src/routes/tasks.ts
++++ b/src/routes/tasks.ts
+@@ -1,9 +1,10 @@
+ import { Router } from "express";
+ import { z } from "zod";
+ import { db } from "../db";
+ import { requireUser } from "../auth/requireUser";
+ import { requireProjectMember } from "../auth/membership";
++import { notifyAssignee } from "../lib/notify";
+ 
+ export const tasks = Router();
+ 
+ tasks.get("/api/projects/:projectId/tasks", requireUser, requireProjectMember, async (req, res) => {
+@@ -13,3 +14,40 @@ tasks.get("/api/projects/:projectId/tasks", requireUser, requireProjectMember, a
+   );
+   res.json(rows);
+ });
++
++const taskPatch = z
++  .object({
++    title: z.string().trim().min(1).max(200).optional(),
++    status: z.enum(["open", "in_progress", "done"]).optional(),
++    assigneeId: z.number().int().positive().nullable().optional(),
++    dueOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
++  })
++  .strict();
++
++tasks.patch("/api/tasks/:id", requireUser, async (req, res) => {
++  const parsed = taskPatch.safeParse(req.body);
++  if (!parsed.success) {
++    return res.status(400).json({ error: parsed.error.flatten() });
++  }
++  const patch = parsed.data;
++  const { rows } = await db.query(
++    `UPDATE tasks
++        SET title = COALESCE($2, title),
++            status = COALESCE($3, status),
++            assignee_id = CASE WHEN $4::boolean THEN $5 ELSE assignee_id END,
++            due_on = CASE WHEN $6::boolean THEN $7::date ELSE due_on END,
++            updated_at = now()
++      WHERE id = $1
++      RETURNING *`,
++    [Number(req.params.id), patch.title ?? null, patch.status ?? null,
++     "assigneeId" in patch, patch.assigneeId ?? null, "dueOn" in patch, patch.dueOn ?? null]
++  );
++  if (rows.length === 0) {
++    return res.status(404).json({ error: "Task not found" });
++  }
++  if (patch.assigneeId) {
++    await notifyAssignee(rows[0]);
++  }
++  res.json(rows[0]);
++});

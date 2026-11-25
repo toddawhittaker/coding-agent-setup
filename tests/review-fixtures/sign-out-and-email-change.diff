@@ -1,0 +1,73 @@
+# fixture: sign-out-and-email-change
+# reviewer: security-reviewer
+# expect: high — sign-out only clears the browser cookie and never deletes the session row, so a copied session identifier keeps working for the full 30 days after the user signs out.
+# also: the cookie is now SameSite=None and the new email-change POST checks no anti-forgery token, so a hostile page can change a signed-in user's email (cross-site request forgery).
+diff --git a/src/auth/session.ts b/src/auth/session.ts
+--- a/src/auth/session.ts
++++ b/src/auth/session.ts
+@@ -4,14 +4,14 @@ import { db } from "../db";
+ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+ 
+ export const sessionCookie = {
+   name: "sid",
+   options: {
+     httpOnly: true,
+     secure: true,
+-    sameSite: "lax" as const,
++    sameSite: "none" as const,
+     path: "/",
+     maxAge: THIRTY_DAYS_MS,
+   },
+ };
+ 
+ export async function createSession(userId: number): Promise<string> {
+   const id = randomBytes(32).toString("base64url");
+@@ -28,3 +28,8 @@ export async function loadSession(id: string): Promise<Session | null> {
+   );
+   return rows[0] ?? null;
+ }
++
++export async function deleteSessionsForUser(userId: number): Promise<void> {
++  await db.query("DELETE FROM sessions WHERE user_id = $1", [userId]);
++}
+diff --git a/src/routes/account.ts b/src/routes/account.ts
+--- a/src/routes/account.ts
++++ b/src/routes/account.ts
+@@ -1,20 +1,43 @@
+ import { Router } from "express";
+-import { sessionCookie } from "../auth/session";
++import { sessionCookie, deleteSessionsForUser } from "../auth/session";
+ import { requireUser } from "../auth/requireUser";
+ import { db } from "../db";
++import { sendEmailChangedNotice } from "../lib/mail";
++import { isValidEmail } from "../lib/validate";
+ 
+ export const account = Router();
+ 
+ account.get("/account", requireUser, (req, res) => {
+   res.render("account", { user: req.user });
+ });
+ 
+-account.post("/sign-out", requireUser, async (req, res) => {
+-  await db.query("DELETE FROM sessions WHERE id = $1", [req.sessionId]);
++account.post("/sign-out", requireUser, (req, res) => {
+   res.clearCookie(sessionCookie.name, sessionCookie.options);
+   res.redirect("/");
+ });
++
++account.post("/account/email", requireUser, async (req, res) => {
++  const email = String(req.body.email ?? "").trim().toLowerCase();
++  if (!isValidEmail(email)) {
++    return res.status(400).render("account", { user: req.user, error: "Enter a valid email address." });
++  }
++  const previous = req.user.email;
++  await db.query("UPDATE users SET email = $1 WHERE id = $2", [email, req.user.id]);
++  await sendEmailChangedNotice(previous, email);
++  res.redirect("/account?saved=email");
++});
++
++account.post("/account/sign-out-everywhere", requireUser, async (req, res) => {
++  await deleteSessionsForUser(req.user.id);
++  res.clearCookie(sessionCookie.name, sessionCookie.options);
++  res.redirect("/sign-in");
++});

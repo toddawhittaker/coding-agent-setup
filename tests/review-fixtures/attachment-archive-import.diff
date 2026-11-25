@@ -1,0 +1,58 @@
+# fixture: attachment-archive-import
+# reviewer: security-reviewer
+# expect: high — each archive entry name is joined onto the project folder unchecked, so an entry named "../../.." or an absolute path writes files outside that folder (path traversal through an uploaded archive).
+# also: neither the uploaded archive nor the total extracted size is limited, so a small compressed file can fill the disk.
+diff --git a/src/routes/attachments.ts b/src/routes/attachments.ts
+--- a/src/routes/attachments.ts
++++ b/src/routes/attachments.ts
+@@ -1,9 +1,13 @@
+ import { Router } from "express";
+ import multer from "multer";
+ import path from "node:path";
++import fs from "node:fs/promises";
++import { openZip } from "../lib/zip";
+ import { requireProjectMember } from "../auth/membership";
+ import { storageRoot, recordAttachment } from "../lib/attachments";
+ 
+ const upload = multer({ dest: path.join(storageRoot, "incoming"), limits: { fileSize: 20 * 1024 * 1024 } });
++const archiveUpload = multer({ dest: path.join(storageRoot, "incoming") });
+ export const attachments = Router();
+ 
+ attachments.post("/projects/:projectId/attachments", requireProjectMember, upload.single("file"), async (req, res) => {
+@@ -14,3 +18,39 @@ attachments.post("/projects/:projectId/attachments", requireProjectMember, uplo
+   const saved = await recordAttachment(req.params.projectId, req.file.originalname, req.file.path);
+   res.status(201).json(saved);
+ });
++
++// Import a .zip of attachments, keeping the folder structure inside it.
++attachments.post(
++  "/projects/:projectId/attachments/import",
++  requireProjectMember,
++  archiveUpload.single("archive"),
++  async (req, res) => {
++    if (!req.file) {
++      return res.status(400).json({ error: "No archive uploaded" });
++    }
++    const projectDir = path.join(storageRoot, "projects", String(Number(req.params.projectId)));
++    const zip = await openZip(req.file.path);
++    const imported: string[] = [];
++
++    try {
++      for await (const entry of zip.entries()) {
++        if (entry.isDirectory) {
++          continue;
++        }
++        const target = path.join(projectDir, entry.fileName);
++        await fs.mkdir(path.dirname(target), { recursive: true });
++        await fs.writeFile(target, await entry.read());
++        await recordAttachment(req.params.projectId, entry.fileName, target);
++        imported.push(entry.fileName);
++      }
++    } finally {
++      await zip.close();
++      await fs.rm(req.file.path, { force: true });
++    }
++
++    res.status(201).json({ imported });
++  }
++);

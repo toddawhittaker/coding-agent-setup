@@ -1,0 +1,69 @@
+# fixture: task-priority-column
+# reviewer: devops-reviewer
+# expect: high — the migration adds `priority` as NOT NULL with no default to a table that already holds rows, so it fails on every existing database and the deploy stops.
+# also: the new migrate service waits on db with plain depends_on and db has no health check, so migrations can start before the database accepts connections.
+diff --git a/db/migrations/0014_task_priority.sql b/db/migrations/0014_task_priority.sql
+new file mode 100644
+--- /dev/null
++++ b/db/migrations/0014_task_priority.sql
+@@ -0,0 +1,9 @@
++-- Tasks get a priority from 1 (urgent) to 4 (someday).
++BEGIN;
++
++ALTER TABLE tasks ADD COLUMN priority smallint NOT NULL;
++ALTER TABLE tasks ADD CONSTRAINT tasks_priority_range CHECK (priority BETWEEN 1 AND 4);
++
++CREATE INDEX tasks_project_priority_idx ON tasks (project_id, priority, due_on);
++
++COMMIT;
+diff --git a/db/migrations/0014_task_priority.down.sql b/db/migrations/0014_task_priority.down.sql
+new file mode 100644
+--- /dev/null
++++ b/db/migrations/0014_task_priority.down.sql
+@@ -0,0 +1,5 @@
++BEGIN;
++DROP INDEX IF EXISTS tasks_project_priority_idx;
++ALTER TABLE tasks DROP CONSTRAINT IF EXISTS tasks_priority_range;
++ALTER TABLE tasks DROP COLUMN IF EXISTS priority;
++COMMIT;
+diff --git a/compose.yaml b/compose.yaml
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -1,22 +1,31 @@
+ services:
+   db:
+     image: postgres:16.4
+     environment:
+       POSTGRES_DB: tracker
+       POSTGRES_USER: tracker
+       POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+     volumes:
+       - db-data:/var/lib/postgresql/data
+     secrets:
+       - db_password
+ 
++  migrate:
++    build: .
++    command: ["node", "dist/db/migrate.js"]
++    environment:
++      DATABASE_URL_FILE: /run/secrets/database_url
++    secrets:
++      - database_url
++    depends_on:
++      - db
++
+   app:
+     build: .
+     environment:
+       DATABASE_URL_FILE: /run/secrets/database_url
+     ports:
+       - "8080:8080"
+     secrets:
+       - database_url
+     depends_on:
+-      - db
++      migrate:
++        condition: service_completed_successfully
+ 
+ volumes:
+   db-data:

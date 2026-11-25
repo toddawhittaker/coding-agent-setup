@@ -1,0 +1,60 @@
+# fixture: nightly-backup
+# reviewer: devops-reviewer
+# expect: high — backup.sh has no `set -euo pipefail`, so when the database dump fails the pipeline still succeeds, an empty backup is uploaded as tonight's, and the prune step then deletes the older good backups.
+# also: the CI restore check ends in `|| true`, so the job stays green even when the backup cannot be restored.
+diff --git a/scripts/backup.sh b/scripts/backup.sh
+new file mode 100755
+--- /dev/null
++++ b/scripts/backup.sh
+@@ -0,0 +1,27 @@
++#!/usr/bin/env bash
++# Nightly database backup. Writes a compressed dump, uploads it to the
++# backup bucket, and keeps the last seven days locally.
++
++BACKUP_DIR="${BACKUP_DIR:-/var/backups/tracker}"
++STAMP="$(date -u +%Y-%m-%dT%H%M%SZ)"
++OUT="$BACKUP_DIR/tracker-$STAMP.sql.gz"
++
++mkdir -p "$BACKUP_DIR"
++
++echo "backup: dumping database to $OUT"
++pg_dump --no-owner --format=plain "$DATABASE_URL" | gzip -9 > "$OUT"
++
++echo "backup: uploading $(du -h "$OUT" | cut -f1)"
++curl --fail --silent --show-error \
++  --header "Authorization: Bearer $BACKUP_TOKEN" \
++  --upload-file "$OUT" \
++  "$BACKUP_BUCKET_URL/tracker-$STAMP.sql.gz"
++
++echo "backup: pruning local copies older than 7 days"
++find "$BACKUP_DIR" -name 'tracker-*.sql.gz' -mtime +7 -delete
++
++echo "backup: pruning remote copies older than 7 days"
++curl --fail --silent --show-error \
++  --header "Authorization: Bearer $BACKUP_TOKEN" \
++  --request POST "$BACKUP_BUCKET_URL/prune?prefix=tracker-&keep_days=7"
++
++echo "backup: done"
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -30,6 +30,22 @@ jobs:
+       - run: npm ci
+       - run: npm run lint
+       - run: npm test
++
++  backup-restore:
++    runs-on: ubuntu-24.04
++    services:
++      postgres:
++        image: postgres:16.4
++        env:
++          POSTGRES_PASSWORD: ci
++        ports: ["5432:5432"]
++        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
++    env:
++      DATABASE_URL: postgres://postgres:ci@localhost:5432/postgres
++    steps:
++      - uses: actions/checkout@v4.2.2
++      - run: npm ci && npm run db:migrate && npm run db:seed
++      - run: ./scripts/restore-check.sh || true

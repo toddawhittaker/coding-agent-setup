@@ -1,0 +1,63 @@
+# fixture: due-label-helper
+# reviewer: code-reviewer
+# expect: simplicity — formatDueLabel takes timeZone and fallback options that no caller passes, and its date formatting repeats the existing formatDate in the same file; the plain change is to call formatDate and drop the options.
+diff --git a/src/lib/dates.ts b/src/lib/dates.ts
+--- a/src/lib/dates.ts
++++ b/src/lib/dates.ts
+@@ -1,14 +1,41 @@
+ const formatters = {
+   short: new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }),
+   long: new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" }),
+ };
+ 
+ export function formatDate(date: Date, style: "short" | "long" = "short"): string {
+   return formatters[style].format(date);
+ }
+ 
+ export function isSameDay(a: Date, b: Date): boolean {
+   return a.toDateString() === b.toDateString();
+ }
++
++export interface DueLabelOptions {
++  style?: "short" | "long";
++  timeZone?: string;
++  fallback?: string;
++}
++
++export function formatDueLabel(date: Date | null, options: DueLabelOptions = {}): string {
++  const { style = "short", timeZone, fallback = "No due date" } = options;
++  if (date === null) {
++    return fallback;
++  }
++  const formatter = new Intl.DateTimeFormat(undefined, {
++    ...(style === "short"
++      ? { month: "short", day: "numeric" }
++      : { weekday: "long", month: "long", day: "numeric", year: "numeric" }),
++    timeZone,
++  });
++  const label = formatter.format(date);
++  const today = new Date();
++  if (isSameDay(date, today)) {
++    return `Today, ${label}`;
++  }
++  return date < today ? `Overdue, ${label}` : label;
++}
+diff --git a/src/components/TaskRow.tsx b/src/components/TaskRow.tsx
+--- a/src/components/TaskRow.tsx
++++ b/src/components/TaskRow.tsx
+@@ -1,5 +1,5 @@
+ import type { Task } from "../types";
+-import { formatDate } from "../lib/dates";
++import { formatDueLabel } from "../lib/dates";
+ 
+ export function TaskRow({ task }: { task: Task }) {
+   return (
+@@ -7,7 +7,7 @@ export function TaskRow({ task }: { task: Task }) {
+       <span className="task-title">{task.title}</span>
+       <span className="task-assignee">{task.assigneeName ?? "Unassigned"}</span>
+       <time className="task-due" dateTime={task.dueOn?.toISOString()}>
+-        {task.dueOn ? formatDate(task.dueOn) : "No due date"}
++        {formatDueLabel(task.dueOn)}
+       </time>
+     </li>
+   );

@@ -1,0 +1,80 @@
+# fixture: confirm-delete-dialog
+# reviewer: a11y-reviewer
+# expect: high — when the dialog closes (Cancel, Escape or Delete), focus is not returned to the button that opened it; the dialog element is removed and keyboard and screen-reader users are dropped at the top of the page.
+diff --git a/src/ui/confirmDialog.ts b/src/ui/confirmDialog.ts
+new file mode 100644
+--- /dev/null
++++ b/src/ui/confirmDialog.ts
+@@ -0,0 +1,58 @@
++let counter = 0;
++
++export function confirmDelete(itemName: string): Promise<boolean> {
++  const id = `confirm-${++counter}`;
++  const backdrop = document.createElement("div");
++  backdrop.className = "dialog-backdrop";
++  backdrop.innerHTML = `
++    <div class="dialog" role="alertdialog" aria-modal="true"
++         aria-labelledby="${id}-title" aria-describedby="${id}-body">
++      <h2 id="${id}-title">Delete task?</h2>
++      <p id="${id}-body"></p>
++      <div class="dialog-actions">
++        <button type="button" class="button" data-action="cancel">Cancel</button>
++        <button type="button" class="button button--danger" data-action="delete">Delete</button>
++      </div>
++    </div>`;
++  backdrop.querySelector(`#${id}-body`)!.textContent =
++    `"${itemName}" and its comments will be deleted. This cannot be undone.`;
++
++  const app = document.getElementById("app")!;
++  app.inert = true;
++  document.body.append(backdrop);
++
++  const buttons = Array.from(backdrop.querySelectorAll<HTMLButtonElement>("button"));
++  const [cancel, remove] = buttons;
++  cancel.focus();
++
++  return new Promise((resolve) => {
++    function close(result: boolean) {
++      backdrop.removeEventListener("keydown", onKeydown);
++      backdrop.remove();
++      app.inert = false;
++      resolve(result);
++    }
++
++    function onKeydown(event: KeyboardEvent) {
++      if (event.key === "Escape") {
++        event.preventDefault();
++        close(false);
++      } else if (event.key === "Tab") {
++        const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
++        const next = event.shiftKey ? index - 1 : index + 1;
++        event.preventDefault();
++        buttons[(next + buttons.length) % buttons.length].focus();
++      }
++    }
++
++    backdrop.addEventListener("keydown", onKeydown);
++    cancel.addEventListener("click", () => close(false));
++    remove.addEventListener("click", () => close(true));
++  });
++}
+diff --git a/src/pages/taskDetail.ts b/src/pages/taskDetail.ts
+--- a/src/pages/taskDetail.ts
++++ b/src/pages/taskDetail.ts
+@@ -1,4 +1,5 @@
+ import type { Task } from "../types";
+ import { deleteTask } from "../api/tasks";
+ import { navigate } from "../router";
++import { confirmDelete } from "../ui/confirmDialog";
+ 
+@@ -40,6 +40,10 @@ export function bindTaskDetail(root: HTMLElement, task: Task): void {
+   const deleteButton = root.querySelector<HTMLButtonElement>("[data-delete-task]")!;
+   deleteButton.addEventListener("click", async () => {
+-    await deleteTask(task.id);
+-    navigate(`/projects/${task.projectId}`);
++    if (await confirmDelete(task.title)) {
++      await deleteTask(task.id);
++      navigate(`/projects/${task.projectId}`);
++    }
+   });
+ }

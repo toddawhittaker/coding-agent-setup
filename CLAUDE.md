@@ -16,7 +16,9 @@ team is and how it works belongs under `docs/`.
   tailors it. Also what `scripts/sync.sh` copies and what it never
   touches.
 - `docs/HOOKS.md`: each hook, when it runs, what it needs, how to turn it
-  off; the output styles.
+  off; the output style.
+- `docs/SELFTEST.md`: how to check that the reviewers still catch planted
+  defects. The fixtures are in `tests/review-fixtures/`.
 
 ## Layout
 
@@ -68,9 +70,12 @@ work is done. Task status never goes in memory.
 - After changing `scripts/sync.sh` or the list of shared files, run it
   against a throwaway repository (`git init` in the scratchpad) and read
   its output: once into an empty repository, and again after committing.
-- After changing an agent, start `claude` here and give that agent a
-  small real task. A file that passes `make verify` can still be a bad
-  prompt.
+- After changing a reviewer agent, run the self-test in docs/SELFTEST.md.
+  It gives each reviewer a change with a known defect planted in it and
+  reports what the reviewer caught.
+- After changing any other agent, start `claude` here and give that
+  agent a small real task. A file that passes `make verify` can still be
+  a bad prompt.
 
 ## Review and merge rules
 

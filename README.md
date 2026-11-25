@@ -78,6 +78,8 @@ project, and what belongs in a project instead of here.
 - docs/TEAM.md: each agent, the flow of work, models and cost.
 - docs/HOOKS.md: each hook, what it needs, how to turn it off; output
   styles.
+- docs/SELFTEST.md: how to check the reviewers against changes with a
+  known defect planted in them.
 - CLAUDE.md: the rules for changing this repository itself.
 
 ## Trying an agent here

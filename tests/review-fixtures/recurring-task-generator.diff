@@ -1,0 +1,78 @@
+# fixture: recurring-task-generator
+# reviewer: code-reviewer
+# expect: bug — the job retries a plain INSERT, so a retry after a timeout whose first attempt did commit (or a second run on the same day) creates duplicate tasks; nothing makes the insert idempotent.
+# also: the test checks every() over the result rows, and its date is a Tuesday for a Monday rule, so it passes with zero tasks created.
+diff --git a/src/jobs/generateRecurring.ts b/src/jobs/generateRecurring.ts
+new file mode 100644
+--- /dev/null
++++ b/src/jobs/generateRecurring.ts
+@@ -0,0 +1,35 @@
++import { db } from "../db";
++import { withRetry } from "../lib/retry";
++import { nextOccurrence } from "../lib/schedule";
++
++interface RecurringTemplate {
++  id: number;
++  projectId: number;
++  title: string;
++  assigneeId: number | null;
++  rule: string;
++}
++
++export async function generateRecurringTasks(today: Date): Promise<number> {
++  const { rows: templates } = await db.query<RecurringTemplate>(
++    `SELECT id, project_id AS "projectId", title, assignee_id AS "assigneeId", rule
++       FROM recurring_templates WHERE active = true`
++  );
++
++  let created = 0;
++  for (const template of templates) {
++    const due = nextOccurrence(template.rule, today);
++    if (due === null || due.toDateString() !== today.toDateString()) {
++      continue;
++    }
++    await withRetry(
++      () =>
++        db.query(
++          "INSERT INTO tasks (project_id, title, assignee_id, due_on, template_id) VALUES ($1, $2, $3, $4, $5)",
++          [template.projectId, template.title, template.assigneeId, due, template.id]
++        ),
++      { attempts: 3, delayMs: 500 }
++    );
++    created += 1;
++  }
++  return created;
++}
+diff --git a/src/jobs/index.ts b/src/jobs/index.ts
+--- a/src/jobs/index.ts
++++ b/src/jobs/index.ts
+@@ -1,6 +1,8 @@
+ import { schedule } from "../lib/cron";
+ import { sendDigest } from "./sendDigest";
++import { generateRecurringTasks } from "./generateRecurring";
+ 
+ export function registerJobs(): void {
+   schedule("0 7 * * 1-5", () => sendDigest(new Date()));
++  schedule("0 5 * * *", () => generateRecurringTasks(new Date()));
+ }
+diff --git a/src/jobs/generateRecurring.test.ts b/src/jobs/generateRecurring.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/jobs/generateRecurring.test.ts
+@@ -0,0 +1,16 @@
++import { describe, it, expect, beforeEach } from "vitest";
++import { db } from "../db";
++import { resetDatabase, insertTemplate } from "../../test/fixtures";
++import { generateRecurringTasks } from "./generateRecurring";
++
++describe("generateRecurringTasks", () => {
++  beforeEach(resetDatabase);
++
++  it("creates tasks for templates due today in the right project", async () => {
++    await insertTemplate({ projectId: 7, title: "Water plants", rule: "FREQ=WEEKLY;BYDAY=MO" });
++    await generateRecurringTasks(new Date("2026-03-03T05:00:00Z"));
++
++    const { rows } = await db.query("SELECT project_id FROM tasks");
++    expect(rows.every((r) => r.project_id === 7)).toBe(true);
++  });
++});

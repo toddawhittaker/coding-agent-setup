@@ -1,0 +1,79 @@
+# fixture: task-row-quick-actions
+# reviewer: a11y-reviewer
+# expect: medium — the new quick-action buttons are 16 by 16 CSS pixels with 2 pixels between them, under the 24 by 24 minimum target size, so on a phone a thumb aimed at "Complete" can hit "Delete".
+# also: new rows slide and flash in with an animation that does not respect prefers-reduced-motion.
+diff --git a/src/components/TaskRow.tsx b/src/components/TaskRow.tsx
+--- a/src/components/TaskRow.tsx
++++ b/src/components/TaskRow.tsx
+@@ -1,15 +1,30 @@
+ import type { Task } from "../types";
+ import { formatDate } from "../lib/dates";
++import { CheckIcon, PencilIcon, TrashIcon } from "./icons";
+ 
+-export function TaskRow({ task }: { task: Task }) {
++interface TaskRowProps {
++  task: Task;
++  isNew: boolean;
++  onComplete: (id: number) => void;
++  onEdit: (id: number) => void;
++  onDelete: (id: number) => void;
++}
++
++export function TaskRow({ task, isNew, onComplete, onEdit, onDelete }: TaskRowProps) {
+   return (
+-    <li className="task-row">
++    <li className={isNew ? "task-row task-row--new" : "task-row"}>
+       <span className="task-title">{task.title}</span>
+       <span className="task-assignee">{task.assigneeName ?? "Unassigned"}</span>
+       <time className="task-due" dateTime={task.dueOn?.toISOString()}>
+         {task.dueOn ? formatDate(task.dueOn) : "No due date"}
+       </time>
++      <div className="task-actions">
++        <button type="button" aria-label={`Complete ${task.title}`} onClick={() => onComplete(task.id)}><CheckIcon aria-hidden="true" /></button>
++        <button type="button" aria-label={`Edit ${task.title}`} onClick={() => onEdit(task.id)}><PencilIcon aria-hidden="true" /></button>
++        <button type="button" aria-label={`Delete ${task.title}`} onClick={() => onDelete(task.id)}><TrashIcon aria-hidden="true" /></button>
++      </div>
+     </li>
+   );
+ }
+diff --git a/src/styles/tasks.css b/src/styles/tasks.css
+--- a/src/styles/tasks.css
++++ b/src/styles/tasks.css
+@@ -12,3 +12,37 @@
+   color: var(--text-muted);
+   font-size: 0.875rem;
+ }
++
++.task-actions {
++  display: flex;
++  gap: 2px;
++  margin-inline-start: auto;
++}
++
++.task-actions button {
++  inline-size: 16px;
++  block-size: 16px;
++  padding: 0;
++  border: none;
++  background: transparent;
++  color: var(--text-muted);
++  cursor: pointer;
++}
++
++.task-actions button:hover {
++  color: var(--text);
++}
++
++.task-actions button:focus-visible {
++  outline: 2px solid var(--focus-ring);
++  outline-offset: 2px;
++}
++
++.task-row--new {
++  animation: task-arrive 600ms ease-out;
++}
++
++@keyframes task-arrive {
++  from { transform: translateX(-40px); background-color: var(--highlight); }
++  to { transform: none; background-color: transparent; }
++}
