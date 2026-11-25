@@ -1,0 +1,81 @@
+# Hooks and output styles
+
+A hook is a script Claude Code runs at a fixed moment: when a session
+starts, when you send a prompt, when Claude finishes a turn. Claude does
+not choose to run it, so a hook is how you get behaviour that happens
+every time. The scripts are in `.claude/hooks/`. Session hooks are turned
+on in `.claude/settings.json`; the verify hook is turned on in the
+frontmatter of each agent that uses it.
+
+## The hooks
+
+| Script | Runs | What it does |
+|---|---|---|
+| `verify-on-stop.sh` | When builder, tester, debugger or ui-designer tries to finish | Runs `make verify` in the agent's folder. If it fails, the agent is sent back with the last 40 lines of output. Skips a project with no `verify` target |
+| `use-node.sh` | Session start | Puts the Node version named in `.nvmrc` on PATH for every command Claude runs. Does nothing without `.nvmrc` or nvm |
+| `node-path.sh` | Never by itself | Shared helper that finds the nvm Node folder for the two scripts above |
+| `idle-checkpoint.sh` | Each prompt (`disarm`) and each finished turn (`arm`) | After 50 idle minutes, wakes Claude once to write its resume point to `HANDOFF.md`, before the prompt cache expires and resuming gets slow and costly. One save per idle stretch |
+| `context-alert.sh` | Each prompt | Shows you one line once the conversation passes 256,000 tokens. It tells Claude nothing; when to start a new session is your call |
+| `turn-stamp.sh` | Each finished turn | Prints the date, time and context size |
+
+### Settings you can change
+
+Set these as environment variables, for example in the `env` block of
+`.claude/settings.local.json`:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `CONTEXT_ALERT_TOKENS` | `256000` | Where `context-alert.sh` starts warning |
+| `CHECKPOINT_IDLE` | `3000` | Idle seconds before `idle-checkpoint.sh` wakes Claude |
+| `CHECKPOINT_STATE` | `~/.claude/hooks/state` | Where the checkpoint keeps its small state files |
+
+### A hook that talks to Claude changes what Claude does
+
+A hook can show a line to you, or add text to what Claude reads. Text
+Claude reads on every prompt acts like an instruction repeated on every
+prompt, whatever it says. So a hook that only informs should speak to
+the user, and a hook that instructs should fire once and ask for one
+action.
+
+### What they need
+
+- `jq` for the three session hooks. `verify-on-stop.sh` falls back to
+  Python when `jq` is missing.
+- `make` for `verify-on-stop.sh`.
+- They are written for Linux, including Windows Subsystem for Linux. On
+  macOS, `turn-stamp.sh` and `context-alert.sh` need `tac` from GNU
+  coreutils (`brew install coreutils`) to read the context size; without
+  it the time still prints and the alert stays silent.
+
+### One copy runs, not two
+
+The three session hooks can also be installed for every project at once
+by copying them to `~/.claude/hooks/` and adding the same entries to
+`~/.claude/settings.json`. When a script of the same name exists there,
+the project copy exits at once, so nothing fires twice.
+
+### Turning a hook off
+
+Delete its entry from the project's `.claude/settings.json`. That file
+belongs to the project, so `sync.sh` will not put the entry back. To turn
+off the verify hook for one agent, tell the orchestrator not to use that
+agent; do not edit the shared agent file, because the next sync replaces
+it.
+
+## The git hook
+
+`.githooks/pre-commit` is a git hook, not a Claude Code hook. It runs
+gitleaks on staged changes and refuses a commit that contains something
+shaped like a password or key. Enable it once per clone with
+`git config core.hooksPath .githooks`.
+
+## Output styles
+
+An output style changes how Claude writes to you. Two are included, in
+`.claude/output-styles/`. Neither is on by default. Pick one with
+`/config`, under "Output style".
+
+| Style | What you get |
+|---|---|
+| `plain-english` | Short replies that lead with what was done or found, with no filler |
+| `plain` | Simplified Technical English: small words, short sentences, one recommendation. For the end of a long day |

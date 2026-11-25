@@ -1,0 +1,86 @@
+# A Claude Code team for building web apps
+
+A ready-made set of Claude Code agents, a skill, and hooks for building
+web applications: an architect, a builder, a tester, a debugger, a
+designer, four reviewers, and the process that ties them together. The
+agents name no product, framework or host, so one team serves every
+project.
+
+You copy it into a project with one script. After that the project has
+the whole team under its own `.claude/` folder.
+
+## Quick start
+
+```sh
+git clone <this repository> claude-team
+cd claude-team
+scripts/sync.sh ../my-app      # an existing git repository
+cd ../my-app && git status     # read what was added, then commit it
+claude
+```
+
+docs/ADOPTING.md has the full steps, including what to fill in and how to
+get updates later.
+
+## What is here
+
+```
+.claude/
+  agents/          eleven agents, one file each
+  skills/epic-run  how to take a feature from a branch to a pull request
+  hooks/           scripts Claude Code runs at fixed moments
+  output-styles/   two plain-English writing styles, off by default
+  settings.json    turns the session hooks on; starter permissions
+templates/         starter files for a project: CLAUDE.md, docs/WORKFLOW.md,
+                   a decision record template, a pre-commit secret scan
+scripts/sync.sh    copies all of the above into a project
+docs/              how it works
+```
+
+## The team
+
+| Agent | Job |
+|---|---|
+| explorer | Finds where things are, cheaply |
+| architect | Designs before code is written; never edits |
+| builder | Implements one scoped change |
+| tester | Proves what must be true with tests |
+| debugger | Finds the root cause of a failure |
+| ui-designer | Builds screens from what the user is trying to do |
+| code-reviewer | Bugs first, then simpler alternatives |
+| security-reviewer | Access control, injection, secrets |
+| a11y-reviewer | Keyboard, screen reader, contrast, phone use |
+| devops-reviewer | Build, deploy, config, database migrations |
+| merger | Lands finished pull requests |
+
+docs/TEAM.md says how they work together, what each expects from your
+project, and what belongs in a project instead of here.
+
+## The ideas behind it
+
+- **The main session orchestrates; agents do the work.** Each agent has
+  one job and a fresh context, so it stays focused and cheap.
+- **Write the vision, then the spec, then choose the stack, then code.**
+  Agents test and review against the spec, not against what the code
+  happens to do.
+- **One command is the contract.** `make verify` runs the fast checks. A
+  hook holds every agent that edits code to it.
+- **Reviewers report; they do not fix.** A finding needs a concrete
+  scenario or a concrete simpler alternative, or it is not reported.
+- **You decide what merges into `main`.** Agents prepare the pull request
+  and stop.
+- **Build only what was asked, and prefer the boring solution.**
+
+## Documentation
+
+- docs/ADOPTING.md: put the team in a project, update it, tailor it.
+- docs/TEAM.md: each agent, the flow of work, models and cost.
+- docs/HOOKS.md: each hook, what it needs, how to turn it off; output
+  styles.
+- CLAUDE.md: the rules for changing this repository itself.
+
+## Trying an agent here
+
+This repository has the team in its own `.claude/`, so `claude` started
+here can use every agent. That is the quickest way to test a change to
+an agent file before you sync it anywhere.

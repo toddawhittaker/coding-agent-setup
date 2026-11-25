@@ -1,0 +1,12 @@
+# Claude Code local state
+.claude/settings.local.json
+.claude/worktrees/
+
+# The resume point of unfinished work (CLAUDE.md, "Keeping your place")
+/HANDOFF.md
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

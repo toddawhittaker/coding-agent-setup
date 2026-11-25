@@ -1,0 +1,110 @@
+# The team
+
+Eleven agents, one skill. Each agent has one job and a description that
+tells Claude when to use it. The files are in `.claude/agents/` and
+`.claude/skills/`.
+
+## How the work flows
+
+The main Claude session is the **orchestrator**. It talks to you, writes
+prompts, starts agents, checks what they claim, and reports. It does not
+write the code itself. That keeps its context small and its attention on
+you.
+
+A feature moves through the team like this:
+
+1. **explorer** finds where things are, cheaply, and hands paths on.
+2. **architect** designs where the new code goes and what each parallel
+   task owns. It does not edit.
+3. **builder**, **tester** and **ui-designer** each take a task with its
+   own files, in its own git worktree (a second checkout of the
+   repository, so agents do not overwrite each other).
+4. **merger** lands the finished task pull requests into the epic branch.
+5. **code-reviewer** runs on every task. **security-reviewer**,
+   **a11y-reviewer** and **devops-reviewer** run when the task touches
+   their area. Reviewers report; they never fix.
+6. **debugger** takes any failure whose cause is unknown, with a time
+   limit, so the rest of the work keeps moving.
+7. You review once, at the epic pull request, and you merge `main`.
+
+The `epic-run` skill is the step-by-step version of this list.
+
+## Keeping your place
+
+Long work outlives one session. The orchestrator keeps a file,
+`HANDOFF.md`, at the root of the project: a resume point at the top and
+a log of dated lines below. A new session reads it first. Git ignores
+it, and it is deleted when the work is merged.
+
+Two rules keep this cheap and tidy:
+
+- **Write it beside other work.** Every tool call that is made by itself
+  costs a full re-read of the conversation. The same call made in a
+  batch with others costs almost nothing.
+- **Memory is for what stays true.** A preference, a rule, where
+  something lives. Task status in memory is loaded into every later
+  session and is out of date by the next day.
+
+## The agents
+
+| Agent | Job | Model, effort | Edits files |
+|---|---|---|---|
+| explorer | Finds files and lines; quotes, never judges | Haiku, low | No |
+| architect | Placement, reuse, task ownership, spec and stack options, milestone reviews | Opus, high | No |
+| builder | Implements one scoped change against a spec section | Opus, low | Yes |
+| tester | Decides what must be true and proves it with tests | Opus, low | Yes |
+| debugger | Reproduces a failure, finds the root cause, makes the narrow fix | Opus, high | Yes |
+| ui-designer | Builds screens from user goals; also reviews designs and workflows | Opus, medium | Yes |
+| code-reviewer | Bugs first, then simpler alternatives | Opus, medium | No |
+| security-reviewer | Trust boundaries, access control, injection, secrets | Opus, medium | No |
+| a11y-reviewer | Keyboard, screen reader, contrast, phone use ("a11y" is short for accessibility) | Opus, medium | No |
+| devops-reviewer | Build, CI, config, containers, migrations, rollback | Opus, medium | No |
+| merger | Lands a list of task pull requests; escalates real failures | Sonnet, low | No |
+
+The four agents that edit files have a Stop hook that runs `make verify`
+and will not let them finish while it fails (docs/HOOKS.md).
+
+## What the agents expect from a project
+
+The agents are written for any web application. They learn about your
+product from files in your repository, so those files must exist:
+
+| The agents read | For |
+|---|---|
+| `CLAUDE.md`, "Project rules" | The few rules this product never bends |
+| `docs/VISION.md` | Intent, principles, constraints, non-goals |
+| `docs/SPEC.md` | Requirements. It needs a security section that lists the trust boundaries, an accessibility and design section, and an epic list |
+| `docs/STACK.md` | Technology choices and the `make` targets |
+| `docs/WORKFLOW.md` | Branches, checks, pull requests. Keep its section headings; agents cite them |
+| `docs/adr/` | Decision records: one short file per choice a reader will ask "why" of |
+| `make verify` | The fast checks. The one command every agent and hook agrees on |
+
+`scripts/sync.sh` gives a new project a starter `CLAUDE.md`,
+`docs/WORKFLOW.md` and decision record template. You write the vision,
+spec and stack with Claude; the starter `CLAUDE.md` says in what order.
+
+## Changing the model an agent uses
+
+The table above is the default. Opus builders give the best results and
+use a small plan's limits quickly. To change it for one project without
+editing a shared file, add a line to that project's `CLAUDE.md` under
+"Orchestration rules", for example:
+
+> Spawn builder, tester and ui-designer on Sonnet at high effort.
+
+The orchestrator passes the model when it starts the agent, and that
+wins over the agent file. Keep the reviewers and architect on Opus: a
+weak review looks the same as a clean one.
+
+## What belongs here and what belongs in a project
+
+- **Here:** an agent whose job is the same in every web application, and
+  that can be written without naming a product, a framework or a host.
+- **In the project:** anything that depends on one product's domain, its
+  infrastructure or its rules. Put it in that project's `.claude/` under
+  a name the shared team does not use. `sync.sh` never deletes a file.
+- **No manager agent.** The main session is the orchestrator. A second
+  coordinator between you and the work only adds a layer.
+- **Fewer agents is better.** Each one is a prompt someone must keep
+  correct. Add one when a job keeps coming up that no agent covers, not
+  because a role sounds useful.
