@@ -23,6 +23,9 @@ before the next begins. Delete this section once the code exists.
    `make verify` (see "Testing rules").
 4. **Code**, one epic at a time.
 
+The `project-setup` skill runs steps 1 to 3 in order, through the
+`vision`, `spec`, `stack` and `doc-check` skills.
+
 Open questions in the vision belong to the user: give two to four
 options with gains and costs, recommend one, and record the answer in
 the spec. Use the architect agent to draft spec and stack options.
@@ -68,6 +71,8 @@ drafting the vision, spec and stack with the user. Agents live in
 
 Running an epic (task pull requests and how they land, which reviewers
 run, the fold, the epic pull request) follows the `epic-run` skill.
+A code quality audit follows the `refactor-audit` skill. A new feature
+starts in the `spec` skill.
 
 Orchestration rules:
 

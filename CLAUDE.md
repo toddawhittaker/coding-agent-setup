@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Guidance for Claude Code in this repository. It holds a shared team of
-Claude Code agents, a skill and hooks for building web applications, and
+Claude Code agents, skills and hooks for building web applications, and
 the script that copies them into other projects. Keep this file under
 100 lines. It holds only pointers and process rules; what the
 team is and how it works belongs under `docs/`.
@@ -39,7 +39,7 @@ team is and how it works belongs under `docs/`.
   listed in docs/TEAM.md, "What the agents expect from a project".
 - The agents cite sections of a project's `docs/WORKFLOW.md` and
   `CLAUDE.md` by heading. If you rename a heading in `templates/`, grep
-  the agents and the skill for the old name.
+  the agents and the skills for the old name.
 - Agent files use the model aliases `opus`, `sonnet` and `haiku`, never a
   dated model ID.
 - Add an agent only when a job keeps coming up that no existing agent

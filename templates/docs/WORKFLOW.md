@@ -34,6 +34,9 @@ hook puts that version on PATH in Claude sessions; people run `nvm use`.
 ## Branches
 
 - `main` is always releasable. It changes only through a pull request.
+  The one exception is before the first epic starts: the vision, the
+  spec, the stack and the filled-in starter files are committed straight
+  to `main`, because there is no code yet to break.
 - Each epic in the SPEC.md epic list gets a branch named
   `epic/<n>-<slug>`, for example `epic/1-sign-in`. It also changes only
   through a pull request.

@@ -1,6 +1,6 @@
 # A Claude Code team for building web apps
 
-A ready-made set of Claude Code agents, a skill, and hooks for building
+A ready-made set of Claude Code agents, skills, and hooks for building
 web applications: an architect, a builder, a tester, a debugger, a
 designer, four reviewers, and the process that ties them together. The
 agents name no product, framework or host, so one team serves every
@@ -27,7 +27,9 @@ get updates later.
 ```
 .claude/
   agents/          eleven agents, one file each
-  skills/epic-run  how to take a feature from a branch to a pull request
+  skills/          eight skills: six that plan a project by interview
+                   (project-setup, interview, vision, spec, stack,
+                   doc-check), epic-run and refactor-audit
   hooks/           scripts Claude Code runs at fixed moments
   output-styles/   a plain-English writing style, off by default
   settings.json    turns the session hooks on; starter permissions

@@ -1,6 +1,6 @@
 # The team
 
-Eleven agents, one skill. Each agent has one job and a description that
+Eleven agents, eight skills. Each agent has one job and a description that
 tells Claude when to use it. The files are in `.claude/agents/` and
 `.claude/skills/`.
 
@@ -62,6 +62,36 @@ of it. The orchestrator runs Explore before it writes a prompt whose
 files it cannot name. And an agent that needs a sweep across many files
 hands that to Explore, and looks up a single known file itself.
 
+## The skills
+
+A skill is a written procedure that the main session follows. An agent
+does one job in a separate context; a skill is the main session's own
+way of working through a job with you.
+
+| Skill | Use it to |
+|---|---|
+| `project-setup` | Plan a new project from the beginning. It runs the next four in order and stops for your approval after each |
+| `interview` | Settle the decisions behind a plan, in short rounds of questions. Each question has options, a recommendation, and a reason that teaches. The next three call it |
+| `vision` | Write `docs/VISION.md`: who the product is for, the problem, principles, constraints, non-goals |
+| `spec` | Write `docs/SPEC.md`: stories, numbered requirements, security, accessibility, epics. Also adds a feature later |
+| `stack` | Write `docs/STACK.md`. It asks only what you will live with (cost, upkeep, where data is kept), then recommends one set of tools with a plain reason for each |
+| `doc-check` | Check the three documents against each other. Read-only |
+| `epic-run` | Take an epic from a new branch to a pull request ready for you to merge |
+| `refactor-audit` | Find, rank and fix quality problems without changing behaviour |
+
+The planning skills serve two kinds of reader, and ask once which you
+are: how familiar you are with software development terms such as epic,
+commit and merge. The answer is kept as a `Reader:` line in the
+project's `CLAUDE.md`; put the line in your own `~/.claude/CLAUDE.md` to
+never be asked. A reader new to the terms is asked only what they can
+judge: who the product is for, what it must do, and what they will live
+with. Tools are recommended to them, with reasons, not offered as a
+menu. A fluent reader gets the usual terms, each option's pros and cons,
+and the tool choices to make. Questions come through dialogs, never a
+wall of text, and each recommendation names the general rule behind it.
+Each document has a status line, `draft` or `approved`, so `project-
+setup` can pick up in a later session where an earlier one stopped.
+
 ## The agents
 
 | Agent | Job | Model, effort | Edits files |
@@ -98,7 +128,7 @@ product from files in your repository, so those files must exist:
 
 `scripts/sync.sh` gives a new project a starter `CLAUDE.md`,
 `docs/WORKFLOW.md` and decision record template. You write the vision,
-spec and stack with Claude; the starter `CLAUDE.md` says in what order.
+spec and stack with Claude, through the `project-setup` skill.
 
 ## Changing the model an agent uses
 

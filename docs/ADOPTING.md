@@ -28,18 +28,21 @@ The script prints each file it adds. Then, in the project:
 2. Open `CLAUDE.md` and fill in the parts in angle brackets. Do the same
    in `docs/WORKFLOW.md`.
 3. Turn on the git hooks: `git config core.hooksPath .githooks`.
-4. Start `claude` in the project and write `docs/VISION.md` with it, then
-   the spec, then the stack. The starter `CLAUDE.md` gives the order.
-5. When the stack is chosen, add a `verify` target to the project's
-   `Makefile` that runs the fast checks. From then on the Stop hook
-   holds every editing agent to it.
+4. Start `claude` in the project and ask it to "set up the project". It
+   follows the `project-setup` skill: it interviews you, then writes
+   `docs/VISION.md`, the spec and the stack, one at a time, each with
+   your approval.
+5. The stack document says what `make verify` will run. The first epic
+   creates the `Makefile` with that target. From then on the Stop hook
+   holds every editing agent to it. Until the target exists, the hook
+   does nothing.
 6. Run the first epic: ask Claude to "run epic 1", and it follows the
    `epic-run` skill.
+7. To clean up code that already works, ask Claude to "audit the code
+   quality", and it follows the `refactor-audit` skill.
 
 ## What the script copies
 
-7. To clean up code that already works, ask Claude to "audit the code
-   quality", and it follows the `refactor-audit` skill.
 | Kind | Files | On each sync |
 |---|---|---|
 | Shared | `.claude/agents/`, `.claude/skills/`, `.claude/hooks/`, `.claude/output-styles/` | Replaced with the copy from here |
