@@ -1,4 +1,4 @@
-# Hooks and output styles
+# Hooks and the output style
 
 A hook is a script Claude Code runs at a fixed moment: when a session
 starts, when you send a prompt, when Claude finishes a turn. Claude does
@@ -77,13 +77,21 @@ The starter `.claude/settings.json` also sets `attribution` to empty, so
 Claude Code does not add such a line itself. The hook is there for the
 message an agent writes by hand.
 
-## Output styles
+## The output style
 
-An output style changes how Claude writes to you. Two are included, in
-`.claude/output-styles/`. Neither is on by default. Pick one with
-`/config`, under "Output style".
+An output style changes how Claude writes to you. One is included,
+`plain-english`, in `.claude/output-styles/`. It is written for a smart
+reader who is new to software engineering:
 
-| Style | What you get |
-|---|---|
-| `plain-english` | Short replies that lead with what was done or found, with no filler |
-| `plain` | Simplified Technical English: small words, short sentences, one recommendation. For the end of a long day |
+- It leads with the answer, uses everyday words, and explains a technical
+  term the first time it appears.
+- It gives the reason along with the fact, at a length that fits the
+  need.
+- When you have to decide something, it gives the real options with what
+  each gains and costs, and recommends one. Questions Claude asks you
+  through a dialog follow the same rules and can be read by themselves.
+
+It is not on by default. Turn it on with `/config`, under "Output
+style", or for everyone who works in a project by adding
+`"outputStyle": "plain-english"` to that project's
+`.claude/settings.json`.

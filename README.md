@@ -29,7 +29,7 @@ get updates later.
   agents/          eleven agents, one file each
   skills/epic-run  how to take a feature from a branch to a pull request
   hooks/           scripts Claude Code runs at fixed moments
-  output-styles/   two plain-English writing styles, off by default
+  output-styles/   a plain-English writing style, off by default
   settings.json    turns the session hooks on; starter permissions
 templates/         starter files for a project: CLAUDE.md, docs/WORKFLOW.md,
                    a decision record template, and git hooks that scan for
@@ -76,8 +76,8 @@ project, and what belongs in a project instead of here.
 
 - docs/ADOPTING.md: put the team in a project, update it, tailor it.
 - docs/TEAM.md: each agent, the flow of work, models and cost.
-- docs/HOOKS.md: each hook, what it needs, how to turn it off; output
-  styles.
+- docs/HOOKS.md: each hook, what it needs, how to turn it off; the
+  output style.
 - docs/SELFTEST.md: how to check the reviewers against changes with a
   known defect planted in them.
 - CLAUDE.md: the rules for changing this repository itself.
