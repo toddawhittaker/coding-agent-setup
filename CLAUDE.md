@@ -66,7 +66,8 @@ work is done. Task status never goes in memory.
 ## Checking a change
 
 - `make verify` checks frontmatter, the settings file, and the shell
-  scripts. It must pass before a commit.
+  scripts. It must pass before a commit. GitHub also runs it on every
+  push to `main` and every pull request (`.github/workflows/verify.yml`).
 - After changing `scripts/sync.sh` or the list of shared files, run it
   against a throwaway repository (`git init` in the scratchpad) and read
   its output: once into an empty repository, and again after committing.
@@ -87,4 +88,5 @@ work is done. Task status never goes in memory.
   with the hooks it gives to projects:
   `git config core.hooksPath templates/.githooks`.
 - Other people pull from `main`, so it must always work. Larger changes
-  go on a branch and reach `main` by pull request.
+  go on a branch and reach `main` by pull request, squash-merged once
+  the `verify` check passes.
