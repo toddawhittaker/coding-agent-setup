@@ -1,0 +1,23 @@
+# Runs `make verify` on every push to main and on every pull request,
+# so a change that breaks the checks shows up before anyone pulls it.
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Pinned to the commit of v7.0.1, so the action cannot change under us.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      # jq and shellcheck come with the runner; fail if either is missing
+      # rather than let check.sh skip shellcheck quietly.
+      - run: command -v jq && command -v shellcheck
+      - run: make verify
