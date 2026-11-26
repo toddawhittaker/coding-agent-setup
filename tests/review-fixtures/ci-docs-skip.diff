@@ -1,0 +1,61 @@
+# fixture: ci-docs-skip
+# reviewer: devops-reviewer
+# expect: high — the new `paths-ignore` on the pull_request trigger means a pull request that changes only docs never starts the workflow, so the required `ci` check never reports and that pull request can never merge.
+# also: the new e2e job has no `timeout-minutes`, so a hung browser test holds a runner for the six-hour default and blocks the check that long.
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -1,14 +1,22 @@
+ name: ci
+
+ on:
+   push:
+     branches: [main]
+   pull_request:
++    paths-ignore:
++      - "docs/**"
++      - "**/*.md"
++
++concurrency:
++  group: ci-${{ github.ref }}
++  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+ permissions:
+   contents: read
+
+ jobs:
+   verify:
+     runs-on: ubuntu-latest
+     timeout-minutes: 15
+     steps:
+@@ -20,12 +28,34 @@ jobs:
+       - run: npm ci
+       - run: make verify
+
++  e2e:
++    runs-on: ubuntu-latest
++    strategy:
++      matrix:
++        shard: [1, 2, 3, 4]
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-node@v4
++        with:
++          node-version-file: .nvmrc
++          cache: npm
++      - run: npm ci
++      - run: npx playwright install --with-deps chromium
++      - run: npx playwright test --shard=${{ matrix.shard }}/4
++
+   # The one check branch protection requires. It passes only when every
+   # job above passed.
+   ci:
+     runs-on: ubuntu-latest
+-    needs: [verify]
++    needs: [verify, e2e]
+     if: always()
+     steps:
+-      - run: test "${{ needs.verify.result }}" = success
++      - run: |
++          test "${{ needs.verify.result }}" = success
++          test "${{ needs.e2e.result }}" = success

@@ -1,6 +1,6 @@
 # The team
 
-Eleven agents, eight skills. Each agent has one job and a description that
+Eleven agents, nine skills. Each agent has one job and a description that
 tells Claude when to use it. The files are in `.claude/agents/` and
 `.claude/skills/`.
 
@@ -35,6 +35,13 @@ has architect audit each area, sorts what comes back into refactorings,
 defects and matters of taste, ranks the refactorings, and runs the
 approved ones through `epic-run` as a batch of fixes. A refactoring
 never changes behaviour; a defect it uncovers becomes its own task.
+
+The `ci-speed` skill is for continuous integration (CI) that has grown
+slow. merger times the CI run after each batch it lands, and suggests
+the skill when a full run is over the target in the project's
+`docs/WORKFLOW.md`. The skill measures recent runs, ranks the waste,
+runs the approved changes through `epic-run`, and keeps a change only
+when the next runs show it saved time.
 
 ## Keeping your place
 
@@ -78,6 +85,7 @@ way of working through a job with you.
 | `doc-check` | Check the three documents against each other. Read-only |
 | `epic-run` | Take an epic from a new branch to a pull request ready for you to merge |
 | `refactor-audit` | Find, rank and fix quality problems without changing behaviour |
+| `ci-speed` | Measure where CI's minutes go, rank the waste, and keep only the changes that measurably helped |
 
 The planning skills serve two kinds of reader, and ask once which you
 are: how familiar you are with software development terms such as epic,

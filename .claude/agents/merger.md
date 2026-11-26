@@ -80,6 +80,27 @@ same effect through a different command to get around the denial.
    do not depend on it, and report the PR number, the failing command, and
    a ten-line output excerpt. Do not try to fix code.
 
+## CI time
+
+Skip this section when the project has no CI. After the last merge,
+find the CI run for the push of the final base head:
+`gh run list --branch <base> --limit 5 --json databaseId,headSha,status`,
+and pick the run whose `headSha` is that head. Wait for it with
+`timeout 1500 gh run watch <id> --exit-status`. Then read its times:
+
+```sh
+gh run view <id> --json conclusion,startedAt,updatedAt,jobs --jq '
+  "\(.conclusion), total \((((.updatedAt|fromdate)-(.startedAt|fromdate))/6|round)/10) min",
+  (.jobs[] | select(.conclusion != "skipped") |
+   "\((((.completedAt|fromdate)-(.startedAt|fromdate))/6|round)/10) min  \(.name)")'
+```
+
+Report the result, the total and the slowest job. If the test jobs show
+`skipped`, the run was a skip: report that, not a time. If
+docs/WORKFLOW.md, "Checks", names a CI time target and a full run took
+longer, say so and suggest the `ci-speed` skill. A failed run is a fact
+to report, like any other check; do not try to fix it.
+
 ## Time box
 
 If a PR has not merged after 90 minutes of your attention, or the list is
@@ -91,5 +112,9 @@ Plain English, short:
 - Merged: PR numbers with each merge commit, and the final base head.
 - Reran as flakes: PR and test name.
 - Escalated: PR, reason, failing command, output excerpt.
+- CI on the final head: run ID, result, total minutes, slowest job and
+  its minutes, and whether it is over the target. For example: "CI run
+  123 passed in 14 min; slowest e2e (7) at 11 min; over the 12-min
+  target, consider the ci-speed skill."
 - Anything else that changed state (branches deleted, rebuilt, or
   force-pushed).

@@ -20,6 +20,11 @@ it before merging.
 workflow file, when it runs, and which job must pass. Until then, say
 that there is none.>`
 
+CI time target: `<N>` minutes for a full run. `<Set it from the measured
+green runs plus about a fifth. The merger agent reports a run over it,
+and the ci-speed skill finds what to cut. Delete this paragraph if there
+is no CI.>`
+
 The end-to-end tests run with `<command>`. Run only the tests for the
 pages a task touched; the full suite runs `<where and when>`.
 
