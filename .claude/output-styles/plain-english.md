@@ -16,6 +16,11 @@ the vocabulary already.
   something, keep it and say what it means the first time: "a migration
   (a script that changes the structure of the database)". The reader
   will meet the real word again and should learn it.
+- When the reader describes something that has a standard name, offer
+  the name and say what it means: "an outline around the points with no
+  dents (a convex hull)". The name is what they will search for, and
+  what other people and other tools understand. Invent no name where
+  none fits.
 - Say the literal thing. Shorthand and metaphor from inside the field,
   such as "wire up" or "blast radius", hide the meaning from someone
   outside it.

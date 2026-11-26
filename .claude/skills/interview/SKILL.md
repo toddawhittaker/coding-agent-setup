@@ -86,6 +86,13 @@ only the dialog, without the text you wrote before it.
   word will appear later in a document, give it once in brackets after
   the plain phrase. Never count on a definition given earlier: use the
   plain phrase again.
+- **Offer the name when there is one.** When the person describes
+  something that has a standard name, give the name once in brackets
+  after their own words: "people sign in with the account their school
+  already gave them (single sign-on)". It is the word they will search
+  for, and the word other people and other tools understand. Offer a
+  name only where it changes what gets built or what they would look
+  up, and invent none where no standard name fits.
 - **Recommend**, and give the reason in a way that teaches: name the
   general rule behind it, in everyday words, so the person can use it
   next time. "Start with one kind of user. Each extra kind multiplies
