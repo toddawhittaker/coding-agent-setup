@@ -27,9 +27,9 @@ get updates later.
 ```
 .claude/
   agents/          eleven agents, one file each
-  skills/          eight skills: six that plan a project by interview
+  skills/          nine skills: six that plan a project by interview
                    (project-setup, interview, vision, spec, stack,
-                   doc-check), epic-run and refactor-audit
+                   doc-check), epic-run, refactor-audit and ci-speed
   hooks/           scripts Claude Code runs at fixed moments
   output-styles/   a plain-English writing style, off by default
   settings.json    turns the session hooks on; starter permissions

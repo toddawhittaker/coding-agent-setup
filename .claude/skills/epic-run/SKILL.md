@@ -52,7 +52,10 @@ action, never as a step by itself.
    when continuous integration (CI) runs it on each push to the epic
    branch. After a merge, check that push's run (`gh run list --branch
    epic/<n>-<name> --limit 1`) when it finishes; a failure becomes a fix
-   task at once.
+   task at once. Note its total time and slowest job, or take them from
+   merger's report. When a full run is over the CI time target in
+   docs/WORKFLOW.md, "Checks", tell the user in your next report and
+   suggest the `ci-speed` skill. Do not start it inside the epic.
 8. **Land with gh.** Once a task PR passes step 7, run
    `gh pr merge --squash <n>`, confirm it merged, and delete its
    branch. A task PR into the epic has no human review; the user reviews
@@ -94,7 +97,8 @@ action, never as a step by itself.
 14. **Check it yourself.** After merging `main` in, run `make verify` on
     the epic head and read CI's full run on the epic PR yourself, not
     just the merger's word.
-15. **Stop.** Report the PR and wait. The user merges `main`. After the
+15. **Stop.** Report the PR, the time of CI's full run on it against
+    the target, and wait. The user merges `main`. After the
     merge, delete `HANDOFF.md`.
 
 ## Gotchas

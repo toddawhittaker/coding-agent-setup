@@ -71,8 +71,8 @@ drafting the vision, spec and stack with the user. Agents live in
 
 Running an epic (task pull requests and how they land, which reviewers
 run, the fold, the epic pull request) follows the `epic-run` skill.
-A code quality audit follows the `refactor-audit` skill. A new feature
-starts in the `spec` skill.
+A code quality audit follows the `refactor-audit` skill. Slow CI
+follows the `ci-speed` skill. A new feature starts in the `spec` skill.
 
 Orchestration rules:
 

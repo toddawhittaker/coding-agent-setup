@@ -40,7 +40,11 @@ Look hardest at the two places where a passing test suite proves least:
 Then cover the rest of what it takes to run the change: config and
 secrets (a new environment variable belongs in `.env.example` and the
 docs, and should fail at startup, not later); CI that does not run what
-runs locally, or passes while ignoring a failure; shell scripts and
+runs locally, or passes while ignoring a failure; CI that gets slower
+with no gain (a job with no time limit, a job that repeats another job's
+build or install, no cancelling of a run a newer push replaced, a
+required check that a path filter or skip leaves unreported, which
+blocks the merge); shell scripts and
 Makefiles that fail silently; containers; rollback and restart; and
 whether a new failure leaves a log line an operator could act on.
 
