@@ -59,6 +59,29 @@ docs/              how it works
 [docs/TEAM.md](docs/TEAM.md) says how they work together, what each expects from your
 project, and what belongs in a project instead of here.
 
+## The skills
+
+A skill is a written procedure that the main session follows with you.
+An agent does one job in a separate context; a skill is how the main
+session works through a larger job, calling agents as it goes. You start
+one by asking for the job ("set up a new project") or by typing its name
+after a slash, such as `/project-setup`.
+
+| Skill | Use it to |
+|---|---|
+| project-setup | Plan a new project from the beginning, one document at a time |
+| interview | Settle the decisions behind a plan in short rounds of questions |
+| vision | Write `docs/VISION.md`: who the product is for and what it will not do |
+| spec | Write `docs/SPEC.md`: numbered requirements and the ordered list of epics |
+| stack | Write `docs/STACK.md`: the tools, each with a plain reason |
+| doc-check | Check the vision, spec and stack against each other |
+| epic-run | Take an epic (one feature, built as several tasks) to a pull request ready to merge |
+| refactor-audit | Find, rank and fix code quality problems without changing behaviour |
+| ci-speed | Find where continuous integration (CI) time goes and cut the waste |
+
+The usual order is `project-setup` once, then `epic-run` for each epic in
+the spec. [docs/TEAM.md](docs/TEAM.md), "The skills", says more about each.
+
 ## The ideas behind it
 
 - **The main session orchestrates; agents do the work.** Each agent has
@@ -77,7 +100,7 @@ project, and what belongs in a project instead of here.
 ## Documentation
 
 - [docs/ADOPTING.md](docs/ADOPTING.md): put the team in a project, update it, tailor it.
-- [docs/TEAM.md](docs/TEAM.md): each agent, the flow of work, models and cost.
+- [docs/TEAM.md](docs/TEAM.md): each agent and skill, the flow of work, models and cost.
 - [docs/HOOKS.md](docs/HOOKS.md): each hook, what it needs, how to turn it off; the
   output style.
 - [docs/SELFTEST.md](docs/SELFTEST.md): how to check the reviewers against changes with a
