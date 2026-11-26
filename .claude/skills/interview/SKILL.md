@@ -63,6 +63,38 @@ Sort each one:
 - **A decision** belongs to the person: it turns on what they want or
   what they will live with. Ask it.
 
+## Name the idea
+
+Sometimes the person describes something that already has a name, and
+the name is a shortcut: it is the right technique, the right search
+terms, or the right library. "An outline around the rocks that has no
+dents" is a convex hull. When you notice this, offer the word.
+
+- **One term fits.** Say it, and teach it in one line: the term, a
+  plain, everyday definition, and why it is worth knowing — it is what
+  to search for, and it is what other people and AI tools understand.
+  Then use the term.
+- **Several terms could fit, and they would give different results**
+  (a convex hull, a concave hull, a bounding box). That is a decision.
+  Put it in the next round of questions, one option per term, each with
+  its one-line definition and what the person would see. Recommend one,
+  with the reason.
+- **No standard term fits.** Do not invent one.
+
+Offer at most one or two terms in a round, and only ones that change the
+result. Never turn this into a quiz, and never say or imply the person
+should have known the word already.
+
+Teaching the word matters most for a reader new to the terms, students
+especially: it is how they will search, read docs, and talk to others
+next time. When the person accepts a term, record it in the decisions
+summary at the end, as "term: plain definition".
+
+This sits alongside "Use the plain phrase" above, not against it. That
+rule says do not lean on a word the person has not met. This one says
+offer the word they have not met yet, when it is the right one. Give the
+plain phrase, then the term.
+
 ## Ask in rounds, with AskUserQuestion
 
 Ask the decisions that are ready in one AskUserQuestion call: two or
@@ -140,6 +172,9 @@ Everything above holds, with these changes:
 - Use the team's words (epic, trust boundary, P0) and do not explain
   them. Skip the plain phrase. What goes is the definition of terms,
   never the reasoning.
+- Name the idea with the term straight away, without the one-line
+  definition. Still ask when several terms could fit and would give
+  different results.
 - A technical choice is a decision. Ask it.
 - Give the reasoning in full. For a choice with real trade-offs, keep
   each option's description to one line and put a short list of pros
