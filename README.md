@@ -12,14 +12,14 @@ the whole team under its own `.claude/` folder.
 ## Quick start
 
 ```sh
-git clone <this repository> claude-team
-cd claude-team
+git clone https://github.com/toddawhittaker/claude-setup.git
+cd claude-setup
 scripts/sync.sh ../my-app      # an existing git repository
 cd ../my-app && git status     # read what was added, then commit it
 claude
 ```
 
-docs/ADOPTING.md has the full steps, including what to fill in and how to
+[docs/ADOPTING.md](docs/ADOPTING.md) has the full steps, including what to fill in and how to
 get updates later.
 
 ## What is here
@@ -56,7 +56,7 @@ docs/              how it works
 | devops-reviewer | Build, deploy, config, database migrations |
 | merger | Lands finished pull requests |
 
-docs/TEAM.md says how they work together, what each expects from your
+[docs/TEAM.md](docs/TEAM.md) says how they work together, what each expects from your
 project, and what belongs in a project instead of here.
 
 ## The ideas behind it
@@ -76,13 +76,13 @@ project, and what belongs in a project instead of here.
 
 ## Documentation
 
-- docs/ADOPTING.md: put the team in a project, update it, tailor it.
-- docs/TEAM.md: each agent, the flow of work, models and cost.
-- docs/HOOKS.md: each hook, what it needs, how to turn it off; the
+- [docs/ADOPTING.md](docs/ADOPTING.md): put the team in a project, update it, tailor it.
+- [docs/TEAM.md](docs/TEAM.md): each agent, the flow of work, models and cost.
+- [docs/HOOKS.md](docs/HOOKS.md): each hook, what it needs, how to turn it off; the
   output style.
-- docs/SELFTEST.md: how to check the reviewers against changes with a
+- [docs/SELFTEST.md](docs/SELFTEST.md): how to check the reviewers against changes with a
   known defect planted in them.
-- CLAUDE.md: the rules for changing this repository itself.
+- [CLAUDE.md](CLAUDE.md): the rules for changing this repository itself.
 
 ## Trying an agent here
 
@@ -92,4 +92,4 @@ an agent file before you sync it anywhere.
 
 ## Licence
 
-MIT. See `LICENSE`.
+MIT. See [LICENSE](LICENSE).

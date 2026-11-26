@@ -17,8 +17,8 @@ every agent file is there to read.
 ## First time
 
 ```sh
-git clone <this repository> claude-team
-cd claude-team
+git clone https://github.com/toddawhittaker/claude-setup.git
+cd claude-setup
 scripts/sync.sh ../my-app        # my-app must already be a git repository
 ```
 
@@ -58,7 +58,7 @@ changes, because replacing it would lose them. It never deletes a file.
 ## Getting updates
 
 ```sh
-cd claude-team && git pull
+cd claude-setup && git pull
 scripts/sync.sh ../my-app
 cd ../my-app && git diff          # read what changed, then commit
 ```
@@ -68,14 +68,14 @@ cd ../my-app && git diff          # read what changed, then commit
 - **Facts about your product go in your own files**, not in the shared
   agents: the "Project rules" section of `CLAUDE.md`, the security and
   design sections of `docs/SPEC.md`, and `docs/STACK.md`. Every agent
-  reads them (docs/TEAM.md, "What the agents expect from a project").
+  reads them ([docs/TEAM.md, "What the agents expect from a project"](TEAM.md#what-the-agents-expect-from-a-project)).
 - **An agent only your project needs** goes in your `.claude/agents/`
   under a name the shared team does not use. Add a row for it to the
   agent table in your `CLAUDE.md`.
 - **Do not edit a shared file inside a project.** The next sync replaces
   it. Change it here, then sync. If the change is right for only one
   project, it is a project rule; write it in that project's `CLAUDE.md`.
-- **Models**: see docs/TEAM.md, "Changing the model an agent uses".
+- **Models**: see [docs/TEAM.md, "Changing the model an agent uses"](TEAM.md#changing-the-model-an-agent-uses).
 
 ## Permissions
 

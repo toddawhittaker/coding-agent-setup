@@ -109,7 +109,7 @@ setup` can pick up in a later session where an earlier one stopped.
 | merger | Lands a list of task pull requests; escalates real failures | Sonnet, low | No |
 
 The four agents that edit files have a Stop hook that runs `make verify`
-and will not let them finish while it fails (docs/HOOKS.md).
+and will not let them finish while it fails ([docs/HOOKS.md](HOOKS.md)).
 
 ## What the agents expect from a project
 
