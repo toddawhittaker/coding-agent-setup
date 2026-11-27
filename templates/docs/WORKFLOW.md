@@ -1,6 +1,8 @@
 # Branching, review, and checks
 
-Fill in each part marked with angle brackets, then delete this line. The
+Fill in each part marked with angle brackets once it is known (setup
+fills "Where the code lives", the first epic the rest), then delete this
+line. The
 agents cite this file by section name, so keep the headings.
 
 ## Where the code lives
@@ -12,7 +14,7 @@ machine-readable output.
 ## Checks
 
 `make verify` runs the full local checks: `<typecheck, lint, unit
-tests; list the make targets>`. Run on a pull request's head commit, it is
+tests>`. STACK.md, "Commands", lists every `make` target. Run on a pull request's head commit, it is
 the merge check. While CI runs the full suite on each epic push, the merge
 check for a task pull request is the smaller per-task check in the
 `epic-run` skill instead. The orchestrator or the merger agent runs the
@@ -57,7 +59,7 @@ hook puts that version on PATH in Claude sessions; people run `nvm use`.
   pull request, squash merge, once the orchestrator has checked the work
   and the merge check in "Checks" passes. No person reviews a task pull
   request.
-- When an epic's acceptance criteria are met and its epic-level review is
+- When an epic's acceptance cases pass and its epic-level review is
   done, the epic branch is merged into `main` by pull request with a merge
   commit, so the epic's history is kept.
 - To bring `main` into an epic branch, cut a short-lived branch from the
@@ -72,9 +74,12 @@ checkout can read it.
 
 - Code comments, tests and other docs cite SPEC.md sections or decision
   records, never the plan, because the plan goes away.
-- The epic's last task folds the plan's lasting rules into SPEC.md in a
-  sentence or two each, puts any "why" a later reader will ask into a
-  decision record, and deletes the plan.
+- The epic's last task folds the plan's lasting rules, a sentence or two
+  each: a rule about how to build goes in STACK.md, "Notes for the
+  builders"; a rule about what the product does goes to SPEC.md as a
+  proposed change the user approves at the epic pull request. Any "why"
+  a later reader will ask goes in a decision record. Then it deletes the
+  plan.
 - Parallel task pull requests do not edit `docs/STATUS.md`, because they
   would all conflict on it. Each one puts its proposed STATUS line (what it
   delivered, gaps left) in its pull request body instead. The fold task

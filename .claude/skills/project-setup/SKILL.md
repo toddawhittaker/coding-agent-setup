@@ -20,7 +20,8 @@ time.
 
 1. **Find the place.** Read the status line of each document that
    exists. The next step is the first document that is missing or still
-   `draft`. If `git config core.hooksPath` is not set and `.githooks/`
+   `draft`. When all three are approved, the next step is 5, unless
+   `CLAUDE.md` has no parts in angle brackets left; then it is 7. If `git config core.hooksPath` is not set and `.githooks/`
    exists, set it to `.githooks`.
 2. **Say where things stand**, in four sentences at most: the three
    documents, which one is next, and that a decision made in the wrong
@@ -28,7 +29,11 @@ time.
    call next add one sentence each at most.
 3. **Run the next skill.** Call the Skill tool with `vision`, `spec` or
    `stack`, whichever is next. That skill interviews the person, writes
-   its document and gets it approved.
+   its document and gets it approved. Once the vision is approved,
+   replace the example project rules in `CLAUDE.md` with this product's
+   own, drawn from the vision's principles, its limits and what it will
+   not do. Show them for approval, then commit, so the spec and the stack
+   are written against them.
 4. **Stop between steps.** After each of the three documents is
    approved, ask in a dialog whether to go on now or stop here. These
    documents need thought, and a break often improves the next one. If
@@ -38,12 +43,11 @@ time.
 5. **Check.** When all three are approved, call the Skill tool with
    `doc-check` and settle what it finds that needs a decision.
 6. **Get the project ready to build.**
-   - Fill in the parts in angle brackets in `CLAUDE.md` and
-     `docs/WORKFLOW.md` from the three documents. Replace the example
-     project rules with this product's own, drawn from the vision's
-     principles, its limits and what it will not do. Leave "Where the
-     project stands" in place; it goes when the code exists. Show the
-     person the project rules for approval, then commit.
+   - Fill in the parts in angle brackets in `CLAUDE.md`, and "Where the
+     code lives" in `docs/WORKFLOW.md`, from the three documents. Leave
+     the rest of `docs/WORKFLOW.md` for the first epic: its commands and
+     CI times cannot be known before code exists. Leave "Where the
+     project stands" in place; it goes when the code exists. Commit.
    - Keep `CLAUDE.md` under 150 lines. Every line must be a process
      rule, a pointer to where something is, or a rule the product never
      bends. A requirement, a tool choice or a note on how something was

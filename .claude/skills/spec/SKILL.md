@@ -109,7 +109,8 @@ For a new feature, interview on that feature alone, then add its story,
 its requirements and an epic for it. Give new requirements the next free
 numbers and never renumber old ones, because plans, commits and tests
 cite them. Show only the changed part for approval, add `changed <date>`
-to the status line, and commit. When the person has just decided the
+to the status line, and commit the way docs/WORKFLOW.md, "Branches",
+says. When the person has just decided the
 change in a dialog, do not ask them to approve it again: make it and say
 in one line what changed. If the change affects the vision or the
 stack, say so and make the matching change there in the same way. A new

@@ -45,12 +45,17 @@ each, tied to the requirement in the spec that calls for it.
 
 | Command | What it does |
 |---|---|
-| `make verify` | Runs the fast checks: <which ones>. Must pass before a commit. |
+| `make verify` | Runs the local checks: <which ones>. Must pass before a commit. |
+| `make verify-fast` | Optional. Runs only the checks that finish in a few minutes; agents run it before they finish. |
 | `make <target>` | <...> |
 
 The first epic creates the `Makefile`.
 
-## 5. Left for later
+## 5. Questions answered
+
+Each question the spec left for the stack, with its answer in a line.
+
+## 6. Left for later
 
 Ideas and questions put off, each with what would bring it back.
 ```

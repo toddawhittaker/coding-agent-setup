@@ -18,8 +18,9 @@ skill runs the first three. Delete this section once the code exists.
 ## Where things are documented
 
 - `docs/VISION.md`: product intent. Wins on questions of intent.
-- `docs/SPEC.md`: requirements. Wins on implementation detail.
+- `docs/SPEC.md`: requirements. Wins on what the product does.
 - `docs/STACK.md`: technology choices, rejected options, `make` targets.
+  Wins on how it is built.
 - `docs/STATUS.md`: what each epic delivered and the gaps it left.
 - `docs/WORKFLOW.md`: branching, epic plans, code style, commits, pull
   requests, checks, and secret scanning.

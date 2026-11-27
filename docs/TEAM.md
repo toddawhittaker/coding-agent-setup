@@ -80,7 +80,7 @@ way of working through a job with you.
 
 | Skill | Use it to |
 |---|---|
-| `project-setup` | Plan a new project from the beginning. It runs the next four in order and stops for your approval after each |
+| `project-setup` | Plan a new project from the beginning. It runs `vision`, `spec` and `stack` in order, stopping for your approval after each, then `doc-check` |
 | `interview` | Settle the decisions behind a plan, in short rounds of questions. Each question has options, a recommendation, and a reason that teaches. The next three call it |
 | `vision` | Write `docs/VISION.md`: who the product is for, the problem, principles, constraints, non-goals |
 | `spec` | Write `docs/SPEC.md`: stories, numbered requirements, security, accessibility, epics. Also adds a feature later |

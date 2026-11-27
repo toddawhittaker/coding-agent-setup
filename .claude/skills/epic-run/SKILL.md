@@ -104,14 +104,17 @@ action, never as a step by itself.
     carry a `Fixes #N` line for each issue. Paste the rulings from
     `HANDOFF.md` into its prompt; a worktree agent cannot see that file.
 13. **Epic PR into main.** Cite the SPEC.md and STACK.md sections and how
-    it was verified (WORKFLOW.md, "Pull requests"). Keep the body in the
+    it was verified (WORKFLOW.md, "Pull requests"), and list any SPEC.md
+    change the fold proposed, for the user to approve. Keep the body in the
     scratchpad and create the PR with `gh pr create --base main
     --body-file <path>`.
 14. **Check it yourself.** After merging `main` in, run `make verify` on
     the epic head and read CI's full run on the epic PR yourself, not
     just the merger's word.
 15. **Stop.** Report the PR, the time of CI's full run on it against
-    the target, and wait. The user merges `main`. After the
+    the target, and wait. If SPEC.md marks a milestone gate after this
+    epic, offer the architect's whole-system review and the `doc-check`
+    skill (WORKFLOW.md, "Epic plans"). The user merges `main`. After the
     merge, delete `HANDOFF.md`.
 
 ## Gotchas

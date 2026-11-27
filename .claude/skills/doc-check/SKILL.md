@@ -22,20 +22,22 @@ It changes nothing itself.
      left for the spec is settled there.
    - **Spec alone.** Each requirement can be checked and has an example.
      No vague word stands in for a number ("fast", "easy", "secure",
-     "many"). Each requirement belongs to an epic, and each epic can be
-     shown working by itself. The security section names every place the
+     "many"). Each P0 and P1 requirement belongs to an epic (a P2 may
+     wait in none), and each epic can be shown working by itself. The security section names every place the
      stories take in outside input. No tool is named.
    - **Spec to stack.** Each stack choice gives a reason tied to the
      spec or the vision. Nothing the spec requires is left without a
      tool to do it. Each idea and question left for the stack is
-     answered. What the person agreed to matches the vision's limits.
-     `make verify` is defined.
+     answered in STACK.md and cleared from the spec. What the person
+     agreed to matches the vision's limits. `make verify` is defined.
    - **`CLAUDE.md`.** Under 150 lines. Every line is a process rule, a
      pointer to where something is, or a rule the product never bends.
      A requirement, a tool choice, project status or a note on how
      something was decided has drifted in and belongs in another
-     document. Each project rule agrees with the vision.
-   - **Left open.** Every `[OPEN: ...]` mark and every assumption.
+     document. "Where the project stands" is the one exception until the
+     code exists. Each project rule agrees with the vision.
+   - **Left open.** Every `[OPEN` mark, including `[OPEN, for the
+     stack: ...]`, and every assumption.
 3. **Check the report yourself.** Open the sections it cites and drop
    any finding that is wrong.
 4. **Sort what is left** into three groups:
