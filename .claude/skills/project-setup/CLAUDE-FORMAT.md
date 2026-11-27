@@ -46,7 +46,9 @@ sections that cover it, and cite them by number.
 
 ## How work gets done here
 
-Read `.claude/team/RULES.md` before you delegate, plan or merge. It holds
+If `HANDOFF.md` exists at the repository root, read it before anything
+else: it holds the resume point of unfinished work. Read
+`.claude/team/RULES.md` before you delegate, plan or merge. It holds
 the team's process rules. Merging into `main` is always the user's
 decision.
 

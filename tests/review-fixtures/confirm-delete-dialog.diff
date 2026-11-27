@@ -5,7 +5,7 @@ diff --git a/src/ui/confirmDialog.ts b/src/ui/confirmDialog.ts
 new file mode 100644
 --- /dev/null
 +++ b/src/ui/confirmDialog.ts
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,52 @@
 +let counter = 0;
 +
 +export function confirmDelete(itemName: string): Promise<boolean> {
@@ -67,7 +67,7 @@ diff --git a/src/pages/taskDetail.ts b/src/pages/taskDetail.ts
  import { navigate } from "../router";
 +import { confirmDelete } from "../ui/confirmDialog";
  
-@@ -40,6 +40,10 @@ export function bindTaskDetail(root: HTMLElement, task: Task): void {
+@@ -40,6 +40,8 @@ export function bindTaskDetail(root: HTMLElement, task: Task): void {
    const deleteButton = root.querySelector<HTMLButtonElement>("[data-delete-task]")!;
    deleteButton.addEventListener("click", async () => {
 -    await deleteTask(task.id);

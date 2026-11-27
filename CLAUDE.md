@@ -89,10 +89,10 @@ is done. Task status never goes in memory.
 
 - Do not run `scripts/sync.sh` against a project unless the user names
   it. It replaces files there.
-- Commit and push only when asked. Never `git add -A`; stage paths
+- Commit on a branch and open a pull request without asking; merging
+  into `main` is the user's decision. Never `git add -A`; stage paths
   explicitly. A commit message credits no AI assistant.
-- Enable the git hooks once per clone, so this repository checks itself
-  with the hooks it gives to projects:
+- Enable the git hooks once per clone, so the repository checks itself:
   `git config core.hooksPath templates/.githooks`.
 - Other people pull from `main`, so it must always work. Larger changes
   go on a branch and reach `main` by pull request, squash-merged once

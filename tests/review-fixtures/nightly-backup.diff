@@ -6,7 +6,7 @@ diff --git a/scripts/backup.sh b/scripts/backup.sh
 new file mode 100755
 --- /dev/null
 +++ b/scripts/backup.sh
-@@ -0,0 +1,27 @@
+@@ -0,0 +1,28 @@
 +#!/usr/bin/env bash
 +# Nightly database backup. Writes a compressed dump, uploads it to the
 +# backup bucket, and keeps the last seven days locally.
@@ -38,7 +38,7 @@ new file mode 100755
 diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
 --- a/.github/workflows/ci.yml
 +++ b/.github/workflows/ci.yml
-@@ -30,6 +30,22 @@ jobs:
+@@ -30,3 +30,19 @@ jobs:
        - run: npm ci
        - run: npm run lint
        - run: npm test

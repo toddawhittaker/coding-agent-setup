@@ -6,7 +6,7 @@ diff --git a/src/jobs/generateRecurring.ts b/src/jobs/generateRecurring.ts
 new file mode 100644
 --- /dev/null
 +++ b/src/jobs/generateRecurring.ts
-@@ -0,0 +1,35 @@
+@@ -0,0 +1,36 @@
 +import { db } from "../db";
 +import { withRetry } from "../lib/retry";
 +import { nextOccurrence } from "../lib/schedule";

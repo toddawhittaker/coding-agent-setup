@@ -17,9 +17,22 @@ fi
 cd "$cwd" 2>/dev/null || exit 0
 
 [ -f Makefile ] || exit 0
+
+# has_target <name>: true unless make says it has no rule for <name>. A
+# dry run that fails for any other reason (a Makefile that does not
+# parse, a missing prerequisite) still counts as defined, so the real
+# run below reports the failure instead of this hook skipping it.
+has_target() {
+  local out
+  out="$(LC_ALL=C make -n "$1" 2>&1 >/dev/null)" && return 0
+  case "$out" in
+    *"No rule to make target '$1'."* | *"No rule to make target \`$1'."* | *"don't know how to make $1."*) return 1 ;;
+  esac
+  return 0
+}
 target=verify-fast
-make -n "$target" >/dev/null 2>&1 || target=verify
-make -n "$target" >/dev/null 2>&1 || exit 0
+has_target "$target" || target=verify
+has_target "$target" || exit 0
 
 # Hooks do not see the PATH that use-node.sh sets for Bash calls, so find
 # the .nvmrc Node again here.

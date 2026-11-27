@@ -55,7 +55,8 @@ An epic follows the `epic-run` skill, a code quality audit
   step) and a "Log" of dated lines. Delete it when the work is merged.
 - Update it in the same batch of tool calls as other work, never as a
   step by itself: a tool call made alone costs a full re-read of the
-  conversation.
+  conversation. The one exception is the idle checkpoint hook, which
+  asks for that single write.
 - Memory is for facts that stay true after the work is done, never task
   status.
 
@@ -63,7 +64,8 @@ An epic follows the `epic-run` skill, a code quality audit
 
 - `make verify` is the contract for the local checks (typecheck, lint,
   unit tests, whatever the stack has). The first epic creates it; until
-  then the Stop hook skips.
+  then the Stop hook skips and a pull request has no merge check to
+  run.
 - Tests are part of done. Logic ships with unit tests; a change a user
   can see ships with end-to-end tests too. Design tests from the SPEC.md
   invariant, not from what the code happens to do.
@@ -84,6 +86,11 @@ open this one.
   decision. Prepare the pull request (docs/WORKFLOW.md, "Pull
   requests"), then report and stop. The one exception is the planning
   before the first epic (docs/WORKFLOW.md, "Branches").
+- Work happens on a branch. Commit there as often as the work needs,
+  push it and open the pull request without asking. Only a merge into
+  `main` waits for the user.
+- A one-off change that belongs to no epic goes on a short branch cut
+  from `main`, with a pull request into `main` for the user to merge.
 - The merge check run locally is the merge gate, plus the continuous
   integration checks where the project has them (docs/WORKFLOW.md,
   "Checks").

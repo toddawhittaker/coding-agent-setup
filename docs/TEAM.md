@@ -30,6 +30,11 @@ A feature moves through the team like this:
 
 The `epic-run` skill is the step-by-step version of this list.
 
+Agents commit on their branches and open pull requests without asking;
+the only step that waits for you is a merge into `main`. A one-off
+change that belongs to no epic skips the epic: it goes on a short branch
+cut from `main`, with a pull request into `main` for you to merge.
+
 The `refactor-audit` skill is for improving code that already works. It
 has architect audit each area, sorts what comes back into refactorings,
 defects and matters of taste, ranks the refactorings, and runs the

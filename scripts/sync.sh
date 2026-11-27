@@ -21,9 +21,18 @@ git -C "$target" rev-parse --show-toplevel >/dev/null 2>&1 ||
 
 shared=(.claude/agents .claude/skills .claude/hooks .claude/output-styles .claude/team)
 
-# A shared file with uncommitted changes in the project would be lost for
-# good, so stop and let the owner commit or discard them first.
-dirty="$(git -C "$target" status --porcelain -- "${shared[@]}")"
+# Every shared file, as a path from the root of either repository.
+files=()
+for dir in "${shared[@]}"; do
+  while IFS= read -r -d '' file; do
+    files+=("${file#"$here"/}")
+  done < <(find "$here/$dir" -type f -print0 | sort -z)
+done
+
+# A project's copy with uncommitted changes would be lost for good, so
+# stop and let the owner commit or discard them first. A file the project
+# added under a name of its own is never replaced, so it is not checked.
+dirty="$(git -C "$target" status --porcelain -- "${files[@]}")"
 if [ -n "$dirty" ]; then
   {
     echo "sync: $target has uncommitted changes in files this script replaces:"
@@ -51,10 +60,8 @@ put() {
 }
 
 echo "Shared files:"
-for dir in "${shared[@]}"; do
-  while IFS= read -r -d '' file; do
-    put "$file" "$target/${file#"$here"/}" replace
-  done < <(find "$here/$dir" -type f -print0 | sort -z)
+for file in "${files[@]}"; do
+  put "$here/$file" "$target/$file" replace
 done
 
 echo "Starter files:"

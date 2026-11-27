@@ -67,7 +67,8 @@ a phone. The few design rules that hold on every screen.
 |---|---|---|
 | 1. <name> | <What a person can do when it is done> | R1, R2 |
 
-Epic 1 also sets the project up so that `make verify` runs.
+Epic 1 also sets the project up, so that its local checks run with one
+command.
 
 Milestone gates: after epic <n>, <what is reviewed before going on>.
 
