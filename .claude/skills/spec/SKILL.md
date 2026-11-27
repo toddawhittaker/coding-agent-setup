@@ -104,7 +104,11 @@ once in brackets. A fluent reader gets the team's words directly.
 
 ## Changing an approved spec, or adding a feature
 
-The spec changes before the code does. Ask only what the change needs.
+The spec changes before the code does. The one exception is a ruling
+made while an epic runs: the epic's closing task writes it into the
+spec, by the numbering and status-line rules below, as a change the
+user approves at the epic pull request (docs/WORKFLOW.md, "Epic
+plans"). Ask only what the change needs.
 For a new feature, interview on that feature alone, then add its story,
 its requirements and an epic for it. Give new requirements the next free
 numbers and never renumber old ones, because plans, commits and tests
@@ -113,5 +117,5 @@ to the status line, and commit the way docs/WORKFLOW.md, "Branches",
 says. When the person has just decided the
 change in a dialog, do not ask them to approve it again: make it and say
 in one line what changed. If the change affects the vision or the
-stack, say so and make the matching change there in the same way. A new
-epic is then built with the `epic-run` skill.
+stack, say so and make the matching change there in the same way. Once
+the change is on `main`, a new epic is built with the `epic-run` skill.

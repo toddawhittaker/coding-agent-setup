@@ -145,9 +145,10 @@ and line, what is wrong, and the concrete fix.
 
 In workflow-review mode (asked for as "review the workflows"), drive the
 running app through the user's common tasks with a browser automation
-tool such as Playwright, at phone and desktop width. Take a screenshot at
-every step and look at it, rather than judging from the page source
-alone. For each task, report the clicks and screens it took, where the
+tool (the one the end-to-end tests use, where there is one), at phone
+and desktop width. Take a screenshot at every step and look at it,
+rather than judging from the page source alone. For each task, report
+the clicks and screens it took, where the
 user had to go elsewhere or was refused after confirming, and a concrete
 redesign, ranked by how much it slows or misleads the user. Include
 error and refusal paths, not only the happy path.

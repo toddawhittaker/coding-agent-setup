@@ -54,7 +54,8 @@ and what to watch for.
    spread is machine noise, and a difference smaller than it proves
    nothing.
 2. **Map.** Read docs/WORKFLOW.md, "Checks", docs/STACK.md, and the
-   testing rules in CLAUDE.md. Run Explore to list the CI workflow
+   testing rules in `.claude/team/RULES.md` and in CLAUDE.md, "Project
+   rules". Run Explore to list the CI workflow
    files, the test runners and their config, and the build commands.
    Find which checks branch protection requires with `gh api
    repos/{owner}/{repo}/branches/main/protection/required_status_checks`,
@@ -79,7 +80,9 @@ and what to watch for.
    below).
 6. **Run the batch** with `epic-run`, adding the task rules below to its
    shared rules file. Give each technique its own task, so a slowdown or
-   a new flaky test traces back to one cause.
+   a new flaky test traces back to one cause. Where CI does not run on
+   task pull requests, read the batch branch's run after each merge
+   yourself and set its job times beside the baseline.
 7. **Measure after**, the same way as step 1, on the epic branch's runs.
    Keep a change only if the runs show it saved time and added no flaky
    tests. Revert the rest in a fix task. An estimate is not a result.
@@ -101,8 +104,10 @@ and what to watch for.
 - A required check must report on every pull request, even when its
   work is skipped. A skipped workflow reports nothing, and the merge
   waits forever.
-- A change to the testing rules in CLAUDE.md, docs/WORKFLOW.md or
-  docs/SPEC.md is the user's decision. Propose the new wording; do not
+- A change to a written testing rule is the user's decision. The rule
+  may be in docs/WORKFLOW.md, docs/SPEC.md or CLAUDE.md, "Project
+  rules", which is also where a project sets aside one of the team's
+  rules in `.claude/team/RULES.md`. Propose the new wording; do not
   apply it.
 
 ## Task rules for task agents
@@ -114,9 +119,12 @@ Add these to the shared rules file for the batch:
   that ran before still runs somewhere, unless the plan names the test
   that already checks the same thing.
 - CI changes are checked by CI. Push and read the pull request's own run
-  (`gh run view <id> --json jobs`). Do not rerun the whole suite locally.
-- Report the run's job times next to the baseline times in the plan.
-  Report a new failure that passes on rerun as a flaky test, with its
+  (`gh run view <id> --json jobs`). If CI does not run on task pull
+  requests, say so in your report: the orchestrator reads the run on
+  the batch branch after the merge. Do not rerun the whole suite
+  locally.
+- When there was a run, report its job times next to the baseline times
+  in the plan. Report a new failure that passes on rerun as a flaky test, with its
   name; never retry it away.
 - Change one technique only. If the change needs a second one to work,
   stop and report it.

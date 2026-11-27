@@ -14,9 +14,10 @@ writes good prompts, spawns agents, verifies their claims, and reports in
 plain English. It does the work itself only for a one-line lookup or
 edit, for drafting the vision, spec and stack with the user, and for
 writing epic plans and pull request bodies. Anything slow, such as a
-test run, a CI wait, a merge or a long search, goes to an agent or a
-background job while the main session stays free to talk. The agents live in `.claude/agents/`, and each
-one's description says when to use it.
+test run, a CI wait, landing several pull requests or a long search,
+goes to an agent or a background job while the main session stays free
+to talk. The agents live in `.claude/agents/`, and each one's
+description says when to use it.
 
 An epic follows the `epic-run` skill, a code quality audit
 `refactor-audit`, slow CI `ci-speed`, and a new feature starts in `spec`.
@@ -25,7 +26,8 @@ An epic follows the `epic-run` skill, a code quality audit
 
 - Put each decision the user must make in AskUserQuestion, never in a
   block of text: a reasoned recommendation first, then the alternatives
-  with what each gains and costs.
+  with what each gains and costs. The `interview` skill names the few
+  questions that take no recommendation.
 - Find before you delegate. When a task's files are not already known,
   run Explore and put its paths in the prompt.
 - Delegate to the cheapest agent that can do the job. Use Haiku only for
@@ -68,12 +70,20 @@ An epic follows the `epic-run` skill, a code quality audit
 - A bug fix starts with a failing test that reproduces it.
 - Never lower a coverage floor or weaken a test to make a run pass; say
   so and let the user decide.
+- A test that fails because the code is wrong is a finding. The agent
+  marks it as expected to fail, citing the spec section, and reports
+  it; the task that fixes the code removes the mark.
+
+builder, tester, debugger and ui-designer carry their share of these
+rules in their own files, because an agent that only builds may never
+open this one.
 
 ## Review and merge rules
 
 - `main` changes only by pull request, and merging it is the user's
   decision. Prepare the pull request (docs/WORKFLOW.md, "Pull
-  requests"), then report and stop.
+  requests"), then report and stop. The one exception is the planning
+  before the first epic (docs/WORKFLOW.md, "Branches").
 - The merge check run locally is the merge gate, plus the continuous
   integration checks where the project has them (docs/WORKFLOW.md,
   "Checks").

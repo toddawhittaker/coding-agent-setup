@@ -39,9 +39,9 @@ claude
 ```
 
 To get updates later, pull this repository and run `scripts/sync.sh`
-again. Each sync replaces the project's agents, skills, hooks and output
-style with the copies from here, so change those here, not in the
-project. It never touches `CLAUDE.md` or the starter files
+again. Each sync replaces the project's agents, skills, hooks, output
+style and team rules with the copies from here, so change those here,
+not in the project. It never touches `CLAUDE.md` or the starter files
 (`.claude/settings.json`, `docs/WORKFLOW.md`); once written, those
 belong to the project.
 
@@ -155,8 +155,9 @@ off, and how to turn the output style on for a whole project.
 - **Write the vision, then the spec, then choose the stack, then code.**
   Agents test and review against the spec, not against what the code
   happens to do.
-- **One command is the contract.** `make verify` runs the fast checks. A
-  hook holds every agent that edits code to it.
+- **One command is the contract.** `make verify` runs a project's local
+  checks. A hook holds every agent that edits code to it, or to the
+  quicker `make verify-fast` where a project defines one.
 - **Reviewers report; they do not fix.** A finding needs a concrete
   scenario or a concrete simpler alternative, or it is not reported.
 - **You decide what merges into `main`.** Agents prepare the pull request
@@ -183,14 +184,15 @@ other script from this repository.
    it is not a git repository, run `git init` there.
 2. **Look before you copy.** If the folder already has `.claude/team-version`,
    this is an update: tell the person that the team's agents, skills,
-   hooks and output style will be replaced with the current copies, and
-   go on. Otherwise, if the folder has any files besides `.git` and a
+   hooks, output style and process rules will be replaced with the
+   current copies, and go on. Otherwise, if the folder has any files besides `.git` and a
    starting `README`, `LICENSE` or `.gitignore`, stop and warn the person in plain words before doing anything. Say what
    the copy will do to an existing project:
-   - Files in `.claude/agents/`, `.claude/skills/`, `.claude/hooks/` and
-     `.claude/output-styles/` that share a name with the team's are
-     replaced. Any rules about their product written in those files are
-     lost from the working copy (git history keeps the old version).
+   - Files in `.claude/agents/`, `.claude/skills/`, `.claude/hooks/`,
+     `.claude/output-styles/` and `.claude/team/` that share a name with
+     the team's are replaced. Any rules about their product written in
+     those files are lost from the working copy (git history keeps the
+     old version).
    - Their own `CLAUDE.md`, `.claude/settings.json` and
      `docs/WORKFLOW.md` are kept as they are. So the team's session
      hooks are not turned on until the settings are merged by hand, and

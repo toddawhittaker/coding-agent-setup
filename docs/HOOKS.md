@@ -41,7 +41,8 @@ action.
 
 ### What they need
 
-- `jq` for the four session hooks, and `git` for `handoff-check.sh`.
+- `jq` for every session hook except `use-node.sh`, and `git` for
+  `handoff-check.sh`.
   `verify-on-stop.sh` falls back to Python when `jq` is missing.
 - `make` for `verify-on-stop.sh`.
 - They are written for Linux, including Windows Subsystem for Linux. On
@@ -51,9 +52,9 @@ action.
 
 ### One copy runs, not two
 
-The four session hooks can also be installed for every project at once
-by copying them to `~/.claude/hooks/` and adding the same entries to
-`~/.claude/settings.json`. When a script of the same name exists there,
+The session hooks, all but `use-node.sh`, can also be installed for
+every project at once by copying them to `~/.claude/hooks/` and adding
+the same entries to `~/.claude/settings.json`. When a script of the same name exists there,
 the project copy exits at once, so nothing fires twice.
 
 ### Turning a hook off
@@ -68,7 +69,9 @@ it.
 
 These are git hooks, not Claude Code hooks: git runs them when you
 commit. Enable them once per clone with
-`git config core.hooksPath .githooks`.
+`git config core.hooksPath .githooks`. Unlike the session hooks, they
+refuse when they cannot check: `pre-commit` refuses every commit while
+gitleaks is not installed.
 
 | Hook | What it does |
 |---|---|

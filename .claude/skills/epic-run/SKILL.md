@@ -20,20 +20,24 @@ as a step by itself.
 ## Steps
 
 1. **Branch.** `git fetch origin`, then cut `epic/<n>-<name>` from the
-   current `origin/main` commit. Write that commit down; it is the base for
-   every wave-one agent.
+   current `origin/main` commit, and write that commit down. A fix batch
+   has no number in the SPEC.md epic list: name its branch
+   `epic/fix-<name>` and its plan `docs/EPIC-fix-<name>.md`.
 2. **Design (feature epics only).** Run architect before writing the plan.
    Fix batches skip this.
 3. **Plan.** Write `docs/EPIC-<n>.md` (tasks, owner agent, model, files
    each task may touch, issues it closes) and land it on the epic branch
-   through a plan PR. Ask the user plan questions one at a time with
-   AskUserQuestion, never in a block of text: the recommendation listed
-   first, and each alternative with what it gains and costs.
+   through a plan PR. Ask the user plan questions with AskUserQuestion,
+   a few to a round as the `interview` skill says, never in a block of
+   text: the recommendation listed first, and each alternative with what
+   it gains and costs.
    **Then stop for the user's approval.** Show the plan itself, not just a
    link: each task with its owner agent, model, files and issues, the
    waves, and the rulings made. Spawn no task agent until the user
    approves, unless the request already said to run the epic through
-   without stopping. Record the approval in `HANDOFF.md`.
+   without stopping. Record the approval in `HANDOFF.md`. The epic head
+   once the approved plan's PR has merged is the base for every wave-one
+   agent; write it down too.
 4. **Split tasks** so no two agents edit the same files. When files must
    overlap, chain them: the later task starts from the earlier task's
    head as soon as that head passes step 7, without waiting for its
@@ -48,16 +52,20 @@ as a step by itself.
    commit, the files in scope, and what done looks like.
 7. **Verify each report** before merging: read the diff, check that the
    files it claims are in the PR (`gh pr view <n> --json files`), and
-   rule on anything it did outside its file list. Then run the per-task
+   rule on anything it did outside its file list. A test it marked as
+   expected to fail is a finding, not a pass: the task that fixes the
+   code removes the mark. Then run the per-task
    check in your own background runs: the repo-wide fast checks (format,
    lint, typecheck), the unit tests for the changed packages or modules
    only, with the race detector or its equivalent on and no coverage
    floor, and the end-to-end tests for the pages the task touched (see
-   `ci-speed` TECHNIQUES.md, A5). This replaces `make verify` only when
-   continuous integration (CI) runs the full suite on each push to the
-   epic branch and you read that run after each merge; otherwise run
-   `make verify`. The cost: a change that breaks code importing it is
-   caught by CI after the merge, not before. After a merge, check that
+   `ci-speed` TECHNIQUES.md, A5). The fast checks and the unit-test
+   subset stand in for `make verify` only when continuous integration
+   (CI) runs the full suite on each push to the epic branch and you read
+   that run after each merge; otherwise run `make verify` in their
+   place. The end-to-end tests for the touched pages run either way. The
+   cost of the subset: a change that breaks code importing it is caught
+   by CI after the merge, not before. After a merge, check that
    push's run (`gh run list --branch epic/<n>-<name> --limit 1`) when it
    finishes; a failure becomes a fix task at once. Note its total time
    and slowest job, or take them from merger's report. When a full run
@@ -67,11 +75,12 @@ as a step by itself.
 8. **Land with gh.** Once a task PR passes step 7, run
    `gh pr merge --squash <n>`, confirm it merged, and delete its
    branch. A task PR into the epic has no human review; the user reviews
-   once, at the epic level. Never merge a PR into `main`. Main-into-epic
-   and epic-into-main use merge commits, so merge those yourself, never
-   through merger. Hand a list of task PRs to merger when there are
-   several to land, or one that conflicts. Give it the per-task check as
-   the command to run, say whether to wait for CI on each PR (only when
+   once, at the epic level. Never merge a PR into `main`; that is the
+   user's. A PR that brings `main` into the epic needs a merge commit,
+   so merge it yourself, never through merger. Hand merger a list of
+   task PRs when there are several to land, or a stacked branch to
+   rebuild (step 4). Give it the per-task check as the commands to run,
+   say whether to wait for CI on each PR (only when
    CI runs on task PRs), and give it the 30-minute limit from Gotchas.
    Merge only after reading the check result: never chain `gh pr merge`
    after a wait in one command.
@@ -83,8 +92,10 @@ as a step by itself.
      permissions, file paths or uploads, requests to addresses a user
      chose, webhooks, database queries built from input, or secrets;
    - a11y-reviewer when it touches the web UI;
-   - devops-reviewer when it touches a Dockerfile, a CI workflow, a
-     script, config or environment variables, or a database migration.
+   - devops-reviewer when it touches a Dockerfile or compose file, a CI
+     workflow, a shell script, a Makefile, config or environment
+     variables, or a database migration, or adds a dependency or a
+     service.
    After the last task before the closing task lands, run one integration
    review on the epic head: code-reviewer for how the tasks fit together
    and dead code across the repo, plus a11y-reviewer for flows that
@@ -100,19 +111,28 @@ as a step by itself.
     through code that did not change.
 12. **Closing task** (last task PR, after every fix has landed): write
     the epic's STATUS section from the task PR bodies, move the plan's
-    lasting rules (docs/WORKFLOW.md, "Epic plans"), delete the plan, and
-    carry a `Fixes #N` line for each issue. In the first epic, it also
-    deletes "Where the project stands" from CLAUDE.md and the "(to come)"
-    mark on `docs/STATUS.md`. Paste the rulings from
-    `HANDOFF.md` into its prompt; a worktree agent cannot see that file.
-13. **Epic PR into main.** Cite the SPEC.md and STACK.md sections and how
-    it was verified (WORKFLOW.md, "Pull requests"), and list any SPEC.md
-    change the closing task proposed, for the user to approve. Keep the
-    body in the scratchpad and create the PR with `gh pr create --base
-    main --body-file <path>`.
-14. **Check it yourself.** After merging `main` in, run `make verify` on
-    the epic head and read CI's full run on the epic PR yourself, not
-    just the merger's word.
+    lasting rules (docs/WORKFLOW.md, "Epic plans"), and delete the plan.
+    A rule it moves into SPEC.md takes the next free requirement number,
+    renumbers nothing, and adds `changed <date>` to the status line. In
+    the first epic, it also deletes "Where the project stands" from
+    CLAUDE.md and the "(to come)" mark on `docs/STATUS.md`, and fills in
+    what docs/WORKFLOW.md still has in angle brackets: the commands,
+    local development, CI, and the CI time target, set from the epic's
+    green full runs plus about a fifth. Paste the rulings from
+    `HANDOFF.md` and those run times into its prompt; a worktree agent
+    cannot see that file.
+13. **Check the epic head yourself.** If `main` has moved, bring it into
+    the epic (docs/WORKFLOW.md, "Branches"). Run `make verify` on the
+    epic head, and the full end-to-end suite too when no CI run covers
+    it. Open no PR into `main` while either fails.
+14. **Epic PR into main.** Cite the SPEC.md and STACK.md sections and how
+    it was verified (WORKFLOW.md, "Pull requests"), list any SPEC.md
+    change the closing task proposed, for the user to approve, and carry
+    a `Fixes #N` line for each issue the epic closes: GitHub closes an
+    issue only from a PR into the default branch. Keep the body in the
+    scratchpad and create the PR with `gh pr create --base main
+    --body-file <path>`. Then read CI's full run on the PR yourself; a
+    failure becomes a fix task.
 15. **Stop.** Report the PR, the time of CI's full run on it against
     the target, and wait. If SPEC.md marks a milestone gate after this
     epic, offer the architect's whole-system review and the `doc-check`

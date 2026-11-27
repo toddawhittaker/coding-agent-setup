@@ -49,11 +49,16 @@ hook puts that version on PATH in Claude sessions; people run `nvm use`.
 
 - `main` is always releasable. It changes only through a pull request.
   The one exception is before the first epic starts: the vision, the
-  spec, the stack and the filled-in starter files are committed straight
-  to `main`, because there is no code yet to break.
+  spec, the stack, `CLAUDE.md` and the filled-in starter files are
+  committed straight to `main`, because there is no code yet to break.
+- After the first epic, a change to one of those documents that is not
+  part of an epic goes on a short-lived branch named `docs/<slug>` and
+  reaches `main` by a pull request. An epic that depends on the change
+  is cut after that merge.
 - Each epic in the SPEC.md epic list gets a branch named
-  `epic/<n>-<slug>`, for example `epic/1-sign-in`. It also changes only
-  through a pull request.
+  `epic/<n>-<slug>`, for example `epic/1-sign-in`. A batch of fixes that
+  is not in that list has no number, so its branch is
+  `epic/fix-<slug>`. Both change only through a pull request.
 - Work happens on short-lived task branches cut from the epic branch,
   named `<epic-slug>/<task>`. A task branch is merged into its epic by
   pull request, squash merge, once the orchestrator has checked the work
@@ -70,7 +75,8 @@ hook puts that version on PATH in Claude sessions; people run `nvm use`.
 
 An epic's detailed plan, `docs/EPIC-<n>.md` (its rulings, task table and
 check steps), lives only on the epic branch, so every agent working from a
-checkout can read it.
+checkout can read it. A batch of fixes names its plan
+`docs/EPIC-fix-<slug>.md`.
 
 - Code comments, tests and other docs cite SPEC.md sections or decision
   records, never the plan, because the plan goes away.
@@ -78,8 +84,9 @@ checkout can read it.
   rules out of it, a sentence or two each. A rule about how to build
   goes in STACK.md, "Notes for the builders"; a rule about what the
   product does goes to SPEC.md as a proposed change the user approves at
-  the epic pull request. Any "why" a later reader will ask goes in a
-  decision record. Then it deletes the plan.
+  the epic pull request, with the next free requirement number and
+  `changed <date>` on the status line. Any "why" a later reader will ask
+  goes in a decision record. Then it deletes the plan.
 - Parallel task pull requests do not edit `docs/STATUS.md`, because they
   would all conflict on it. Each one puts its proposed STATUS line (what it
   delivered, gaps left) in its pull request body instead. The closing task
@@ -110,7 +117,7 @@ system, one area per run. The user picks which findings become an epic.
 Every pull request cites the SPEC.md and STACK.md sections it serves and
 says how it was verified. The merge check in "Checks" must pass.
 
-There are two kinds of pull request, merged by different people:
+There are three kinds of pull request:
 
 - A **task pull request**, from a task branch into its epic, is squash
   merged by the orchestrator once it has checked the work and the merge
@@ -121,9 +128,13 @@ There are two kinds of pull request, merged by different people:
   the `epic-run` skill have run over the epic head, every required finding
   is fixed or explicitly deferred, and the checks are green. Only the
   user merges an epic pull request into `main`.
+- A **documents pull request**, from a `docs/<slug>` branch into `main`,
+  changes only the vision, the spec, the stack or `CLAUDE.md`. Only the
+  user merges it.
 
-The merger agent lands a list of task pull requests, or one that
-conflicts. It reruns its check up to twice when a failure looks like a
+The merger agent lands a list of task pull requests, and rebuilds a
+stacked branch whose base was squash-merged. It escalates any other
+conflict. It reruns its check up to twice when a failure looks like a
 flake, and escalates anything else. It never edits code to make a check
 pass.
 

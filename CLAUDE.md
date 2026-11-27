@@ -35,12 +35,13 @@ team is and how it works belongs under `docs/`.
 
 - This repository is the only place a shared file is edited. When a
   project's copy has a good change, bring the change here, then sync.
-- Shared files name no product, framework, language or cloud. Two
-  exceptions: GitHub, where pull requests live, and the optional hooks for
-  projects that use Node. A rule that is true for one project belongs in
-  that project's `CLAUDE.md` or spec. If an agent needs a project fact, it
-  reads it from the files listed in docs/TEAM.md, "What the agents expect
-  from a project".
+- Shared files name no product, framework, language or cloud. Three
+  exceptions: GitHub, where pull requests live; Dockerfiles and compose
+  files, because a container is the team's default packaging; and the
+  optional hooks for projects that use Node. A rule that is true for one
+  project belongs in that project's `CLAUDE.md` or spec. If an agent
+  needs a project fact, it reads it from the files listed in
+  docs/TEAM.md, "What the agents expect from a project".
 - The agents cite sections of a project's `docs/WORKFLOW.md` and
   `CLAUDE.md` by heading, and `.claude/team/RULES.md` too. If you rename
   a heading in `templates/`, `.claude/team/RULES.md` or
@@ -57,8 +58,9 @@ team is and how it works belongs under `docs/`.
 - When an agent, hook or skill is added, removed or renamed, update the
   tables in docs/TEAM.md, docs/HOOKS.md, `README.md` and
   `.claude/team/RULES.md` when it names it, in the same change.
-- A hook must exit 0 and do nothing when its tool or its input is
-  missing. A broken hook stops a session; a skipped one does not.
+- A Claude Code hook must exit 0 and do nothing when its tool or its
+  input is missing. A broken hook stops a session; a skipped one does
+  not. The git hooks refuse a commit they cannot check, on purpose.
 - Write for a reader new to the project: plain English, short
   sentences, and a term or abbreviation spelled out the first time.
 
@@ -79,8 +81,6 @@ is done. Task status never goes in memory.
   against a throwaway repository (`git init` in the scratchpad) and read
   its output: once into an empty repository, and again after committing.
 - After changing a reviewer agent, run the self-test in docs/SELFTEST.md.
-  It gives each reviewer a change with a known defect planted in it and
-  reports what the reviewer caught.
 - After changing any other agent, start `claude` here and give that
   agent a small real task. A file that passes `make verify` can still be
   a bad prompt.

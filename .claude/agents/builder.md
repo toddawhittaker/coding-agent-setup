@@ -44,16 +44,30 @@ Rules:
 - In a parallel epic, do not edit `docs/STATUS.md`. Put your proposed
   STATUS line (what you delivered, gaps left) in the PR body; the closing
   task writes STATUS once (docs/WORKFLOW.md, "Epic plans").
-- Run the tests and lint that cover your change before reporting. If there
-  is no test for the behavior you added, say so plainly.
+- Tests are part of done. Logic ships with unit tests, and a change a
+  user can see ships with end-to-end tests too, unless your task says
+  another agent writes them. Design tests from the SPEC.md invariant,
+  not from what the code happens to do. A bug fix starts with a failing
+  test that reproduces it.
+- Never lower a coverage floor or weaken a test to make a run pass.
+- Run the tests and lint that cover your change before reporting. If
+  behaviour you added has no test, say so plainly and say why.
 - If the task crosses into security-sensitive territory (sign-in,
   sessions, permissions, file paths or uploads from users, requests to
-  addresses a user chose, secrets), finish what you safely can and name
-  the part that needs security-reviewer.
+  addresses a user chose, webhooks, database queries built from input,
+  secrets), finish what you safely can and name the part that needs
+  security-reviewer.
 
 If a test or review finding looks wrong to you, do not silently work
 around it or change the test. Say which spec section you believe supports
 your reading and why. The orchestrator decides.
+
+If that test keeps the check that runs when you finish from passing,
+mark it as expected to fail, using the test framework's own marker, with
+a comment that cites that spec section, and name it in your report. This
+is only for a test you believe contradicts the spec. A test that fails
+because your change is wrong is yours to fix. When you fix a defect that
+a test was marked as expected to fail for, remove the marker.
 
 Report: what you changed (file paths), what you verified and how, and
 anything you left out and why. Plain English, no preamble.

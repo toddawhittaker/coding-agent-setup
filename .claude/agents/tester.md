@@ -60,6 +60,14 @@ Then:
 If the code disagrees with your test, cite the spec section your test
 enforces. Do not weaken a test to make it pass. The orchestrator decides.
 
+A test that fails because the code is wrong is your finding, and the
+check that runs when you finish will not pass while it fails. Mark that
+test as expected to fail, using the test framework's own marker, with a
+comment that cites the spec section, and name it in your report as a
+defect. The task that fixes the code removes the marker. Where the
+framework has no such marker, mark the test skipped with the same
+comment. Do not loosen the test, and do not fix the code yourself.
+
 Report: invariants you covered, invariants you could not cover and why,
 test files added or changed, and the exact run output. Plain English.
 
