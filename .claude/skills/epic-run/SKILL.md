@@ -40,9 +40,9 @@ action, never as a step by itself.
    merge or its review. After the earlier PR squash-merges, the later
    agent merges the epic branch in (or merger rebuilds its branch by
    diff-apply), so its PR shows only its own change.
-5. **Pick models** per the delegation rules in CLAUDE.md: Haiku for
-   mechanical work, Sonnet at high effort when the prompt settles every
-   choice, Opus for design or diagnosis.
+5. **Pick models** per CLAUDE.md, "Orchestration rules": Haiku for
+   mechanical work, and otherwise the model and effort in the agent's
+   file.
 6. **Write the shared rules file** in the scratchpad (template below) and
    point every task prompt at it. Each prompt adds the task row, the base
    commit, the files in scope, and what done looks like.
@@ -68,9 +68,11 @@ action, never as a step by itself.
    `gh pr merge --squash <n>`, confirm it merged, and delete its
    branch. A task PR into the epic has no human review; the user reviews
    once, at the epic level. Never merge a PR into `main`. Main-into-epic
-   and epic-into-main use merge commits. Hand a list of PRs to merger
-   when there are several to land, or one that conflicts, and give it
-   the per-task check as the command to run.
+   and epic-into-main use merge commits, so merge those yourself, never
+   through merger. Hand a list of task PRs to merger when there are
+   several to land, or one that conflicts. Give it the per-task check as
+   the command to run, say whether to wait for CI on each PR (only when
+   CI runs on task PRs), and give it the 30-minute limit from Gotchas.
    Merge only after reading the check result: never chain `gh pr merge`
    after a wait in one command.
 9. **Reviews, per task as it lands.** As soon as a task PR merges, start
@@ -83,9 +85,10 @@ action, never as a step by itself.
    - a11y-reviewer when it touches the web UI;
    - devops-reviewer when it touches a Dockerfile, a CI workflow, a
      script, config or environment variables, or a database migration.
-   After the last task lands, run one integration review on the epic
-   head: code-reviewer for how the tasks fit together and dead code
-   across the repo, plus a11y-reviewer for flows that cross tasks.
+   After the last task before the fold lands, run one integration
+   review on the epic head: code-reviewer for how the tasks fit together
+   and dead code across the repo, plus a11y-reviewer for flows that
+   cross tasks. Land its fixes before the fold task starts.
 10. **Fix round, per task.** Rule on each finding as its review returns:
     fix now, or record as a STATUS gap. A fix goes into the next task of
     the same lane when one is still to run, otherwise into a small fix
@@ -95,10 +98,11 @@ action, never as a step by itself.
     real database, a deployed preview, an outside service). Size it to
     what the epic touched; skip it when the epic reaches that system only
     through code that did not change.
-12. **Fold task** (last task PR): write the epic's STATUS section from the
-    task PR bodies, move lasting rules into SPEC.md, put any "why" into a
-    decision record under docs/adr/, delete the plan, and carry a
-    `Fixes #N` line for each issue. Take what it needs from `HANDOFF.md`.
+12. **Fold task** (last task PR, after every fix has landed): write the
+    epic's STATUS section from the task PR bodies, fold the plan's
+    lasting rules (docs/WORKFLOW.md, "Epic plans"), delete the plan, and
+    carry a `Fixes #N` line for each issue. Paste the rulings from
+    `HANDOFF.md` into its prompt; a worktree agent cannot see that file.
 13. **Epic PR into main.** Cite the SPEC.md and STACK.md sections and how
     it was verified (WORKFLOW.md, "Pull requests"). Keep the body in the
     scratchpad and create the PR with `gh pr create --base main
@@ -156,7 +160,8 @@ docs/EPIC-<n>.md on the epic branch; read your task's row.
 - Before the PR (fast checks only): every command you run must finish in
   under 3 minutes, in the foreground. Run <the fast checks, from
   docs/WORKFLOW.md "Checks">, the unit tests for what you changed, and the
-  end-to-end tests for the pages your files touch. Never run the full
+  end-to-end tests for the pages your files touch. The Stop hook's check
+  is the one exception to the 3-minute limit. Never run the full
   end-to-end suite: the orchestrator runs its checks, CI runs the full
   suite, and failures come back to you. Report the commands and counts.
 - Do not edit docs/STATUS.md, the plan, or the SPEC.md epic list. Put a
@@ -165,7 +170,8 @@ docs/EPIC-<n>.md on the epic branch; read your task's row.
   up.
 - PR into `epic/<n>-<name>`, not main, with `gh pr create --base
   epic/<n>-<name> --body-file <path>`. Body: `Refs #N`, the SPEC.md
-  section served, how it was verified, the STATUS line. Do not merge.
+  and STACK.md sections served, how it was verified, the STATUS line.
+  Do not merge.
 - Stay inside your listed files; name any exception in the report.
 - Never touch a real deployment or a container you did not create.
 - If a choice is left open, stop and report it rather than guessing.

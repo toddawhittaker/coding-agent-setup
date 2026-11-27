@@ -11,7 +11,7 @@ frontmatter of each agent that uses it.
 
 | Script | Runs | What it does |
 |---|---|---|
-| `verify-on-stop.sh` | When builder, tester, debugger or ui-designer tries to finish | Runs `make verify` in the agent's folder. If it fails, the agent is sent back with the last 40 lines of output. Skips a project with no `verify` target |
+| `verify-on-stop.sh` | When builder, tester, debugger or ui-designer tries to finish | Runs `make verify-fast` in the agent's folder, or `make verify` when there is no `verify-fast` target. If it fails, the agent is sent back with the last 40 lines of output. Skips a project with neither target |
 | `use-node.sh` | Session start | Puts the Node version named in `.nvmrc` on PATH for every command Claude runs. Does nothing without `.nvmrc` or nvm |
 | `node-path.sh` | Never by itself | Shared helper that finds the nvm Node folder for the two scripts above |
 | `idle-checkpoint.sh` | Each prompt (`disarm`) and each finished turn (`arm`) | After 50 idle minutes, wakes Claude once to write its resume point to `HANDOFF.md`, before the prompt cache expires and resuming gets slow and costly. One save per idle stretch |

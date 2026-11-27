@@ -81,9 +81,10 @@ Add these to the shared rules file for the batch:
   exactly as they are: public interfaces and HTTP APIs, database schemas,
   file and storage formats, URLs, error messages a caller could depend
   on, and anything a user sees.
-- Pin the behaviour first. Before restructuring code that no test would
-  notice breaking, add tests that pass on the code as it is now. Commit
-  them alone, then refactor. For a stylesheet or template the behaviour
+- Pin the behaviour first. If your task row says an earlier task pinned
+  it, start from that task's head. Otherwise, before restructuring code
+  that no test would notice breaking, add tests that pass on the code as
+  it is now. Commit them alone, then refactor. For a stylesheet or template the behaviour
   is the rendered pixels: take screenshots across pages, themes, widths
   and states before, and require identical pixels after. Any difference
   is a failing test.
@@ -104,14 +105,16 @@ Add these to the shared rules file for the batch:
   finish the rest.
 - If the problem you fixed grew by accident (duplicate rules, bypassed
   tokens), add the check that would have caught it to the project's fast
-  verify step, so it cannot grow back.
+  verify step, so it cannot grow back. If that file is not in your task's
+  list, propose the check in your report instead.
 ```
 
 ## Gotchas
 
-- A task that pins behaviour and the task that then restructures the same
-  code overlap in files. Chain them: tester first, then builder from
-  tester's head.
+- When pinning needs real test design (a large area with few tests),
+  make it a tester task of its own and chain the builder task from
+  tester's head, since the two overlap in files. Otherwise one task pins
+  and refactors.
 - An audit of a large repository returns more than one batch can hold.
   Run the top of the list and leave the rest as issues, rather than
   growing the batch.

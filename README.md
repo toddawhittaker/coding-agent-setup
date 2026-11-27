@@ -124,7 +124,7 @@ run it, so a hook is how you get behaviour that happens every time.
 
 | Hook | What it does |
 |---|---|
-| [verify-on-stop.sh](.claude/hooks/verify-on-stop.sh) | Runs `make verify` when an agent that edits code tries to finish, and sends it back if the check fails |
+| [verify-on-stop.sh](.claude/hooks/verify-on-stop.sh) | Runs `make verify-fast` (or `make verify` when there is none) when an agent that edits code tries to finish, and sends it back if the check fails |
 | [use-node.sh](.claude/hooks/use-node.sh) | Uses the Node version named in `.nvmrc`, if there is one |
 | [idle-checkpoint.sh](.claude/hooks/idle-checkpoint.sh) | After 50 idle minutes, has Claude save its place to `HANDOFF.md` |
 | [context-alert.sh](.claude/hooks/context-alert.sh) | Tells you when the conversation is getting long |

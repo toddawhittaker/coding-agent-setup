@@ -11,13 +11,17 @@ machine-readable output.
 
 ## Checks
 
-`make verify` run locally on a pull request's head commit is the check
-that gates every merge. It runs the fast checks: `<typecheck, lint, unit
-tests; list the make targets>`. The orchestrator or the merger agent runs
-it before merging. While CI runs the full suite on each epic push, a task
-pull request may use the smaller per-task check in the `epic-run` skill.
-`make test` runs the full test suite, and `<make test-pkgs PKGS="...">`
-runs just the named packages through the same parallel runner.
+`make verify` runs the full local checks: `<typecheck, lint, unit
+tests; list the make targets>`. Run on a pull request's head commit, it is
+the merge check. While CI runs the full suite on each epic push, the merge
+check for a task pull request is the smaller per-task check in the
+`epic-run` skill instead. The orchestrator or the merger agent runs the
+merge check before merging. `make test` runs the full test suite, and
+`<make test-pkgs PKGS="...">` runs just the named packages through the
+same parallel runner. `<make verify-fast>` runs the checks that finish in
+a few minutes (format, lint, typecheck); an agent's Stop hook runs it, or
+`make verify` when it is missing. Leave it out if `make verify` is that
+fast already.
 
 `<Describe continuous integration (CI) here once it exists: which
 workflow file, when it runs, and which job must pass. Until then, say
@@ -51,7 +55,8 @@ hook puts that version on PATH in Claude sessions; people run `nvm use`.
 - Work happens on short-lived task branches cut from the epic branch,
   named `<epic-slug>/<task>`. A task branch is merged into its epic by
   pull request, squash merge, once the orchestrator has checked the work
-  and `make verify` passes. No person reviews a task pull request.
+  and the merge check in "Checks" passes. No person reviews a task pull
+  request.
 - When an epic's acceptance criteria are met and its epic-level review is
   done, the epic branch is merged into `main` by pull request with a merge
   commit, so the epic's history is kept.
@@ -98,13 +103,14 @@ system, one area per run. The user picks which findings become an epic.
 ## Pull requests
 
 Every pull request cites the SPEC.md and STACK.md sections it serves and
-says how it was verified. `make verify` must pass.
+says how it was verified. The merge check in "Checks" must pass.
 
 There are two kinds of pull request, merged by different people:
 
 - A **task pull request**, from a task branch into its epic, is squash
-  merged by the orchestrator once it has checked the work and `make verify`
-  passes. Review happens once, later, over the whole epic.
+  merged by the orchestrator once it has checked the work and the merge
+  check passes. The reviewers look at each task after it lands, and at
+  the whole epic before its pull request opens.
 - An **epic pull request**, from an epic branch into `main`, is opened
   only after every task pull request has landed, the reviewers named in
   the `epic-run` skill have run over the epic head, every required finding

@@ -4,7 +4,7 @@ description: |
   Reviews a change or subsystem against the project's trust boundaries:
   the security section of docs/SPEC.md and the "Project rules" in
   CLAUDE.md. Reports findings ranked by severity with a concrete failure
-  scenario for each. Use before merging anything that touches sign-in,
+  scenario for each. Use on any change that touches sign-in,
   sessions, permissions, file paths or uploads, requests to addresses a
   user chose, webhooks, database queries built from input, or secrets.
   Read-only: it does not fix what it finds.

@@ -109,8 +109,8 @@ setup` can pick up in a later session where an earlier one stopped.
 |---|---|---|---|
 | Explore | Finds files and lines; quotes, never judges | Haiku, low | No |
 | architect | Placement, reuse, task ownership, spec and stack options, milestone reviews | Opus, high | No |
-| builder | Implements one scoped change against a spec section | Opus, low | Yes |
-| tester | Decides what must be true and proves it with tests | Opus, low | Yes |
+| builder | Implements one scoped change against a spec section | Opus, medium | Yes |
+| tester | Decides what must be true and proves it with tests | Opus, medium | Yes |
 | debugger | Reproduces a failure, finds the root cause, makes the narrow fix | Opus, high | Yes |
 | ui-designer | Builds screens from user goals; also reviews designs and workflows | Opus, medium | Yes |
 | code-reviewer | Bugs first, then simpler alternatives | Opus, medium | No |
@@ -119,8 +119,9 @@ setup` can pick up in a later session where an earlier one stopped.
 | devops-reviewer | Build, CI, config, containers, migrations, rollback | Opus, medium | No |
 | merger | Lands a list of task pull requests; escalates real failures | Sonnet, low | No |
 
-The four agents that edit files have a Stop hook that runs `make verify`
-and will not let them finish while it fails ([docs/HOOKS.md](HOOKS.md)).
+The four agents that edit files have a Stop hook that runs `make
+verify-fast` (or `make verify` when there is none) and will not let them
+finish while it fails ([docs/HOOKS.md](HOOKS.md)).
 
 ## What the agents expect from a project
 
@@ -135,7 +136,7 @@ product from files in your repository, so those files must exist:
 | `docs/STACK.md` | Technology choices and the `make` targets |
 | `docs/WORKFLOW.md` | Branches, checks, pull requests. Keep its section headings; agents cite them |
 | `docs/adr/` | Decision records: one short file per choice a reader will ask "why" of |
-| `make verify` | The fast checks. The one command every agent and hook agrees on |
+| `make verify` | The full local checks. The one command every agent and hook agrees on. An optional `make verify-fast` runs only the quick ones, for the Stop hook |
 
 `scripts/sync.sh` gives a new project a starter `CLAUDE.md`,
 `docs/WORKFLOW.md` and decision record template. You write the vision,
@@ -143,8 +144,9 @@ spec and stack with Claude, through the `project-setup` skill.
 
 ## Changing the model an agent uses
 
-The table above is the default. Opus builders give the best results and
-use a small plan's limits quickly. To change it for one project without
+The table above is the default. Opus at medium effort does clearly
+better than Sonnet at high effort for under twice the cost, and Opus at
+low effort does worse than either. To save cost for one project without
 editing a shared file, add a line to that project's `CLAUDE.md` under
 "Orchestration rules", for example:
 
