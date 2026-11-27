@@ -17,6 +17,7 @@ frontmatter of each agent that uses it.
 | `idle-checkpoint.sh` | Each prompt (`disarm`) and each finished turn (`arm`) | After 50 idle minutes, wakes Claude once to write its resume point to `HANDOFF.md`, before the prompt cache expires and resuming gets slow and costly. One save per idle stretch |
 | `context-alert.sh` | Each prompt | Shows you one line once the conversation passes 256,000 tokens. It tells Claude nothing; when to start a new session is your call |
 | `turn-stamp.sh` | Each finished turn | Prints the date, time and context size |
+| `handoff-check.sh` | Session start | Shows you one line when `HANDOFF.md` looks finished: the branch on its `Branch:` line is gone or already merged into the default branch, or, with no branch to judge, the file has not changed in seven days. It tells Claude nothing; deleting the file is your call |
 
 ### Settings you can change
 
@@ -28,6 +29,7 @@ Set these as environment variables, for example in the `env` block of
 | `CONTEXT_ALERT_TOKENS` | `256000` | Where `context-alert.sh` starts warning |
 | `CHECKPOINT_IDLE` | `3000` | Idle seconds before `idle-checkpoint.sh` wakes Claude |
 | `CHECKPOINT_STATE` | `~/.claude/hooks/state` | Where the checkpoint keeps its small state files |
+| `HANDOFF_STALE_DAYS` | `7` | Days unchanged before `handoff-check.sh` calls a handoff with no branch to judge out of date |
 
 ### A hook that talks to Claude changes what Claude does
 
@@ -39,8 +41,8 @@ action.
 
 ### What they need
 
-- `jq` for the three session hooks. `verify-on-stop.sh` falls back to
-  Python when `jq` is missing.
+- `jq` for the four session hooks, and `git` for `handoff-check.sh`.
+  `verify-on-stop.sh` falls back to Python when `jq` is missing.
 - `make` for `verify-on-stop.sh`.
 - They are written for Linux, including Windows Subsystem for Linux. On
   macOS, `turn-stamp.sh` and `context-alert.sh` need `tac` from GNU
@@ -49,7 +51,7 @@ action.
 
 ### One copy runs, not two
 
-The three session hooks can also be installed for every project at once
+The four session hooks can also be installed for every project at once
 by copying them to `~/.claude/hooks/` and adding the same entries to
 `~/.claude/settings.json`. When a script of the same name exists there,
 the project copy exits at once, so nothing fires twice.

@@ -44,6 +44,11 @@ time.
      principles, its limits and what it will not do. Leave "Where the
      project stands" in place; it goes when the code exists. Show the
      person the project rules for approval, then commit.
+   - Keep `CLAUDE.md` under 150 lines. Every line must be a process
+     rule, a pointer to where something is, or a rule the product never
+     bends. A requirement, a tool choice or a note on how something was
+     decided goes in the spec, the stack or a decision record instead,
+     with at most a pointer here.
    - Do not create the `Makefile` or a `verify` target. The first epic
      does, because a check that cannot pass yet would stop every agent
      that edits code.

@@ -46,9 +46,12 @@ when the next runs show it saved time.
 ## Keeping your place
 
 Long work outlives one session. The orchestrator keeps a file,
-`HANDOFF.md`, at the root of the project: a resume point at the top and
-a log of dated lines below. A new session reads it first. Git ignores
-it, and it is deleted when the work is merged.
+`HANDOFF.md`, at the root of the project: the branch the work is on,
+a resume point, and a log of dated lines below. A new session reads it
+first. Git ignores it, and it is deleted when the work is merged. A
+file left behind is caught at the next session start: `handoff-check.sh`
+tells the user once its branch is merged, or once it has sat unchanged
+for a week (docs/HOOKS.md).
 
 Two rules keep this cheap and tidy:
 
@@ -82,7 +85,7 @@ way of working through a job with you.
 | `vision` | Write `docs/VISION.md`: who the product is for, the problem, principles, constraints, non-goals |
 | `spec` | Write `docs/SPEC.md`: stories, numbered requirements, security, accessibility, epics. Also adds a feature later |
 | `stack` | Write `docs/STACK.md`. It asks only what you will live with (cost, upkeep, where data is kept), then recommends one set of tools with a plain reason for each |
-| `doc-check` | Check the three documents against each other. Read-only |
+| `doc-check` | Check the three documents against each other, and `CLAUDE.md` against them. Read-only |
 | `epic-run` | Take an epic from a new branch to a pull request ready for you to merge |
 | `refactor-audit` | Find, rank and fix quality problems without changing behaviour |
 | `ci-speed` | Measure where CI's minutes go, rank the waste, and keep only the changes that measurably helped |

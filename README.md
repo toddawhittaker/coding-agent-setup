@@ -14,6 +14,19 @@ project.
 You copy it into a project with one script. After that the project has
 the whole team under its own `.claude/` folder.
 
+You can also ask Claude Code to do it: start it in your project's folder
+and say "Add the team from https://github.com/toddawhittaker/claude-setup
+to this project." It follows [Instructions for AI agents](#instructions-for-ai-agents).
+
+## Before you start
+
+You need Claude Code, `git`, `make`, `jq`, and the GitHub command-line
+tool `gh`, signed in with `gh auth login`. `gitleaks` (for the secret
+scan on commit) and `nvm` (for projects that use Node) are optional.
+The hooks are written for Linux, including Windows Subsystem for Linux.
+On macOS, two of them need GNU coreutils (`brew install coreutils`) to
+show the conversation's size.
+
 ## Quick start
 
 ```sh
@@ -24,8 +37,15 @@ cd ../my-app && git status     # read what was added, then commit it
 claude
 ```
 
-[docs/ADOPTING.md](docs/ADOPTING.md) has the full steps, including what to fill in and how to
-get updates later.
+To get updates later, pull this repository and run `scripts/sync.sh`
+again. Each sync replaces the project's agents, skills, hooks and output
+style with the copies from here, so change those here, not in the
+project. It never touches the starter files (`CLAUDE.md`,
+`.claude/settings.json`, `docs/WORKFLOW.md`); once written, those
+belong to the project.
+
+[docs/ADOPTING.md](docs/ADOPTING.md) has the full steps, including what to fill in after the
+first sync.
 
 ## What is here
 
@@ -46,6 +66,15 @@ docs/              how it works
 ```
 
 ## The team
+
+An agent is a separate Claude with one job, its own instructions and a
+fresh context. The main session hands it a task and gets back only the
+result, so the main conversation stays short and focused. Each agent
+names the model its job needs: searching runs on the smallest, merging
+on a mid-sized one, and design, building and review on the largest.
+A reviewer also starts
+without the builder's assumptions, so it judges the change as written
+rather than as intended.
 
 | Agent | Job |
 |---|---|
@@ -79,13 +108,43 @@ after a slash, such as `/project-setup`.
 | [vision](.claude/skills/vision/) | Write `docs/VISION.md`: who the product is for and what it will not do |
 | [spec](.claude/skills/spec/) | Write `docs/SPEC.md`: numbered requirements and the ordered list of epics |
 | [stack](.claude/skills/stack/) | Write `docs/STACK.md`: the tools, each with a plain reason |
-| [doc-check](.claude/skills/doc-check/) | Check the vision, spec and stack against each other |
+| [doc-check](.claude/skills/doc-check/) | Check the vision, spec and stack against each other, and keep `CLAUDE.md` short |
 | [epic-run](.claude/skills/epic-run/) | Take an epic (one feature, built as several tasks) to a pull request ready to merge |
 | [refactor-audit](.claude/skills/refactor-audit/) | Find, rank and fix code quality problems without changing behaviour |
 | [ci-speed](.claude/skills/ci-speed/) | Find where continuous integration (CI) time goes and cut the waste |
 
 The usual order is `project-setup` once, then `epic-run` for each epic in
 the spec. [docs/TEAM.md](docs/TEAM.md), "The skills", says more about each.
+
+## The hooks
+
+A hook is a script Claude Code runs at a fixed moment, such as when a
+session starts or when Claude finishes a turn. Claude does not choose to
+run it, so a hook is how you get behaviour that happens every time.
+
+| Hook | What it does |
+|---|---|
+| [verify-on-stop.sh](.claude/hooks/verify-on-stop.sh) | Runs `make verify` when an agent that edits code tries to finish, and sends it back if the check fails |
+| [use-node.sh](.claude/hooks/use-node.sh) | Uses the Node version named in `.nvmrc`, if there is one |
+| [idle-checkpoint.sh](.claude/hooks/idle-checkpoint.sh) | After 50 idle minutes, has Claude save its place to `HANDOFF.md` |
+| [context-alert.sh](.claude/hooks/context-alert.sh) | Tells you when the conversation is getting long |
+| [turn-stamp.sh](.claude/hooks/turn-stamp.sh) | Prints the time and context size after each turn |
+| [handoff-check.sh](.claude/hooks/handoff-check.sh) | Tells you when `HANDOFF.md` looks finished, so an old one does not mislead the next session |
+
+Two git hooks in [templates/.githooks/](templates/.githooks/) run when
+you commit: one refuses a commit that contains something shaped like a
+password or key, and one refuses a message that credits an AI assistant.
+
+## The output style
+
+An output style changes how Claude writes to you.
+[plain-english](.claude/output-styles/plain-english.md) is written for a
+smart reader who is new to software engineering: it leads with the
+answer, explains each technical term the first time, and gives choices
+with a recommendation. It is off by default; turn it on with `/config`.
+
+[docs/HOOKS.md](docs/HOOKS.md) says what each hook needs, how to turn one
+off, and how to turn the output style on for a whole project.
 
 ## The ideas behind it
 
@@ -111,6 +170,50 @@ the spec. [docs/TEAM.md](docs/TEAM.md), "The skills", says more about each.
 - [docs/SELFTEST.md](docs/SELFTEST.md): how to check the reviewers against changes with a
   known defect planted in them.
 - [CLAUDE.md](CLAUDE.md): the rules for changing this repository itself.
+
+## Instructions for AI agents
+
+If a person asked you to add this team to their project, or to update
+the team in a project that already has it, follow these steps. Run no
+other script from this repository.
+
+1. **Find the project.** It is the folder the person is working in. If
+   it is not a git repository, run `git init` there.
+2. **Look before you copy.** If the folder already has `.claude/team-version`,
+   this is an update: tell the person that the team's agents, skills,
+   hooks and output style will be replaced with the current copies, and
+   go on. Otherwise, if the folder has any files besides `.git` and a
+   starting `README`, `LICENSE` or `.gitignore`, stop and warn the person in plain words before doing anything. Say what
+   the copy will do to an existing project:
+   - Files in `.claude/agents/`, `.claude/skills/`, `.claude/hooks/` and
+     `.claude/output-styles/` that share a name with the team's are
+     replaced. Any rules about their product written in those files are
+     lost from the working copy (git history keeps the old version).
+   - Their own `CLAUDE.md`, `.claude/settings.json` and
+     `docs/WORKFLOW.md` are kept as they are. So the team's process
+     rules and its session hooks are not turned on until those files are
+     merged by hand, and the agents may cite sections those files do not
+     have.
+   - Three lines are added to `.gitignore`, and `.claude/team-version`
+     is written. Nothing is deleted.
+
+   Recommend committing their work first, and point them to
+   [docs/ADOPTING.md, "Moving an existing project onto the shared team"](docs/ADOPTING.md#moving-an-existing-project-onto-the-shared-team).
+   Go on only if they say yes.
+3. **Copy the team.** Clone this repository into a new temporary folder
+   outside the project, run its `scripts/sync.sh` with the project's
+   path, and show the person the output. Then delete the temporary
+   folder. If the clone fails, the person may not have access to this
+   repository; say so and stop. If the script stops because files it
+   would replace have uncommitted changes, show the person which, and
+   let them commit or discard them.
+4. **Commit.** Stage the files the script listed, by path, and commit
+   them with the message "Add the Claude Code team" (or "Update the
+   Claude Code team").
+5. **Hand over.** Agents and skills load when a session starts, so tell
+   the person to quit Claude Code and start it again in this folder. On
+   a new project, they then say "set up the project". On an existing
+   one, they first fill in `CLAUDE.md` as docs/ADOPTING.md describes.
 
 ## Trying an agent here
 

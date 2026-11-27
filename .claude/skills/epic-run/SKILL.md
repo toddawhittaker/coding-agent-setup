@@ -11,7 +11,8 @@ work gets done here"). Plans and folding follow docs/WORKFLOW.md, "Epic
 plans".
 
 Keep the run's place in `HANDOFF.md` at the repository root, so it
-survives a context reset (CLAUDE.md, "Keeping your place"). Record every
+survives a context reset (CLAUDE.md, "Keeping your place"). Its first
+line names the epic branch (`Branch: <name>`). Record every
 ruling there and add a dated line to its log as each step finishes.
 Append that line in the same batch of tool calls as the next real
 action, never as a step by itself.
@@ -25,8 +26,9 @@ action, never as a step by itself.
    Fix batches skip this.
 3. **Plan.** Write `docs/EPIC-<n>.md` (tasks, owner agent, model, files
    each task may touch, issues it closes) and land it on the epic branch
-   through a plan PR. Ask the user plan questions one at a time, each with
-   a recommendation.
+   through a plan PR. Ask the user plan questions one at a time with
+   AskUserQuestion, never in a block of text: the recommendation listed
+   first, and each alternative with what it gains and costs.
    **Then stop for the user's approval.** Show the plan itself, not just a
    link: each task with its owner agent, model, files and issues, the
    waves, and the rulings made. Spawn no task agent until the user

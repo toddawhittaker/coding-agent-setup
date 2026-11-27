@@ -1,6 +1,6 @@
 ---
 name: doc-check
-description: Use to check docs/VISION.md, docs/SPEC.md and docs/STACK.md against each other before the first epic, at a milestone gate, or after any of the three changes. Read-only. Reports gaps, contradictions, vague requirements and unanswered questions; fixes go through the skill that owns each document.
+description: Use to check docs/VISION.md, docs/SPEC.md and docs/STACK.md against each other, and CLAUDE.md against all three, before the first epic, at a milestone gate, or after any of the three changes. Read-only. Reports gaps, contradictions, vague requirements and unanswered questions; fixes go through the skill that owns each document.
 ---
 
 # Checking the documents against each other
@@ -30,6 +30,11 @@ It changes nothing itself.
      tool to do it. Each idea and question left for the stack is
      answered. What the person agreed to matches the vision's limits.
      `make verify` is defined.
+   - **`CLAUDE.md`.** Under 150 lines. Every line is a process rule, a
+     pointer to where something is, or a rule the product never bends.
+     A requirement, a tool choice, project status or a note on how
+     something was decided has drifted in and belongs in another
+     document. Each project rule agrees with the vision.
    - **Left open.** Every `[OPEN: ...]` mark and every assumption.
 3. **Check the report yourself.** Open the sections it cites and drop
    any finding that is wrong.
@@ -53,9 +58,12 @@ It changes nothing itself.
    - Needs a decision: ask each one as its own question, following the
      `interview` skill, four to a round at most.
    - Then make every change through the "Changing an approved ..."
-     section of the skill that owns the document. The person has just
-     decided these, so do not ask them to approve the text again: make
-     the changes and say in a line or two what changed.
+     section of the skill that owns the document. `CLAUDE.md` has no
+     owning skill: move a line that drifted in to the document it
+     belongs in, through that document's skill, and leave at most a
+     pointer. The person has just decided these, so do not ask them to
+     approve the text again: make the changes and say in a line or two
+     what changed.
 7. **Check once more.** After the changes, read the changed sections and
    the sections that cite them, yourself, and confirm nothing new
    disagrees. Do not run the whole check again.
