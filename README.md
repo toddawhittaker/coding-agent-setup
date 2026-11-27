@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
+  <img src="docs/images/logo-light.svg" alt="claude-setup" width="316" height="80">
+</picture>
+
 # A Claude Code team for building web apps
 
 A ready-made set of Claude Code agents, skills, and hooks for building
