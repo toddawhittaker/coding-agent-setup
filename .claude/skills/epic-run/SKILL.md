@@ -6,13 +6,13 @@ description: Use when the orchestrator starts or continues an epic (a feature ep
 # Running an epic end to end
 
 An epic is one deliverable slice of the product, built as several small
-tasks. The main session orchestrates; agents do the work (CLAUDE.md, "How
-work gets done here"). Plans and folding follow docs/WORKFLOW.md, "Epic
+tasks. The main session orchestrates; agents do the work
+(`.claude/team/RULES.md`, "How work gets done"). Plans and folding follow docs/WORKFLOW.md, "Epic
 plans".
 
 Keep the run's place in `HANDOFF.md` at the repository root, so it
-survives a context reset (CLAUDE.md, "Keeping your place"). Its first
-line names the epic branch (`Branch: <name>`). Record every
+survives a context reset (`.claude/team/RULES.md`, "Keeping your
+place"). Its first line names the epic branch (`Branch: <name>`). Record every
 ruling there and add a dated line to its log as each step finishes.
 Append that line in the same batch of tool calls as the next real
 action, never as a step by itself.
@@ -40,9 +40,9 @@ action, never as a step by itself.
    merge or its review. After the earlier PR squash-merges, the later
    agent merges the epic branch in (or merger rebuilds its branch by
    diff-apply), so its PR shows only its own change.
-5. **Pick models** per CLAUDE.md, "Orchestration rules": Haiku for
-   mechanical work, and otherwise the model and effort in the agent's
-   file.
+5. **Pick models** per `.claude/team/RULES.md`, "Orchestration rules":
+   Haiku for mechanical work, and otherwise the model and effort in the
+   agent's file, unless CLAUDE.md, "Project rules", says otherwise.
 6. **Write the shared rules file** in the scratchpad (template below) and
    point every task prompt at it. Each prompt adds the task row, the base
    commit, the files in scope, and what done looks like.
@@ -94,14 +94,16 @@ action, never as a step by itself.
     the same lane when one is still to run, otherwise into a small fix
     task started at once, not saved up for the end. Land fixes the same
     way, then have the reviewer confirm its findings are closed.
-11. **Real-system check**, when CLAUDE.md, "Testing rules", names one (a
+11. **Real-system check**, when CLAUDE.md, "Project rules", names one (a
     real database, a deployed preview, an outside service). Size it to
     what the epic touched; skip it when the epic reaches that system only
     through code that did not change.
 12. **Fold task** (last task PR, after every fix has landed): write the
     epic's STATUS section from the task PR bodies, fold the plan's
     lasting rules (docs/WORKFLOW.md, "Epic plans"), delete the plan, and
-    carry a `Fixes #N` line for each issue. Paste the rulings from
+    carry a `Fixes #N` line for each issue. In the first epic, it also
+    deletes "Where the project stands" from CLAUDE.md and the "(to come)"
+    mark on `docs/STATUS.md`. Paste the rulings from
     `HANDOFF.md` into its prompt; a worktree agent cannot see that file.
 13. **Epic PR into main.** Cite the SPEC.md and STACK.md sections and how
     it was verified (WORKFLOW.md, "Pull requests"), and list any SPEC.md

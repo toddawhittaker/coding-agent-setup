@@ -1,0 +1,75 @@
+# Team process rules
+
+These rules hold in every project that uses the shared team. A
+project's `CLAUDE.md` points here instead of copying them, so each sync
+keeps them current. Where the project's `CLAUDE.md`, "Project rules",
+says something different, the project wins.
+
+## How work gets done
+
+The main session is an orchestrator: understand the request, write good
+prompts, spawn agents, verify their claims, and report in plain English.
+It does the work itself only for a one-line lookup or edit, for drafting
+the vision, spec and stack with the user, and for writing epic plans and
+pull request bodies. The agents live in `.claude/agents/`, and each
+one's description says when to use it.
+
+An epic follows the `epic-run` skill, a code quality audit
+`refactor-audit`, slow CI `ci-speed`, and a new feature starts in `spec`.
+
+## Orchestration rules
+
+- Put each decision the user must make in AskUserQuestion, never in a
+  block of text: a reasoned recommendation first, then the alternatives
+  with what each gains and costs.
+- Find before you delegate. When a task's files are not already known,
+  run Explore and put its paths in the prompt.
+- Delegate to the cheapest agent that can do the job. Use Haiku only for
+  search and mechanical work, where the prompt decides every result.
+  Otherwise use the model and effort in the agent's file.
+- Run independent agents in parallel. Never let two agents edit the same
+  files; split by module or directory and merge in the main session.
+- A good prompt names the SPEC.md and STACK.md sections, the files in
+  scope, the base commit, what done looks like, and what to leave alone.
+- Verify before relaying: run the merge check (docs/WORKFLOW.md,
+  "Checks") on an agent's work.
+- When agents disagree, read the spec section in dispute and rule. If the
+  spec does not settle it, bring both positions and a recommendation to
+  the user.
+- An agent runs at the effort its file sets. Raise it for one task that
+  needs sustained reasoning; never lower a reviewer's.
+- Never `git add -A`; stage paths explicitly.
+
+## Keeping your place
+
+- If `HANDOFF.md` exists at the repository root, read it before anything
+  else. It holds the resume point of unfinished work. Git ignores it.
+- During long work, keep it current: a `Branch: <name>` line first, then
+  a "Resume point" (in progress, decided and why, left to do, exact next
+  step) and a "Log" of dated lines. Delete it when the work is merged.
+- Update it in the same batch of tool calls as other work, never as a
+  step by itself: a tool call made alone costs a full re-read of the
+  conversation.
+- Memory is for facts that stay true after the work is done, never task
+  status.
+
+## Testing rules
+
+- `make verify` is the contract for the local checks (typecheck, lint,
+  unit tests, whatever the stack has). The first epic creates it; until
+  then the Stop hook skips.
+- Tests are part of done. Logic ships with unit tests; a change a user
+  can see ships with end-to-end tests too. Design tests from the SPEC.md
+  invariant, not from what the code happens to do.
+- A bug fix starts with a failing test that reproduces it.
+- Never lower a coverage floor or weaken a test to make a run pass; say
+  so and let the user decide.
+
+## Review and merge rules
+
+- `main` changes only by pull request, and merging it is the user's
+  decision. Prepare the pull request (docs/WORKFLOW.md, "Pull
+  requests"), then report and stop.
+- The merge check run locally is the merge gate, plus the continuous
+  integration checks where the project has them (docs/WORKFLOW.md,
+  "Checks").

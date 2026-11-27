@@ -41,8 +41,8 @@ claude
 To get updates later, pull this repository and run `scripts/sync.sh`
 again. Each sync replaces the project's agents, skills, hooks and output
 style with the copies from here, so change those here, not in the
-project. It never touches the starter files (`CLAUDE.md`,
-`.claude/settings.json`, `docs/WORKFLOW.md`); once written, those
+project. It never touches `CLAUDE.md` or the starter files
+(`.claude/settings.json`, `docs/WORKFLOW.md`); once written, those
 belong to the project.
 
 [docs/ADOPTING.md](docs/ADOPTING.md) has the full steps, including what to fill in after the
@@ -58,8 +58,9 @@ first sync.
                    doc-check), epic-run, refactor-audit and ci-speed
   hooks/           scripts Claude Code runs at fixed moments
   output-styles/   a plain-English writing style, off by default
+  team/RULES.md    the team's process rules; a project's CLAUDE.md points here
   settings.json    turns the session hooks on; starter permissions
-templates/         starter files for a project: CLAUDE.md, docs/WORKFLOW.md,
+templates/         starter files for a project: docs/WORKFLOW.md,
                    a decision record template, and git hooks that scan for
                    secrets and refuse AI co-author lines
 scripts/sync.sh    copies all of the above into a project
@@ -191,10 +192,10 @@ other script from this repository.
      replaced. Any rules about their product written in those files are
      lost from the working copy (git history keeps the old version).
    - Their own `CLAUDE.md`, `.claude/settings.json` and
-     `docs/WORKFLOW.md` are kept as they are. So the team's process
-     rules and its session hooks are not turned on until those files are
-     merged by hand, and the agents may cite sections those files do not
-     have.
+     `docs/WORKFLOW.md` are kept as they are. So the team's session
+     hooks are not turned on until the settings are merged by hand, and
+     their `CLAUDE.md` does not point to the team's process rules until
+     it is updated as docs/ADOPTING.md describes.
    - Three lines are added to `.gitignore`, and `.claude/team-version`
      is written. Nothing is deleted.
 
@@ -214,7 +215,7 @@ other script from this repository.
 5. **Hand over.** Agents and skills load when a session starts, so tell
    the person to quit Claude Code and start it again in this folder. On
    a new project, they then say "set up the project". On an existing
-   one, they first fill in `CLAUDE.md` as docs/ADOPTING.md describes.
+   one, they first update `CLAUDE.md` as docs/ADOPTING.md describes.
 
 ## Trying an agent here
 

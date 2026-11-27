@@ -26,13 +26,14 @@ scripts/sync.sh ../my-app        # my-app must already be a git repository
 The script prints each file it adds. Then, in the project:
 
 1. Read the changes with `git status` and commit them.
-2. Open `CLAUDE.md` and fill in the parts in angle brackets. Do the same
-   in `docs/WORKFLOW.md`.
-3. Turn on the git hooks: `git config core.hooksPath .githooks`.
-4. Start `claude` in the project and ask it to "set up the project". It
-   follows the `project-setup` skill: it interviews you, then writes
-   `docs/VISION.md`, the spec and the stack, one at a time, each with
-   your approval.
+2. Turn on the git hooks: `git config core.hooksPath .githooks`.
+3. Start `claude` in the project and ask it to "set up the project". It
+   follows the `project-setup` skill: it writes a short `CLAUDE.md`,
+   interviews you, then writes `docs/VISION.md`, the spec and the stack,
+   one at a time, each with your approval. It fills in `CLAUDE.md` and
+   `docs/WORKFLOW.md` as each is approved.
+4. The team's process rules are in `.claude/team/RULES.md`, which every
+   sync updates. `CLAUDE.md` points to it and never copies from it.
 5. The stack document says what `make verify` will run. The first epic
    creates the `Makefile` with that target. From then on the Stop hook
    holds every editing agent to it. Until the target exists, the hook
@@ -46,8 +47,8 @@ The script prints each file it adds. Then, in the project:
 
 | Kind | Files | On each sync |
 |---|---|---|
-| Shared | `.claude/agents/`, `.claude/skills/`, `.claude/hooks/`, `.claude/output-styles/` | Replaced with the copy from here |
-| Starter | `CLAUDE.md`, `.claude/settings.json`, `docs/WORKFLOW.md`, `docs/adr/0000-template.md`, `.githooks/pre-commit`, `.githooks/commit-msg` | Written only if missing. After that they are the project's |
+| Shared | `.claude/agents/`, `.claude/skills/`, `.claude/hooks/`, `.claude/output-styles/`, `.claude/team/` | Replaced with the copy from here |
+| Starter | `.claude/settings.json`, `docs/WORKFLOW.md`, `docs/adr/0000-template.md`, `.githooks/pre-commit`, `.githooks/commit-msg` | Written only if missing. After that they are the project's |
 
 It also adds three lines to `.gitignore` (Claude Code's two local files
 and `HANDOFF.md`), and writes the version it copied to
@@ -71,8 +72,8 @@ cd ../my-app && git diff          # read what changed, then commit
   design sections of `docs/SPEC.md`, and `docs/STACK.md`. Every agent
   reads them ([docs/TEAM.md, "What the agents expect from a project"](TEAM.md#what-the-agents-expect-from-a-project)).
 - **An agent only your project needs** goes in your `.claude/agents/`
-  under a name the shared team does not use. Add a row for it to the
-  agent table in your `CLAUDE.md`.
+  under a name the shared team does not use. Its description tells the
+  orchestrator when to use it.
 - **Do not edit a shared file inside a project.** The next sync replaces
   it. Change it here, then sync. If the change is right for only one
   project, it is a project rule; write it in that project's `CLAUDE.md`.
@@ -97,3 +98,10 @@ its product written inside them. The sync replaces those files. Before
 the first sync, move the product rules into the project's `CLAUDE.md`
 "Project rules" and its spec. Then sync, and read the diff for any rule
 that was missed.
+
+The sync never writes or changes `CLAUDE.md`. If the project has none,
+ask Claude to write one in the shape of
+`.claude/skills/project-setup/CLAUDE-FORMAT.md`. If it has one that
+copies the team's process rules, ask Claude to replace that copy with
+the pointer to `.claude/team/RULES.md`, keeping the project's own
+rules.

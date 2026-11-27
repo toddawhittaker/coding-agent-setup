@@ -8,8 +8,8 @@ description: Use when the user asks to audit the code's quality, clean up or ref
 A refactoring changes how the code is built and leaves what it does
 alone. This skill finds the problems worth fixing, ranks them, and hands
 the approved ones to the `epic-run` skill as a batch of fixes. The main
-session orchestrates; agents read and edit (CLAUDE.md, "How work gets
-done here").
+session orchestrates; agents read and edit (`.claude/team/RULES.md`,
+"How work gets done").
 
 The model already knows what bad code looks like. The rules below are the
 ones that go against habit, so follow them exactly.

@@ -130,7 +130,7 @@ product from files in your repository, so those files must exist:
 
 | The agents read | For |
 |---|---|
-| `CLAUDE.md`, "Project rules" | The few rules this product never bends |
+| `CLAUDE.md`, "Project rules" | This project's own process rules and the few rules the product never bends |
 | `docs/VISION.md` | Intent, principles, constraints, non-goals |
 | `docs/SPEC.md` | Requirements. It needs a security section that lists the trust boundaries, an accessibility and design section, and an epic list |
 | `docs/STACK.md` | Technology choices and the `make` targets |
@@ -138,9 +138,12 @@ product from files in your repository, so those files must exist:
 | `docs/adr/` | Decision records: one short file per choice a reader will ask "why" of |
 | `make verify` | The full local checks. The one command every agent and hook agrees on. An optional `make verify-fast` runs only the quick ones, for the Stop hook |
 
-`scripts/sync.sh` gives a new project a starter `CLAUDE.md`,
-`docs/WORKFLOW.md` and decision record template. You write the vision,
-spec and stack with Claude, through the `project-setup` skill.
+`scripts/sync.sh` gives a new project a starter `docs/WORKFLOW.md` and
+decision record template, and the team's process rules in
+`.claude/team/RULES.md`. The `project-setup` skill writes the project's
+`CLAUDE.md`: a short file of pointers, process rules and the rules the
+product never bends, which points to the team's rules instead of copying
+them. You then write the vision, spec and stack with Claude.
 
 ## Changing the model an agent uses
 
@@ -148,7 +151,7 @@ The table above is the default. Opus at medium effort does clearly
 better than Sonnet at high effort for under twice the cost, and Opus at
 low effort does worse than either. To save cost for one project without
 editing a shared file, add a line to that project's `CLAUDE.md` under
-"Orchestration rules", for example:
+"Project rules", for example:
 
 > Spawn builder, tester and ui-designer on Sonnet at high effort.
 

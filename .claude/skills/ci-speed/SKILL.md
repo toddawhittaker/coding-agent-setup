@@ -9,7 +9,7 @@ CI gets slower one test at a time, so the cause is rarely the last
 change. This skill measures where the minutes go, ranks what could save
 them, and hands the approved changes to the `epic-run` skill as a batch
 of fixes. The main session orchestrates; agents read and edit
-(CLAUDE.md, "How work gets done here").
+(`.claude/team/RULES.md`, "How work gets done").
 
 The techniques are in [TECHNIQUES.md](TECHNIQUES.md), grouped by kind of
 waste. Each one says when it applies, how to build it, how to check it,
