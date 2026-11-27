@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
+  <img src="docs/images/logo-light.svg" alt="claude-setup" width="316" height="80">
+</picture>
+
 # A Claude Code team for building web apps
 
 A ready-made set of Claude Code agents, skills, and hooks for building
@@ -44,17 +49,17 @@ docs/              how it works
 
 | Agent | Job |
 |---|---|
-| Explore | Finds where things are, on the smallest model |
-| architect | Designs before code is written; never edits |
-| builder | Implements one scoped change |
-| tester | Proves what must be true with tests |
-| debugger | Finds the root cause of a failure |
-| ui-designer | Builds screens from what the user is trying to do |
-| code-reviewer | Bugs first, then simpler alternatives |
-| security-reviewer | Access control, injection, secrets |
-| a11y-reviewer | Keyboard, screen reader, contrast, phone use |
-| devops-reviewer | Build, deploy, config, database migrations |
-| merger | Lands finished pull requests |
+| [Explore](.claude/agents/Explore.md) | Finds where things are, on the smallest model |
+| [architect](.claude/agents/architect.md) | Designs before code is written; never edits |
+| [builder](.claude/agents/builder.md) | Implements one scoped change |
+| [tester](.claude/agents/tester.md) | Proves what must be true with tests |
+| [debugger](.claude/agents/debugger.md) | Finds the root cause of a failure |
+| [ui-designer](.claude/agents/ui-designer.md) | Builds screens from what the user is trying to do |
+| [code-reviewer](.claude/agents/code-reviewer.md) | Bugs first, then simpler alternatives |
+| [security-reviewer](.claude/agents/security-reviewer.md) | Access control, injection, secrets |
+| [a11y-reviewer](.claude/agents/a11y-reviewer.md) | Keyboard, screen reader, contrast, phone use |
+| [devops-reviewer](.claude/agents/devops-reviewer.md) | Build, deploy, config, database migrations |
+| [merger](.claude/agents/merger.md) | Lands finished pull requests |
 
 [docs/TEAM.md](docs/TEAM.md) says how they work together, what each expects from your
 project, and what belongs in a project instead of here.
@@ -69,15 +74,15 @@ after a slash, such as `/project-setup`.
 
 | Skill | Use it to |
 |---|---|
-| project-setup | Plan a new project from the beginning, one document at a time |
-| interview | Settle the decisions behind a plan in short rounds of questions |
-| vision | Write `docs/VISION.md`: who the product is for and what it will not do |
-| spec | Write `docs/SPEC.md`: numbered requirements and the ordered list of epics |
-| stack | Write `docs/STACK.md`: the tools, each with a plain reason |
-| doc-check | Check the vision, spec and stack against each other |
-| epic-run | Take an epic (one feature, built as several tasks) to a pull request ready to merge |
-| refactor-audit | Find, rank and fix code quality problems without changing behaviour |
-| ci-speed | Find where continuous integration (CI) time goes and cut the waste |
+| [project-setup](.claude/skills/project-setup/) | Plan a new project from the beginning, one document at a time |
+| [interview](.claude/skills/interview/) | Settle the decisions behind a plan in short rounds of questions |
+| [vision](.claude/skills/vision/) | Write `docs/VISION.md`: who the product is for and what it will not do |
+| [spec](.claude/skills/spec/) | Write `docs/SPEC.md`: numbered requirements and the ordered list of epics |
+| [stack](.claude/skills/stack/) | Write `docs/STACK.md`: the tools, each with a plain reason |
+| [doc-check](.claude/skills/doc-check/) | Check the vision, spec and stack against each other |
+| [epic-run](.claude/skills/epic-run/) | Take an epic (one feature, built as several tasks) to a pull request ready to merge |
+| [refactor-audit](.claude/skills/refactor-audit/) | Find, rank and fix code quality problems without changing behaviour |
+| [ci-speed](.claude/skills/ci-speed/) | Find where continuous integration (CI) time goes and cut the waste |
 
 The usual order is `project-setup` once, then `epic-run` for each epic in
 the spec. [docs/TEAM.md](docs/TEAM.md), "The skills", says more about each.
