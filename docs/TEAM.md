@@ -85,7 +85,7 @@ way of working through a job with you.
 | `vision` | Write `docs/VISION.md`: who the product is for, the problem, principles, constraints, non-goals |
 | `spec` | Write `docs/SPEC.md`: stories, numbered requirements, security, accessibility, epics. Also adds a feature later |
 | `stack` | Write `docs/STACK.md`. It asks only what you will live with (cost, upkeep, where data is kept), then recommends one set of tools with a plain reason for each |
-| `doc-check` | Check the three documents against each other. Read-only |
+| `doc-check` | Check the three documents against each other, and `CLAUDE.md` against them. Read-only |
 | `epic-run` | Take an epic from a new branch to a pull request ready for you to merge |
 | `refactor-audit` | Find, rank and fix quality problems without changing behaviour |
 | `ci-speed` | Measure where CI's minutes go, rank the waste, and keep only the changes that measurably helped |
