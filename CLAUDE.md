@@ -36,10 +36,11 @@ team is and how it works belongs under `docs/`.
 - This repository is the only place a shared file is edited. When a
   project's copy has a good change, bring the change here, then sync.
 - Shared files name no product, framework, language or cloud. Two
-  exceptions: GitHub, where pull requests live, and the optional hooks
-  for projects that use Node. A rule that is true for one project
-  belongs in that project's `CLAUDE.md` or spec. If an agent needs a project fact, it reads it from the files
-  listed in docs/TEAM.md, "What the agents expect from a project".
+  exceptions: GitHub, where pull requests live, and the optional hooks for
+  projects that use Node. A rule that is true for one project belongs in
+  that project's `CLAUDE.md` or spec. If an agent needs a project fact, it
+  reads it from the files listed in docs/TEAM.md, "What the agents expect
+  from a project".
 - The agents cite sections of a project's `docs/WORKFLOW.md` and
   `CLAUDE.md` by heading, and `.claude/team/RULES.md` too. If you rename
   a heading in `templates/`, `.claude/team/RULES.md` or

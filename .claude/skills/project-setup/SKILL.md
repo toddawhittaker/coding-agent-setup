@@ -18,18 +18,18 @@ time.
 
 ## Steps
 
-1. **Find the place.** If `CLAUDE.md` is missing, write it now in the
-   shape given in [CLAUDE-FORMAT.md](./CLAUDE-FORMAT.md) and commit it.
-   Mark each document that does not exist yet "(to come)", leave out the
+1. **Find the place.** If `CLAUDE.md` is missing, write it now in the shape
+   given in [CLAUDE-FORMAT.md](./CLAUDE-FORMAT.md) and commit it. Mark
+   each document that does not exist yet "(to come)", leave out the
    `Reader:` line (the `interview` skill adds it), and leave the product
-   sentence and the project rules in angle brackets. If `CLAUDE.md` exists but has no pointer to
-   `.claude/team/RULES.md`, add the "How work gets done here" section
-   from that format, and offer to remove any lines that restate those
-   rules. Then read the status line of each document that exists. The
-   next step is the first document that is missing or still `draft`.
-   When all three are approved, the next step is 5, unless `CLAUDE.md`
-   has no parts in angle brackets left; then it is 7. If `git config
-   core.hooksPath` is not set and `.githooks/` exists, set it to
+   sentence and the project rules in angle brackets. If `CLAUDE.md` exists
+   but has no pointer to `.claude/team/RULES.md`, add the "How work gets
+   done here" section from that format, and offer to remove any lines that
+   restate those rules. Then read the status line of each document that
+   exists. The next step is the first document that is missing or still
+   `draft`. When all three are approved, the next step is 5, unless
+   `CLAUDE.md` has no parts in angle brackets left; then it is 7. If `git
+   config core.hooksPath` is not set and `.githooks/` exists, set it to
    `.githooks`.
 2. **Say where things stand**, in four sentences at most: the three
    documents, which one is next, and that a decision made in the wrong
