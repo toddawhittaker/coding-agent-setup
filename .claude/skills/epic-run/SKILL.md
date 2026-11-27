@@ -107,9 +107,9 @@ action, never as a step by itself.
     `HANDOFF.md` into its prompt; a worktree agent cannot see that file.
 13. **Epic PR into main.** Cite the SPEC.md and STACK.md sections and how
     it was verified (WORKFLOW.md, "Pull requests"), and list any SPEC.md
-    change the closing task proposed, for the user to approve. Keep the body in the
-    scratchpad and create the PR with `gh pr create --base main
-    --body-file <path>`.
+    change the closing task proposed, for the user to approve. Keep the
+    body in the scratchpad and create the PR with `gh pr create --base
+    main --body-file <path>`.
 14. **Check it yourself.** After merging `main` in, run `make verify` on
     the epic head and read CI's full run on the epic PR yourself, not
     just the merger's word.
