@@ -27,7 +27,7 @@ Set these as environment variables, for example in the `env` block of
 | Variable | Default | Meaning |
 |---|---|---|
 | `CONTEXT_ALERT_TOKENS` | `256000` | Where `context-alert.sh` starts warning |
-| `CHECKPOINT_IDLE` | `3000` | Idle seconds before `idle-checkpoint.sh` wakes Claude |
+| `CHECKPOINT_IDLE` | `3000` | Idle seconds before `idle-checkpoint.sh` wakes Claude. Keep it under 3500, the hook's timeout in `settings.json`, or it never fires |
 | `CHECKPOINT_STATE` | `~/.claude/hooks/state` | Where the checkpoint keeps its small state files |
 | `HANDOFF_STALE_DAYS` | `7` | Days unchanged before `handoff-check.sh` calls a handoff with no branch to judge out of date |
 

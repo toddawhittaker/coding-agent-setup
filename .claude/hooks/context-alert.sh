@@ -7,6 +7,7 @@
 # project copy stands down then, so the hook does not fire twice.
 here=$(cd "$(dirname "$0")" && pwd)
 [ "$here" != "$HOME/.claude/hooks" ] && [ -x "$HOME/.claude/hooks/$(basename "$0")" ] && exit 0
+command -v jq >/dev/null 2>&1 || exit 0
 threshold=${CONTEXT_ALERT_TOKENS:-256000}
 input=$(cat)
 # Never act inside a subagent: the input names an agent, or its transcript lives under subagents/.

@@ -7,7 +7,7 @@
 #
 # Shared files are replaced with the copy from here. Starter files
 # (CLAUDE.md, .claude/settings.json, docs/WORKFLOW.md, the decision record
-# template, the pre-commit hook) are written only when missing, because
+# template, the git hooks) are written only when missing, because
 # they belong to the project once it has them.
 set -euo pipefail
 

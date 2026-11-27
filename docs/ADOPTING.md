@@ -11,8 +11,9 @@ every agent file is there to read.
 - The GitHub command-line tool `gh`, signed in (`gh auth login`). The
   epic process uses pull requests.
 - `jq`, for the session hooks.
-- Optional: `gitleaks` for the pre-commit hook, and `nvm` if the project
-  uses Node.
+- `gitleaks`, once the git hooks are on: the pre-commit hook refuses
+  every commit without it.
+- Optional: `nvm`, if the project uses Node.
 
 ## First time
 
@@ -83,7 +84,9 @@ The starter `.claude/settings.json` lets Claude run `make verify` and
 the `gh` commands that read or open pull requests and issues without
 asking each time. It does not pre-approve `gh pr merge`, so Claude asks
 before it merges a task pull request. To let an epic run unattended, add
-`"Bash(gh pr merge:*)"` to the `allow` list in your project's settings.
+`"Bash(gh pr merge:*)"` to the `allow` list in your project's settings,
+and `"Bash(git push:*)"` so merger can delete merged branches and rebuild
+stacked ones.
 Merging into `main` stays yours either way; the agents are told never to
 do it.
 

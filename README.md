@@ -21,8 +21,9 @@ to this project." It follows [Instructions for AI agents](#instructions-for-ai-a
 ## Before you start
 
 You need Claude Code, `git`, `make`, `jq`, and the GitHub command-line
-tool `gh`, signed in with `gh auth login`. `gitleaks` (for the secret
-scan on commit) and `nvm` (for projects that use Node) are optional.
+tool `gh`, signed in with `gh auth login`. Once the git hooks are on,
+`gitleaks` is required too: the secret scan refuses every commit without
+it. `nvm` is optional, for projects that use Node.
 The hooks are written for Linux, including Windows Subsystem for Linux.
 On macOS, two of them need GNU coreutils (`brew install coreutils`) to
 show the conversation's size.
