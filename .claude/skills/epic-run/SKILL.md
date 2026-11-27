@@ -48,16 +48,22 @@ action, never as a step by itself.
    commit, the files in scope, and what done looks like.
 7. **Verify each report** before merging: read the diff, check that the
    files it claims are in the PR (`gh pr view <n> --json files`), and
-   rule on anything it did outside its file list. Then run `make verify`
-   and the end-to-end tests for the pages the task touched, in your own
-   background runs. Do not run the full end-to-end suite for one task
-   when continuous integration (CI) runs it on each push to the epic
-   branch. After a merge, check that push's run (`gh run list --branch
-   epic/<n>-<name> --limit 1`) when it finishes; a failure becomes a fix
-   task at once. Note its total time and slowest job, or take them from
-   merger's report. When a full run is over the CI time target in
-   docs/WORKFLOW.md, "Checks", tell the user in your next report and
-   suggest the `ci-speed` skill. Do not start it inside the epic.
+   rule on anything it did outside its file list. Then run the per-task
+   check in your own background runs: the repo-wide fast checks (format,
+   lint, typecheck), the unit tests for the changed packages or modules
+   only, with the race detector or its equivalent on and no coverage
+   floor, and the end-to-end tests for the pages the task touched (see
+   `ci-speed` TECHNIQUES.md, A5). This replaces `make verify` only when
+   continuous integration (CI) runs the full suite on each push to the
+   epic branch and you read that run after each merge; otherwise run
+   `make verify`. The cost: a change that breaks code importing it is
+   caught by CI after the merge, not before. After a merge, check that
+   push's run (`gh run list --branch epic/<n>-<name> --limit 1`) when it
+   finishes; a failure becomes a fix task at once. Note its total time
+   and slowest job, or take them from merger's report. When a full run
+   is over the CI time target in docs/WORKFLOW.md, "Checks", tell the
+   user in your next report and suggest the `ci-speed` skill. Do not
+   start it inside the epic.
 8. **Land with gh.** Once a task PR passes step 7, run
    `gh pr merge --squash <n>`, confirm it merged, and delete its
    branch. A task PR into the epic has no human review; the user reviews
@@ -150,7 +156,7 @@ docs/EPIC-<n>.md on the epic branch; read your task's row.
   under 3 minutes, in the foreground. Run <the fast checks, from
   docs/WORKFLOW.md "Checks">, the unit tests for what you changed, and the
   end-to-end tests for the pages your files touch. Never run the full
-  end-to-end suite: the orchestrator runs `make verify`, CI runs the full
+  end-to-end suite: the orchestrator runs its checks, CI runs the full
   suite, and failures come back to you. Report the commands and counts.
 - Do not edit docs/STATUS.md, the plan, or the SPEC.md epic list. Put a
   proposed STATUS line (delivered, gaps left) in the PR body.
