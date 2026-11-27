@@ -130,6 +130,17 @@ as a step by itself.
     full runs plus about a fifth. Paste the rulings from `HANDOFF.md`
     and those run times into its prompt; a worktree agent cannot see
     that file.
+    In the first epic, once the closing task lands, protect `main` on
+    GitHub yourself: require a pull request and the CI job that
+    docs/WORKFLOW.md, "Checks", names, so a pull request whose check
+    fails cannot be merged by mistake. Use `gh api -X PUT
+    repos/<owner>/<repo>/branches/main/protection` with a JSON body.
+    GitHub requires all four of `required_status_checks`,
+    `enforce_admins`, `required_pull_request_reviews` and
+    `restrictions`; send `null` for the ones not used, and leave
+    `enforce_admins` off so the user can still merge. If GitHub refuses
+    because the account's plan does not offer protection on a private
+    repository, tell the user in one sentence and carry on.
 13. **Check the epic head yourself.** If `main` has moved, bring it into
     the epic (docs/WORKFLOW.md, "Branches"). Run `make verify` on the
     epic head, and the full end-to-end suite too when no CI run covers

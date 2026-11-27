@@ -8,12 +8,20 @@ every agent file is there to read.
 ## What you need
 
 - Claude Code, `git`, and `make`.
-- The GitHub command-line tool `gh`, signed in (`gh auth login`). The
-  epic process uses pull requests.
+- The GitHub command-line tool `gh`, signed in (`gh auth login`) with
+  the `workflow` scope, and set up for `git push` (`gh auth setup-git`).
+  The epic process uses pull requests, and the first epic pushes a CI
+  workflow file.
+- `git config --global user.name` and `user.email` set, with the email
+  your GitHub account has, so your commits are linked to you.
 - `jq`, for the session hooks.
 - `gitleaks`, once the git hooks are on: the pre-commit hook refuses
   every commit without it.
 - Optional: `nvm`, if the project uses Node.
+
+The `project-setup` skill checks each of these, and that the project's
+branch is named `main`, before its first commit. It fixes what it can
+and tells you what to install.
 
 ## First time
 
