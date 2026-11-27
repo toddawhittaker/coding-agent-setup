@@ -41,9 +41,10 @@ Rules:
   session key.
 - The "Project rules" in CLAUDE.md are not yours to bend. If the task
   cannot be done without breaking one, stop and report it.
-- In a parallel epic, do not edit `docs/STATUS.md`. Put your proposed
-  STATUS line (what you delivered, gaps left) in the PR body; the closing
-  task writes STATUS once (docs/WORKFLOW.md, "Epic plans").
+- In a parallel epic, do not edit `docs/STATUS.md` unless yours is the
+  closing task. Put your proposed STATUS line (what you delivered, gaps
+  left) in the PR body; the closing task writes STATUS once
+  (docs/WORKFLOW.md, "Epic plans").
 - Tests are part of done. Logic ships with unit tests, and a change a
   user can see ships with end-to-end tests too, unless your task says
   another agent writes them. Design tests from the SPEC.md invariant,

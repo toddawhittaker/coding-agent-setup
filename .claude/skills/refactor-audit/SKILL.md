@@ -16,9 +16,11 @@ ones that go against habit, so follow them exactly.
 
 ## Steps
 
-1. **Baseline.** Write down the commit you start from. Run `make verify`
-   and record every failure as one that was there before. Leave changes
-   already in the working tree alone.
+1. **Baseline.** Write down the commit you start from. Run `make
+   verify`. If it fails, stop: `epic-run` opens no pull request while
+   that check fails, so the failures come first. Offer to hand them to
+   debugger as a task of their own, and start the audit again once the
+   check passes. Leave changes already in the working tree alone.
 2. **Map.** Read CLAUDE.md, docs/SPEC.md and docs/STACK.md. Run Explore
    to list the areas (a module, a layer, a feature folder, the
    stylesheets, the templates), their sizes, and which have tests.
@@ -68,8 +70,8 @@ ones that go against habit, so follow them exactly.
 7. **Run the batch** with `epic-run`, adding the refactoring rules below
    to its shared rules file.
 8. **Report.** In the epic pull request: each problem fixed and why the
-   new shape is simpler, the checks run with their results, failures that
-   were there before, and anything that could not be checked. File what
+   new shape is simpler, the checks run with their results, and anything
+   that could not be checked. File what
    was left undone as GitHub issues, defects marked apart from debt.
 
 ## Refactoring rules for task agents

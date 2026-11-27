@@ -211,9 +211,11 @@ other script from this repository.
    repository; say so and stop. If the script stops because files it
    would replace have uncommitted changes, show the person which, and
    let them commit or discard them.
-4. **Commit.** Stage the files the script listed, by path, and commit
-   them with the message "Add the Claude Code team" (or "Update the
-   Claude Code team").
+4. **Commit.** Stage, each by path, the files the script marked `new` or
+   `updated`, `.gitignore` if it added lines there, and
+   `.claude/team-version`. Leave a file it marked `kept` alone: that one
+   is the person's own. Commit with the message "Add the Claude Code
+   team" (or "Update the Claude Code team").
 5. **Hand over.** Agents and skills load when a session starts, so tell
    the person to quit Claude Code and start it again in this folder. On
    a new project, they then say "set up the project". On an existing

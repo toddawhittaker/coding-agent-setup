@@ -107,8 +107,8 @@ and what to watch for.
 - A change to a written testing rule is the user's decision. The rule
   may be in docs/WORKFLOW.md, docs/SPEC.md or CLAUDE.md, "Project
   rules", which is also where a project sets aside one of the team's
-  rules in `.claude/team/RULES.md`. Propose the new wording; do not
-  apply it.
+  rules in `.claude/team/RULES.md`. Propose the new wording, and make
+  the change a task in the batch only once they approve it.
 
 ## Task rules for task agents
 
@@ -117,7 +117,8 @@ Add these to the shared rules file for the batch:
 ```markdown
 - This task changes how the checks run, not what they check. Every test
   that ran before still runs somewhere, unless the plan names the test
-  that already checks the same thing.
+  that already checks the same thing, or records the user's approval of
+  a change to what is checked.
 - CI changes are checked by CI. Push and read the pull request's own run
   (`gh run view <id> --json jobs`). If CI does not run on task pull
   requests, say so in your report: the orchestrator reads the run on

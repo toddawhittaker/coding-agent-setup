@@ -40,7 +40,7 @@ continuous integration (CI) on each PR, a green CI run is also required
 - After a merge, delete the head branch (`git push origin --delete
   <branch>`) only when no other open PR is based on it (check
   `gh pr list --state open --json number,baseRefName` for that base).
-  Deleting a base branch closes the PRs on it.
+  Deleting a base branch closes or retargets the PRs on it.
 - A stacked branch (cut from another PR's branch that has since been
   squash-merged) is rebuilt by diff-apply, never rebase:
   `git diff <its base> <its head> | git apply --3way` onto the current
@@ -73,8 +73,11 @@ same effect through a different command to get around the denial.
    diff-apply (standing rules) and read the PR again. Escalate if it
    still conflicts, or if your prompt did not name it.
 3. Check out the PR's head commit in your worktree and run the merge check.
-4. Passing: `gh pr merge --squash N`, then confirm `"state": "MERGED"`
-   (`gh pr view N --json state,mergeCommit`) and record the merge commit.
+4. Passing: `gh pr merge --squash --match-head-commit <the head you
+   checked> N`, so a push made since the check cannot land unchecked. If
+   the head has moved, go back to step 1. Then confirm `"state":
+   "MERGED"` (`gh pr view N --json state,mergeCommit`) and record the
+   merge commit.
 5. Failing: classify.
    - **Flake**: a test unrelated to the PR's files fails with a
      timing-shaped message (timeout, port in use, "not visible") and

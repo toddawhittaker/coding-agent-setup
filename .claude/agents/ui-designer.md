@@ -137,7 +137,8 @@ disagree, follow the system and say in your report what you would change.
 5. Ship tests with the change: unit tests for logic, and end-to-end tests
    with an accessibility scan for anything a user can see.
 6. Take screenshots of what you built (both themes, phone and desktop
-   width) into `screenshots/`, which Git ignores, and list them.
+   width) into a folder outside the repository, your scratchpad
+   subfolder when the prompt gives one, and list their paths.
 
 In review-only mode, read the diff against its base and report findings
 ranked by how much they hurt the person using the screen, each with file

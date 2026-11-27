@@ -5,7 +5,7 @@
 diff --git a/src/routes/attachments.ts b/src/routes/attachments.ts
 --- a/src/routes/attachments.ts
 +++ b/src/routes/attachments.ts
-@@ -1,9 +1,13 @@
+@@ -1,10 +1,13 @@
  import { Router } from "express";
  import multer from "multer";
  import path from "node:path";
@@ -19,7 +19,7 @@ diff --git a/src/routes/attachments.ts b/src/routes/attachments.ts
  export const attachments = Router();
  
  attachments.post("/projects/:projectId/attachments", requireProjectMember, upload.single("file"), async (req, res) => {
-@@ -14,3 +18,39 @@ attachments.post("/projects/:projectId/attachments", requireProjectMember, uplo
+@@ -14,3 +18,36 @@ attachments.post("/projects/:projectId/attachments", requireProjectMember, uplo
    const saved = await recordAttachment(req.params.projectId, req.file.originalname, req.file.path);
    res.status(201).json(saved);
  });

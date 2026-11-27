@@ -51,9 +51,10 @@ hook puts that version on PATH in Claude sessions; people run `nvm use`.
   The one exception is before the first epic starts: the vision, the
   spec, the stack, `CLAUDE.md` and the filled-in starter files are
   committed straight to `main`, because there is no code yet to break.
-- After the first epic, a change to one of those documents that is not
-  part of an epic goes on a short-lived branch named `docs/<slug>` and
-  reaches `main` by a pull request. An epic that depends on the change
+- After the first epic, a change to the vision, the spec, the stack,
+  `CLAUDE.md` or this file that is not part of an epic goes on a
+  short-lived branch named `docs/<slug>` and reaches `main` by a pull
+  request. An epic that depends on the change
   is cut after that merge.
 - Each epic in the SPEC.md epic list gets a branch named
   `epic/<n>-<slug>`, for example `epic/1-sign-in`. A batch of fixes that
@@ -129,8 +130,8 @@ There are three kinds of pull request:
   is fixed or explicitly deferred, and the checks are green. Only the
   user merges an epic pull request into `main`.
 - A **documents pull request**, from a `docs/<slug>` branch into `main`,
-  changes only the vision, the spec, the stack or `CLAUDE.md`. Only the
-  user merges it.
+  changes only the vision, the spec, the stack, `CLAUDE.md` or this
+  file. Only the user merges it.
 
 The merger agent lands a list of task pull requests, and rebuilds a
 stacked branch whose base was squash-merged. It escalates any other

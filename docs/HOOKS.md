@@ -11,8 +11,8 @@ frontmatter of each agent that uses it.
 
 | Script | Runs | What it does |
 |---|---|---|
-| `verify-on-stop.sh` | When builder, tester, debugger or ui-designer tries to finish | Runs `make verify-fast` in the agent's folder, or `make verify` when there is no `verify-fast` target. If it fails, the agent is sent back with the last 40 lines of output. Skips a project with neither target |
-| `use-node.sh` | Session start | Puts the Node version named in `.nvmrc` on PATH for every command Claude runs. Does nothing without `.nvmrc` or nvm |
+| `verify-on-stop.sh` | When builder, tester, debugger or ui-designer tries to finish | Runs `make verify-fast` in the agent's folder, or `make verify` when there is no `verify-fast` target. If it fails, the agent is sent back with the last 40 lines of output. A `Makefile` that cannot be read, or a target that cannot be built, counts as a failure. Skips a project with neither target |
+| `use-node.sh` | Session start | Puts the Node version named in `.nvmrc` on PATH for every command Claude runs, or the newest installed one with the same major version when that exact version is not installed. Does nothing without `.nvmrc` or nvm |
 | `node-path.sh` | Never by itself | Shared helper that finds the nvm Node folder for the two scripts above |
 | `idle-checkpoint.sh` | Each prompt (`disarm`) and each finished turn (`arm`) | After 50 idle minutes, wakes Claude once to write its resume point to `HANDOFF.md`, before the prompt cache expires and resuming gets slow and costly. One save per idle stretch |
 | `context-alert.sh` | Each prompt | Shows you one line once the conversation passes 256,000 tokens. It tells Claude nothing; when to start a new session is your call |
@@ -54,8 +54,10 @@ action.
 
 The session hooks, all but `use-node.sh`, can also be installed for
 every project at once by copying them to `~/.claude/hooks/` and adding
-the same entries to `~/.claude/settings.json`. When a script of the same name exists there,
-the project copy exits at once, so nothing fires twice.
+their entries to `~/.claude/settings.json`, with each command changed
+to start `"$HOME"/.claude/hooks/` in place of
+`"$CLAUDE_PROJECT_DIR"/.claude/hooks/`. When a script of the same name
+exists there, the project copy exits at once, so nothing fires twice.
 
 ### Turning a hook off
 

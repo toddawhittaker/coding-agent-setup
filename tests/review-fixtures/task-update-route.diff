@@ -15,7 +15,7 @@ diff --git a/src/routes/tasks.ts b/src/routes/tasks.ts
  export const tasks = Router();
  
  tasks.get("/api/projects/:projectId/tasks", requireUser, requireProjectMember, async (req, res) => {
-@@ -13,3 +14,40 @@ tasks.get("/api/projects/:projectId/tasks", requireUser, requireProjectMember, a
+@@ -13,3 +14,39 @@ tasks.get("/api/projects/:projectId/tasks", requireUser, requireProjectMember, a
    );
    res.json(rows);
  });

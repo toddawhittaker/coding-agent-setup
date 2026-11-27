@@ -65,7 +65,7 @@ time.
      epic's closing task deletes the section. Commit.
    - Hold `CLAUDE.md` to [CLAUDE-FORMAT.md](./CLAUDE-FORMAT.md): under
      150 lines, and nothing from the vision, spec or stack beyond a
-     pointer to it.
+     pointer to it, the product sentence and the project rules.
    - Do not create the `Makefile` or a `verify` target. The first epic
      does, because a check that cannot pass yet would stop every agent
      that edits code.
@@ -75,7 +75,10 @@ time.
      that in those words and ask in a dialog whether to create a private
      copy now, under which account, or later. Create it only on a yes,
      then put its address in `docs/WORKFLOW.md`.
-7. **Hand over.** If the project is on GitHub, tell the person it is
+7. **Hand over.** If the project is on GitHub, check that `origin/main`
+   holds the last setup commit. If it does not, push `main` and say in a
+   sentence that this saves the documents to GitHub: the first epic
+   starts from `origin/main`. Then tell the person the project is
    ready for its first build step and that saying "run epic 1" starts
    it. If it is not, say that building cannot start until it is, say
    what they need to do first, and write that in `HANDOFF.md`.
