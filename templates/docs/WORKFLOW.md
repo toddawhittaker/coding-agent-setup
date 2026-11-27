@@ -16,6 +16,8 @@ that gates every merge. It runs the fast checks: `<typecheck, lint, unit
 tests; list the make targets>`. The orchestrator or the merger agent runs
 it before merging. While CI runs the full suite on each epic push, a task
 pull request may use the smaller per-task check in the `epic-run` skill.
+`make test` runs the full test suite, and `<make test-pkgs PKGS="...">`
+runs just the named packages through the same parallel runner.
 
 `<Describe continuous integration (CI) here once it exists: which
 workflow file, when it runs, and which job must pass. Until then, say
