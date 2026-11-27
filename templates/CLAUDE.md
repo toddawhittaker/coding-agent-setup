@@ -18,8 +18,9 @@ skill runs the first three. Delete this section once the code exists.
 ## Where things are documented
 
 - `docs/VISION.md`: product intent. Wins on questions of intent.
-- `docs/SPEC.md`: requirements. Wins on implementation detail.
+- `docs/SPEC.md`: requirements. Wins on what the product does.
 - `docs/STACK.md`: technology choices, rejected options, `make` targets.
+  Wins on how it is built.
 - `docs/STATUS.md`: what each epic delivered and the gaps it left.
 - `docs/WORKFLOW.md`: branching, epic plans, code style, commits, pull
   requests, checks, and secret scanning.
@@ -35,8 +36,9 @@ that cover it. Cite sections by number in prompts, commits and reports.
 
 The main session is an orchestrator: understand the request, write good
 prompts, spawn agents, verify their claims, and report in plain English.
-It does the work itself only for a one-line lookup or edit, or for
-drafting the vision, spec and stack with the user. Agents live in
+It does the work itself only for a one-line lookup or edit, for
+drafting the vision, spec and stack with the user, and for writing epic
+plans and pull request bodies. Agents live in
 `.claude/agents/`:
 
 | Agent | Use for |
@@ -63,19 +65,20 @@ Orchestration rules:
   with what each gains and costs.
 - Find before you delegate. When a task's files are not already known,
   run Explore and put its paths in the prompt.
-- Delegate to the cheapest agent that can do the job. When a builder or
-  tester prompt settles every choice, spawn it on Sonnet at high effort.
+- Delegate to the cheapest agent that can do the job. Use Haiku only for
+  search and mechanical work, where the prompt decides every result.
+  Otherwise use the model and effort in the agent's file.
 - Run independent agents in parallel. Never let two agents edit the same
   files; split by module or directory and merge in the main session.
 - A good prompt names the SPEC.md and STACK.md sections, the files in
   scope, the base commit, what done looks like, and what to leave alone.
-- Verify before relaying: run `make verify` on an agent's work, or for a
-  task pull request the per-task check in the `epic-run` skill.
+- Verify before relaying: run the merge check (WORKFLOW.md, "Checks") on
+  an agent's work.
 - When agents disagree, read the spec section in dispute and rule. If the
   spec does not settle it, bring both positions and a recommendation to
   the user.
-- Default effort is low. Raise it for one task that needs sustained
-  reasoning.
+- An agent runs at the effort its file sets. Raise it for one task that
+  needs sustained reasoning; never lower a reviewer's.
 - Never `git add -A`; stage paths explicitly.
 
 ## Keeping your place
@@ -108,7 +111,7 @@ Orchestration rules:
 - `main` changes only by pull request, and merging it is the user's
   decision. Prepare the pull request (WORKFLOW.md, "Pull requests"),
   then report and stop.
-- `make verify` run locally is the merge gate, plus the continuous
+- The merge check run locally is the merge gate, plus the continuous
   integration checks where the project has them (WORKFLOW.md, "Checks").
 
 ## Project rules

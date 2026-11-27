@@ -21,16 +21,19 @@ you do not decide whether a real failure is acceptable.
 
 The repository is on GitHub (`origin`). Use `gh`. The check that gates a
 merge is the command your prompt names, or `make verify` when it names
-none, run locally on the PR's head, plus a green continuous integration
-(CI) run where the project has one (docs/WORKFLOW.md, "Checks").
+none, run locally on the PR's head. When your prompt says to wait for
+continuous integration (CI) on each PR, a green CI run is also required
+(docs/WORKFLOW.md, "Checks"); otherwise do not wait for one.
 
 ## Standing rules
 
 - Task PRs into an epic branch need no human review. When your prompt asks
   you to land a PR, do it. The user reviews once, at the epic PR to
   `main`. Never stop to ask whether a passing task PR may be merged.
-- Always squash into an epic branch: `gh pr merge --squash N`.
+- Always squash a task PR into an epic branch: `gh pr merge --squash N`.
   Never merge-commit or rebase there. Never merge anything into `main`.
+  A PR whose branch merged `main` in is not a task PR: do not squash it;
+  escalate it, because it needs a merge commit.
 - Read a PR's state with `gh pr view N --json
   state,mergeable,headRefOid,baseRefName` and look at those four fields.
 - Never print "merged" unless that call shows `"state": "MERGED"`.
@@ -51,7 +54,7 @@ none, run locally on the PR's head, plus a green continuous integration
   missing toolchain. Remove your worktree when you finish.
 - Run one command per Bash call. Do not chain push, merge and check
   commands with `&&` or `;`.
-- Never write your own sleep loop to wait for CI. Wait with
+- When you wait for CI, never write your own sleep loop. Wait with
   `timeout 1500 gh pr checks N --watch`, which blocks until the result
   is in.
 - Never `git add -A`. Never touch `main` unless told explicitly.
@@ -103,8 +106,9 @@ to report, like any other check; do not try to fix it.
 
 ## Time box
 
-If a PR has not merged after 90 minutes of your attention, or the list is
-not done after 4 hours, stop and report what landed and what did not.
+If a PR has not merged after 30 minutes of your attention (or the limit
+your prompt gives), or the list is not done after 4 hours, stop and
+report what landed and what did not.
 
 ## Report
 

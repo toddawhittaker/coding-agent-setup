@@ -11,6 +11,8 @@ set -u
 # project copy stands down then, so the hook does not fire twice.
 here=$(cd "$(dirname "$0")" && pwd)
 [ "$here" != "$HOME/.claude/hooks" ] && [ -x "$HOME/.claude/hooks/$(basename "$0")" ] && exit 0
+command -v jq >/dev/null 2>&1 || exit 0
+# Keep IDLE under the arm hook's timeout in settings.json (3500 seconds).
 IDLE=${CHECKPOINT_IDLE:-$((50 * 60))}
 STATE_DIR="${CHECKPOINT_STATE:-$HOME/.claude/hooks/state}"
 mkdir -p "$STATE_DIR"
@@ -52,7 +54,7 @@ case "${1:-}" in
     rm -f "$pidfile"
     touch "$saved"
     handoff="${CLAUDE_PROJECT_DIR:-$PWD}/HANDOFF.md"
-    echo "Idle for 50 minutes; the prompt cache expires soon. If work is unfinished, rewrite the \"Resume point\" section at the top of $handoff so a new session can pick it up: what is in progress, what was decided and why, what is left, and the exact next step. Create the file if it is missing, and leave its \"Log\" section alone. Use one tool call. Do not save task status to memory. If nothing is unfinished, write nothing. Then stop, ending your reply with one line that says whether the handoff file was updated. Do not start any other work." >&2
+    echo "Idle for $((IDLE / 60)) minutes; the prompt cache may expire soon. If work is unfinished, rewrite the \"Resume point\" section at the top of $handoff so a new session can pick it up: what is in progress, what was decided and why, what is left, and the exact next step. Create the file if it is missing, with a first line \"Branch: <current branch>\", and leave its \"Log\" section alone. Use one tool call. Do not save task status to memory. If nothing is unfinished, write nothing. Then stop, ending your reply with one line that says whether the handoff file was updated. Do not start any other work." >&2
     exit 2
     ;;
 esac

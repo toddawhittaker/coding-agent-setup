@@ -62,7 +62,8 @@ wish that vanishes without a word looks like a wish that was ignored.
 
 Ask only what the change needs, not the whole interview again. Edit that
 part, show only the changed part for approval, add `changed <date>` to
-the status line, and commit. When the person has just decided the change
+the status line, and commit the way docs/WORKFLOW.md, "Branches", says.
+When the person has just decided the change
 in a dialog, do not ask them to approve it again: make it and say in one
 line what changed. If the change affects the spec or the
 stack, say so and make the matching change there in the same way.

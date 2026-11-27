@@ -44,8 +44,9 @@ people who have asked for less of it. For a composite widget (menu,
 tabs, listbox, grid, dialog), cite the keys the WAI-ARIA Authoring
 Practices Guide expects.
 
-The end-to-end tests that cover the changed UI must include an axe
-accessibility scan with the WCAG 2.2 AA rules. A scan with a narrower
+The end-to-end tests that cover the changed UI must include an
+automated accessibility scan with the WCAG 2.2 AA rules (the Web Content
+Accessibility Guidelines), using the tool docs/STACK.md names. A scan with a narrower
 rule set, or none for new UI, is a finding.
 
 For every finding give: file and line, a one-sentence defect, and a

@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Stop hook for agents that edit code (builder, tester, debugger,
 # ui-designer): refuse to finish while the fast checks fail in the agent's
-# working directory. The checks are whatever `make verify` runs. A project
-# with no Makefile or no `verify` target is skipped, so this is safe to
-# install before the stack is chosen.
+# working directory. The checks are whatever `make verify-fast` runs, or
+# `make verify` when the project has no `verify-fast` target. A project
+# with neither target is skipped, so this is safe to install before the
+# stack is chosen.
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
 input="$(cat)"
@@ -16,7 +17,9 @@ fi
 cd "$cwd" 2>/dev/null || exit 0
 
 [ -f Makefile ] || exit 0
-make -n verify >/dev/null 2>&1 || exit 0
+target=verify-fast
+make -n "$target" >/dev/null 2>&1 || target=verify
+make -n "$target" >/dev/null 2>&1 || exit 0
 
 # Hooks do not see the PATH that use-node.sh sets for Bash calls, so find
 # the .nvmrc Node again here.
@@ -27,9 +30,9 @@ bin="$(node_bin_for "$PWD")"
 
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
-if ! make --no-print-directory verify >"$log" 2>&1; then
+if ! make --no-print-directory "$target" >"$log" 2>&1; then
   {
-    echo "make verify failed in $PWD. Fix it before you finish. Last lines:"
+    echo "make $target failed in $PWD. Fix it before you finish. Last lines:"
     tail -n 40 "$log"
   } >&2
   exit 2

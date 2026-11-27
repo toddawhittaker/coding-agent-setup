@@ -21,8 +21,9 @@ to this project." It follows [Instructions for AI agents](#instructions-for-ai-a
 ## Before you start
 
 You need Claude Code, `git`, `make`, `jq`, and the GitHub command-line
-tool `gh`, signed in with `gh auth login`. `gitleaks` (for the secret
-scan on commit) and `nvm` (for projects that use Node) are optional.
+tool `gh`, signed in with `gh auth login`. Once the git hooks are on,
+`gitleaks` is required too: the secret scan refuses every commit without
+it. `nvm` is optional, for projects that use Node.
 The hooks are written for Linux, including Windows Subsystem for Linux.
 On macOS, two of them need GNU coreutils (`brew install coreutils`) to
 show the conversation's size.
@@ -124,7 +125,7 @@ run it, so a hook is how you get behaviour that happens every time.
 
 | Hook | What it does |
 |---|---|
-| [verify-on-stop.sh](.claude/hooks/verify-on-stop.sh) | Runs `make verify` when an agent that edits code tries to finish, and sends it back if the check fails |
+| [verify-on-stop.sh](.claude/hooks/verify-on-stop.sh) | Runs `make verify-fast` (or `make verify` when there is none) when an agent that edits code tries to finish, and sends it back if the check fails |
 | [use-node.sh](.claude/hooks/use-node.sh) | Uses the Node version named in `.nvmrc`, if there is one |
 | [idle-checkpoint.sh](.claude/hooks/idle-checkpoint.sh) | After 50 idle minutes, has Claude save its place to `HANDOFF.md` |
 | [context-alert.sh](.claude/hooks/context-alert.sh) | Tells you when the conversation is getting long |

@@ -64,9 +64,13 @@ and offer the `spec` skill first.
 5. **Write** `docs/STACK.md` in the shape given in
    [STACK-FORMAT.md](./STACK-FORMAT.md): what the person is agreeing to
    first, then each choice with a one-line plain reason and what was
-   rejected, then the notes for the builders. It defines the `make`
-   targets, above all `make verify`, the one command that runs the fast
-   checks. Do not create the `Makefile`; the first epic does.
+   rejected, then the notes for the builders, then each question the
+   spec left for the stack with its answer. Remove those `[OPEN, for the
+   stack: ...]` marks from the spec through its "Changing an approved
+   spec" section. It defines the `make` targets, above all `make
+   verify`, the one command that runs the local checks, and `make
+   verify-fast` when those take more than a few minutes. Do not create
+   the `Makefile`; the first epic does.
 6. **Present it**, in fifteen lines or fewer. Give the "What you are
    agreeing to" section. Answer every idea and open question that was
    left for the stack, by name, each in a line: what was asked for,
@@ -78,8 +82,9 @@ and offer the `spec` skill first.
    dialog whether they approve, want to see the choices and reasons, or
    want to change something they are agreeing to.
 7. **Approve.** Set the status line, commit the file the way
-   docs/WORKFLOW.md, "Branches", says, and say that the next step is the
-   `doc-check` skill, then building.
+   docs/WORKFLOW.md, "Branches", says, and say that the next step is to
+   go back to `project-setup`, which checks the documents and gets the
+   project ready to build.
 
 ## For a fluent reader
 
@@ -101,7 +106,8 @@ The document keeps the same shape.
 
 Ask only what the change needs, in terms of what the person will live
 with. Edit that part, show only the changed part for approval, add
-`changed <date>` to the status line, and commit. When the person has just
+`changed <date>` to the status line, and commit the way
+docs/WORKFLOW.md, "Branches", says. When the person has just
 decided the change in a dialog, do not ask them to approve it again:
 make it and say in one line what changed. If the change affects
 the spec, say so and make the matching change there in the same way.
