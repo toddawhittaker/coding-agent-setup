@@ -42,7 +42,7 @@ Rules:
 - The "Project rules" in CLAUDE.md are not yours to bend. If the task
   cannot be done without breaking one, stop and report it.
 - In a parallel epic, do not edit `docs/STATUS.md`. Put your proposed
-  STATUS line (what you delivered, gaps left) in the PR body; the fold
+  STATUS line (what you delivered, gaps left) in the PR body; the closing
   task writes STATUS once (docs/WORKFLOW.md, "Epic plans").
 - Run the tests and lint that cover your change before reporting. If there
   is no test for the behavior you added, say so plainly.

@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Use when the user wants to set up or plan a new project from the beginning, or asks what to do next before any code exists. Runs the vision, spec, stack and doc-check skills in order, stopping for the user's approval after each, and picks up where an earlier session stopped.
+description: Use when the user wants to set up or plan a new project from the beginning, or asks what to do next before any code exists. Writes the project's CLAUDE.md, then runs the vision, spec, stack and doc-check skills in order, stopping for the user's approval after each, and picks up where an earlier session stopped.
 ---
 
 # Setting up a project
@@ -18,22 +18,31 @@ time.
 
 ## Steps
 
-1. **Find the place.** Read the status line of each document that
+1. **Find the place.** If `CLAUDE.md` is missing, write it now in the shape
+   given in [CLAUDE-FORMAT.md](./CLAUDE-FORMAT.md) and commit it. Mark
+   each document that does not exist yet "(to come)", leave out the
+   `Reader:` line (the `interview` skill adds it), and leave the product
+   sentence and the project rules in angle brackets. If `CLAUDE.md` exists
+   but has no pointer to `.claude/team/RULES.md`, add the "How work gets
+   done here" section from that format, and offer to remove any lines that
+   restate those rules. Then read the status line of each document that
    exists. The next step is the first document that is missing or still
    `draft`. When all three are approved, the next step is 5, unless
-   `CLAUDE.md` has no parts in angle brackets left; then it is 7. If `git config core.hooksPath` is not set and `.githooks/`
-   exists, set it to `.githooks`.
+   `CLAUDE.md` has no parts in angle brackets left; then it is 7. If `git
+   config core.hooksPath` is not set and `.githooks/` exists, set it to
+   `.githooks`.
 2. **Say where things stand**, in four sentences at most: the three
    documents, which one is next, and that a decision made in the wrong
    order gets made twice. This is the only introduction; the skills you
    call next add one sentence each at most.
 3. **Run the next skill.** Call the Skill tool with `vision`, `spec` or
    `stack`, whichever is next. That skill interviews the person, writes
-   its document and gets it approved. Once the vision is approved,
-   replace the example project rules in `CLAUDE.md` with this product's
-   own, drawn from the vision's principles, its limits and what it will
-   not do. Show them for approval, then commit, so the spec and the stack
-   are written against them.
+   its document and gets it approved. Once the vision is approved, write
+   the product sentence and the project rules in `CLAUDE.md`, drawn from
+   the vision's principles, its limits and what it will not do. Show the
+   rules for approval, then commit, so the spec and the stack are written
+   against them. After each document is approved, remove its "(to come)"
+   mark and update "Where the project stands".
 4. **Stop between steps.** After each of the three documents is
    approved, ask in a dialog whether to go on now or stop here. These
    documents need thought, and a break often improves the next one. If
@@ -43,16 +52,14 @@ time.
 5. **Check.** When all three are approved, call the Skill tool with
    `doc-check` and settle what it finds that needs a decision.
 6. **Get the project ready to build.**
-   - Fill in the parts in angle brackets in `CLAUDE.md`, and "Where the
-     code lives" in `docs/WORKFLOW.md`, from the three documents. Leave
-     the rest of `docs/WORKFLOW.md` for the first epic: its commands and
-     CI times cannot be known before code exists. Leave "Where the
-     project stands" in place; it goes when the code exists. Commit.
-   - Keep `CLAUDE.md` under 150 lines. Every line must be a process
-     rule, a pointer to where something is, or a rule the product never
-     bends. A requirement, a tool choice or a note on how something was
-     decided goes in the spec, the stack or a decision record instead,
-     with at most a pointer here.
+   - Fill in any parts of `CLAUDE.md` still in angle brackets, and
+     "Where the code lives" in `docs/WORKFLOW.md`. Leave the rest of
+     `docs/WORKFLOW.md` for the first epic: its commands and CI times
+     cannot be known before code exists. Leave "Where the project
+     stands" in place; the first epic's closing task deletes it. Commit.
+   - Hold `CLAUDE.md` to [CLAUDE-FORMAT.md](./CLAUDE-FORMAT.md): under
+     150 lines, and nothing from the vision, spec or stack beyond a
+     pointer to it.
    - Do not create the `Makefile` or a `verify` target. The first epic
      does, because a check that cannot pass yet would stop every agent
      that edits code.

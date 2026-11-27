@@ -30,8 +30,10 @@ It changes nothing itself.
      tool to do it. Each idea and question left for the stack is
      answered in STACK.md and cleared from the spec. What the person
      agreed to matches the vision's limits. `make verify` is defined.
-   - **`CLAUDE.md`.** Under 150 lines. Every line is a process rule, a
-     pointer to where something is, or a rule the product never bends.
+   - **`CLAUDE.md`.** In the shape of project-setup's CLAUDE-FORMAT.md:
+     under 150 lines, with a pointer to `.claude/team/RULES.md` and no
+     copy of those rules. Every line is a process rule, a pointer to
+     where something is, or a rule the product never bends.
      A requirement, a tool choice, project status or a note on how
      something was decided has drifted in and belongs in another
      document. "Where the project stands" is the one exception until the

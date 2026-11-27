@@ -8,8 +8,8 @@ description: Use when the user asks to audit the code's quality, clean up or ref
 A refactoring changes how the code is built and leaves what it does
 alone. This skill finds the problems worth fixing, ranks them, and hands
 the approved ones to the `epic-run` skill as a batch of fixes. The main
-session orchestrates; agents read and edit (CLAUDE.md, "How work gets
-done here").
+session orchestrates; agents read and edit (`.claude/team/RULES.md`,
+"How work gets done").
 
 The model already knows what bad code looks like. The rules below are the
 ones that go against habit, so follow them exactly.
@@ -52,7 +52,7 @@ ones that go against habit, so follow them exactly.
      restructure first with identical pixels, then propose each
      unification apart, with the defects, for the owner to approve.
    - **Defects**: the behaviour is wrong. Fixing one changes behaviour,
-     so it is never folded into a refactoring. It becomes its own task
+     so it is never mixed into a refactoring. It becomes its own task
      that starts with a failing test, or a GitHub issue.
    - **Preferences**: a matter of taste, or a finding with no simpler
      shape named. Drop these.

@@ -23,8 +23,10 @@ team is and how it works belongs under `docs/`.
 ## Layout
 
 - `.claude/agents/`, `.claude/skills/`, `.claude/hooks/`,
-  `.claude/output-styles/`: the **shared** files. `sync.sh` replaces a
-  project's copy of these on every sync.
+  `.claude/output-styles/`, `.claude/team/`: the **shared** files.
+  `sync.sh` replaces a project's copy of these on every sync. A
+  project's `CLAUDE.md` is written by the `project-setup` skill, never
+  copied.
 - `.claude/settings.json` and everything under `templates/`: **starter**
   files. `sync.sh` writes them only when the project has none.
 - `scripts/sync.sh` copies; `scripts/check.sh` is what `make verify` runs.
@@ -34,14 +36,16 @@ team is and how it works belongs under `docs/`.
 - This repository is the only place a shared file is edited. When a
   project's copy has a good change, bring the change here, then sync.
 - Shared files name no product, framework, language or cloud. Two
-  exceptions: GitHub, where pull requests live, and the optional hooks
-  for projects that use Node. A rule
-  that is true for one project belongs in that project's `CLAUDE.md` or
-  spec. If an agent needs a project fact, it reads it from the files
-  listed in docs/TEAM.md, "What the agents expect from a project".
+  exceptions: GitHub, where pull requests live, and the optional hooks for
+  projects that use Node. A rule that is true for one project belongs in
+  that project's `CLAUDE.md` or spec. If an agent needs a project fact, it
+  reads it from the files listed in docs/TEAM.md, "What the agents expect
+  from a project".
 - The agents cite sections of a project's `docs/WORKFLOW.md` and
-  `CLAUDE.md` by heading. If you rename a heading in `templates/`, grep
-  the agents and the skills for the old name.
+  `CLAUDE.md` by heading, and `.claude/team/RULES.md` too. If you rename
+  a heading in `templates/`, `.claude/team/RULES.md` or
+  `.claude/skills/project-setup/CLAUDE-FORMAT.md`, grep the agents and
+  the skills for the old name.
 - Agent files use the model aliases `opus`, `sonnet` and `haiku`, never a
   dated model ID.
 - Add an agent only when a job keeps coming up that no existing agent
@@ -52,7 +56,7 @@ team is and how it works belongs under `docs/`.
   repository, or where something came from. Git history holds that.
 - When an agent, hook or skill is added, removed or renamed, update the
   tables in docs/TEAM.md, docs/HOOKS.md, `README.md` and
-  `templates/CLAUDE.md` in the same change.
+  `.claude/team/RULES.md` when it names it, in the same change.
 - A hook must exit 0 and do nothing when its tool or its input is
   missing. A broken hook stops a session; a skipped one does not.
 - Write for a reader new to the project: plain English, short

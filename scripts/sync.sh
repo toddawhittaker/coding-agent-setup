@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Copies the shared team (agents, skills, hooks, output styles) from this
-# repository into another project, and adds starter files the project does
-# not have yet. See docs/ADOPTING.md.
+# Copies the shared team (agents, skills, hooks, output styles, team
+# rules) from this repository into another project, and adds starter
+# files the project does not have yet. See docs/ADOPTING.md.
 #
 #   scripts/sync.sh <path to the project>
 #
 # Shared files are replaced with the copy from here. Starter files
-# (CLAUDE.md, .claude/settings.json, docs/WORKFLOW.md, the decision record
+# (.claude/settings.json, docs/WORKFLOW.md, the decision record
 # template, the git hooks) are written only when missing, because
 # they belong to the project once it has them.
 set -euo pipefail
@@ -19,7 +19,7 @@ target="$(cd "$1" 2>/dev/null && pwd)" || { echo "sync: $1 is not a folder" >&2;
 git -C "$target" rev-parse --show-toplevel >/dev/null 2>&1 ||
   { echo "sync: $target is not a git repository; run 'git init' there first" >&2; exit 2; }
 
-shared=(.claude/agents .claude/skills .claude/hooks .claude/output-styles)
+shared=(.claude/agents .claude/skills .claude/hooks .claude/output-styles .claude/team)
 
 # A shared file with uncommitted changes in the project would be lost for
 # good, so stop and let the owner commit or discard them first.
