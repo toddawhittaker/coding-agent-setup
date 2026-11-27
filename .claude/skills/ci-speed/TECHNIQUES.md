@@ -51,12 +51,25 @@ instead of the whole suite.
 **A4. Run full CI where it decides something.**
 - Applies when: work lands through small pull requests into an epic
   branch before reaching `main`.
-- Build: gate the small merges with `make verify`, and run full CI on
-  pushes to the epic branch and on its pull request into `main`. A CI
-  failure on the epic branch becomes a fix task at once.
+- Build: gate the small merges with a local check (`make verify`, or A5),
+  and run full CI on pushes to the epic branch and on its pull request
+  into `main`. A CI failure on the epic branch becomes a fix task at once.
 - Check: `main` only ever receives fully tested code.
 - Watch for: with many people merging at once, CI on every pull request
   may be needed instead.
+
+**A5. Per-task local checks on a subset.**
+- Applies when: A4 is in place and the full local run before each small
+  merge is slow, or must run one at a time on a shared machine.
+- Build: check the changed packages' unit tests only (`epic-run` step
+  7). If the full run spreads slow packages across parallel workers, add
+  a target that sends named packages through that runner; one process
+  loses most of the saving, as the slowest package is often the one
+  most tasks touch.
+- Check: a dry run of the full test target (`make -n test` or the
+  equivalent) prints the same commands before and after.
+- Watch for: safe only while CI runs the full suite on each epic push
+  and that run is read after each merge.
 
 ## B. Run fewer tests, each once
 
@@ -236,4 +249,5 @@ instead of the whole suite.
 - Automatic retries to hide flaky tests. With retries off, flaky tests
   stay visible and get fixed.
 - Running only the tests for changed test files as the CI gate. It
-  misses the tests that a change to other code breaks.
+  misses the tests that a change to other code breaks. (A5 is a local
+  check only; CI still runs everything.)

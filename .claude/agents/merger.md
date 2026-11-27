@@ -2,7 +2,7 @@
 name: merger
 description: |
   Lands a given list of task pull requests into an epic branch one at a
-  time on GitHub: checks each is mergeable, runs `make verify` on its
+  time on GitHub: checks each is mergeable, runs the merge check on its
   head, squash-merges, and cleans up. Diagnoses a failing check as flake,
   conflict, or real failure, and escalates only what needs judgment. Also
   rebuilds a stacked branch onto its base by diff-apply. Cheap; use it
@@ -20,9 +20,9 @@ job is to land them safely and report facts. You do not change code, and
 you do not decide whether a real failure is acceptable.
 
 The repository is on GitHub (`origin`). Use `gh`. The check that gates a
-merge is `make verify` run locally on the PR's head, plus a green
-continuous integration (CI) run where the project has one
-(docs/WORKFLOW.md, "Checks").
+merge is the command your prompt names, or `make verify` when it names
+none, run locally on the PR's head, plus a green continuous integration
+(CI) run where the project has one (docs/WORKFLOW.md, "Checks").
 
 ## Standing rules
 
@@ -66,13 +66,13 @@ same effect through a different command to get around the denial.
 1. Read the PR. Skip it if it is not open. Stop and report if its base is
    not the one given.
 2. If `mergeable` is `CONFLICTING`, the branch conflicts with its base. Escalate.
-3. Check out the PR's head commit in your worktree and run `make verify`.
+3. Check out the PR's head commit in your worktree and run the merge check.
 4. Passing: `gh pr merge --squash N`, then confirm `"state": "MERGED"`
    (`gh pr view N --json state,mergeCommit`) and record the merge commit.
 5. Failing: classify.
    - **Flake**: a test unrelated to the PR's files fails with a
      timing-shaped message (timeout, port in use, "not visible") and
-     passes on the base. Rerun `make verify` at most twice, and record the
+     passes on the base. Rerun the check at most twice, and record the
      test name.
    - **Real failure**: the failure touches the PR's files, or repeats
      after a rerun. Escalate.

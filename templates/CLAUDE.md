@@ -69,7 +69,8 @@ Orchestration rules:
   files; split by module or directory and merge in the main session.
 - A good prompt names the SPEC.md and STACK.md sections, the files in
   scope, the base commit, what done looks like, and what to leave alone.
-- Verify before relaying: run `make verify` on an agent's work.
+- Verify before relaying: run `make verify` on an agent's work, or for a
+  task pull request the per-task check in the `epic-run` skill.
 - When agents disagree, read the spec section in dispute and rule. If the
   spec does not settle it, bring both positions and a recommendation to
   the user.
