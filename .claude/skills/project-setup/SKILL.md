@@ -18,7 +18,14 @@ time.
 
 ## Steps
 
-1. **Find the place.** If `CLAUDE.md` is missing, write it now in the shape
+1. **Find the place.** First run `git config --global user.email`. If
+   it prints nothing, ask the person in a dialog which email address
+   their commits should carry, and set it with
+   `git config --global user.email <address>`. Say in a sentence why:
+   every commit records it, and GitHub uses it to link a commit to
+   their account. Use the address their GitHub account has, or the
+   private one GitHub gives under its email settings. Do this before
+   any commit. If `CLAUDE.md` is missing, write it now in the shape
    given in [CLAUDE-FORMAT.md](./CLAUDE-FORMAT.md) and commit it. Mark
    each document that does not exist yet "(to come)", leave out the
    `Reader:` line (the `interview` skill adds it), and leave the product

@@ -21,7 +21,9 @@ to this project." It follows [Instructions for AI agents](#instructions-for-ai-a
 ## Before you start
 
 You need Claude Code, `git`, `make`, `jq`, and the GitHub command-line
-tool `gh`, signed in with `gh auth login`. Once the git hooks are on,
+tool `gh`, signed in with `gh auth login`. Set the email your commits
+carry with `git config --global user.email <address>`, using the one your
+GitHub account has. Once the git hooks are on,
 `gitleaks` is required too: the secret scan refuses every commit without
 it. `nvm` is optional, for projects that use Node.
 The hooks are written for Linux, including Windows Subsystem for Linux.

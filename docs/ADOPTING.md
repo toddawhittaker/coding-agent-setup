@@ -10,6 +10,9 @@ every agent file is there to read.
 - Claude Code, `git`, and `make`.
 - The GitHub command-line tool `gh`, signed in (`gh auth login`). The
   epic process uses pull requests.
+- `git config --global user.email` set to the address your GitHub
+  account has, so your commits are linked to you. The `project-setup`
+  skill checks it and asks for one if it is missing.
 - `jq`, for the session hooks.
 - `gitleaks`, once the git hooks are on: the pre-commit hook refuses
   every commit without it.
