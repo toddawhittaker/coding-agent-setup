@@ -69,7 +69,8 @@ action, never as a step by itself.
    branch. A task PR into the epic has no human review; the user reviews
    once, at the epic level. Never merge a PR into `main`. Main-into-epic
    and epic-into-main use merge commits. Hand a list of PRs to merger
-   when there are several to land, or one that conflicts.
+   when there are several to land, or one that conflicts, and give it
+   the per-task check as the command to run.
    Merge only after reading the check result: never chain `gh pr merge`
    after a wait in one command.
 9. **Reviews, per task as it lands.** As soon as a task PR merges, start

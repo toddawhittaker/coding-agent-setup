@@ -110,7 +110,7 @@ There are two kinds of pull request, merged by different people:
   user merges an epic pull request into `main`.
 
 The merger agent lands a list of task pull requests, or one that
-conflicts. It reruns `make verify` up to twice when a failure looks like a
+conflicts. It reruns its check up to twice when a failure looks like a
 flake, and escalates anything else. It never edits code to make a check
 pass.
 
