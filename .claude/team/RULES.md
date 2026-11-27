@@ -86,6 +86,11 @@ open this one.
   decision. Prepare the pull request (docs/WORKFLOW.md, "Pull
   requests"), then report and stop. The one exception is the planning
   before the first epic (docs/WORKFLOW.md, "Branches").
+- Work happens on a branch. Commit there as often as the work needs,
+  push it and open the pull request without asking. Only a merge into
+  `main` waits for the user.
+- A one-off change that belongs to no epic goes on a short branch cut
+  from `main`, with a pull request into `main` for the user to merge.
 - The merge check run locally is the merge gate, plus the continuous
   integration checks where the project has them (docs/WORKFLOW.md,
   "Checks").

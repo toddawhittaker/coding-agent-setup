@@ -60,10 +60,14 @@ hook puts that version on PATH in Claude sessions; people run `nvm use`.
   `epic/<n>-<slug>`, for example `epic/1-sign-in`. A batch of fixes that
   is not in that list has no number, so its branch is
   `epic/fix-<slug>`. Both change only through a pull request.
-- Work happens on short-lived task branches cut from the epic branch,
-  named `<epic-slug>/<task>`. A task branch is merged into its epic by
-  pull request, squash merge, once the orchestrator has checked the work
-  and the merge check in "Checks" passes. No person reviews a task pull
+- Work happens on short-lived task branches cut from the epic branch's
+  current head, named `<epic-slug>/<task>`. An agent commits there as
+  often as the work needs, then opens a pull request. A task branch is
+  merged into its epic by pull request, squash merge, once the
+  orchestrator has checked the work and the merge check in "Checks"
+  passes. No person reviews a task pull request.
+- A one-off change that belongs to no epic goes on a short-lived branch
+  named `fix/<slug>`, cut from `main`, and reaches `main` by a pull
   request.
 - When an epic's acceptance cases pass and its epic-level review is
   done, the epic branch is merged into `main` by pull request with a merge
@@ -118,7 +122,7 @@ system, one area per run. The user picks which findings become an epic.
 Every pull request cites the SPEC.md and STACK.md sections it serves and
 says how it was verified. The merge check in "Checks" must pass.
 
-There are three kinds of pull request:
+There are four kinds of pull request:
 
 - A **task pull request**, from a task branch into its epic, is squash
   merged by the orchestrator once it has checked the work and the merge
@@ -132,6 +136,9 @@ There are three kinds of pull request:
 - A **documents pull request**, from a `docs/<slug>` branch into `main`,
   changes only the vision, the spec, the stack, `CLAUDE.md` or this
   file. Only the user merges it.
+- A **one-off pull request**, from a `fix/<slug>` branch into `main`,
+  makes one small change that belongs to no epic. Only the user merges
+  it.
 
 The merger agent lands a list of task pull requests, and rebuilds a
 stacked branch whose base was squash-merged. It escalates any other
