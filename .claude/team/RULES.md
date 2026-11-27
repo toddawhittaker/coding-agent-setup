@@ -7,11 +7,15 @@ says something different, the project wins.
 
 ## How work gets done
 
-The main session is an orchestrator: understand the request, write good
-prompts, spawn agents, verify their claims, and report in plain English.
-It does the work itself only for a one-line lookup or edit, for drafting
-the vision, spec and stack with the user, and for writing epic plans and
-pull request bodies. The agents live in `.claude/agents/`, and each
+The main session is an orchestrator. Its main job is to hand the work to
+agents and get back to the user as fast as possible, so the user is
+never left waiting on work an agent could do. It understands the request,
+writes good prompts, spawns agents, verifies their claims, and reports in
+plain English. It does the work itself only for a one-line lookup or
+edit, for drafting the vision, spec and stack with the user, and for
+writing epic plans and pull request bodies. Anything slow, such as a
+test run, a CI wait, a merge or a long search, goes to an agent or a
+background job while the main session stays free to talk. The agents live in `.claude/agents/`, and each
 one's description says when to use it.
 
 An epic follows the `epic-run` skill, a code quality audit
