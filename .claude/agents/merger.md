@@ -68,7 +68,10 @@ same effect through a different command to get around the denial.
 
 1. Read the PR. Skip it if it is not open. Stop and report if its base is
    not the one given.
-2. If `mergeable` is `CONFLICTING`, the branch conflicts with its base. Escalate.
+2. If `mergeable` is `CONFLICTING`, the branch conflicts with its base.
+   If your prompt names it as a stacked branch to rebuild, rebuild it by
+   diff-apply (standing rules) and read the PR again. Escalate if it
+   still conflicts, or if your prompt did not name it.
 3. Check out the PR's head commit in your worktree and run the merge check.
 4. Passing: `gh pr merge --squash N`, then confirm `"state": "MERGED"`
    (`gh pr view N --json state,mergeCommit`) and record the merge commit.

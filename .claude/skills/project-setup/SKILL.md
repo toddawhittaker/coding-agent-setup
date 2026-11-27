@@ -28,9 +28,13 @@ time.
    restate those rules. Then read the status line of each document that
    exists. The next step is the first document that is missing or still
    `draft`. When all three are approved, the next step is 5, unless
-   `CLAUDE.md` has no parts in angle brackets left; then it is 7. If `git
-   config core.hooksPath` is not set and `.githooks/` exists, set it to
-   `.githooks`.
+   "Where the project stands" in `CLAUDE.md` says the project is ready
+   to build; then it is 7. If `git config core.hooksPath` is not set and
+   `.githooks/` exists, check that the secret scanner named in
+   docs/WORKFLOW.md, "Secret scanning", is installed. If it is, set the
+   path to `.githooks`. If it is not, leave the path unset, because the
+   hook would refuse every commit, and tell the person what to install
+   and that commits are not scanned for passwords and keys until then.
 2. **Say where things stand**, in four sentences at most: the three
    documents, which one is next, and that a decision made in the wrong
    order gets made twice. This is the only introduction; the skills you
@@ -55,8 +59,10 @@ time.
    - Fill in any parts of `CLAUDE.md` still in angle brackets, and
      "Where the code lives" in `docs/WORKFLOW.md`. Leave the rest of
      `docs/WORKFLOW.md` for the first epic: its commands and CI times
-     cannot be known before code exists. Leave "Where the project
-     stands" in place; the first epic's closing task deletes it. Commit.
+     cannot be known before code exists. Set "Where the project stands"
+     to say that the documents are approved and checked and the project
+     is ready to build. Step 1 looks for that sentence, and the first
+     epic's closing task deletes the section. Commit.
    - Hold `CLAUDE.md` to [CLAUDE-FORMAT.md](./CLAUDE-FORMAT.md): under
      150 lines, and nothing from the vision, spec or stack beyond a
      pointer to it.

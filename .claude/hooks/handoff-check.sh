@@ -4,8 +4,8 @@
 # gone, or everything on it is already in the default branch (a squash merge
 # included), the work is done. With no branch to judge, the file's age is the
 # fallback. It tells Claude nothing: deleting the file is the user's call.
-# A copy of this hook in ~/.claude/hooks already runs in every project. This
-# project copy stands down then, so the hook does not fire twice.
+# A copy of this hook installed in ~/.claude/hooks runs in every project.
+# This project copy stands down then, so the hook does not fire twice.
 here=$(cd "$(dirname "$0")" && pwd)
 [ "$here" != "$HOME/.claude/hooks" ] && [ -x "$HOME/.claude/hooks/$(basename "$0")" ] && exit 0
 command -v git >/dev/null 2>&1 && command -v jq >/dev/null 2>&1 || exit 0

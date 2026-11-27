@@ -7,8 +7,8 @@
 #   idle-checkpoint.sh arm     Stop hook (asyncRewake): wait 50 min, then wake
 #   idle-checkpoint.sh disarm  UserPromptSubmit hook: cancel the wait, re-enable
 set -u
-# A copy of this hook in ~/.claude/hooks already runs in every project. This
-# project copy stands down then, so the hook does not fire twice.
+# A copy of this hook installed in ~/.claude/hooks runs in every project.
+# This project copy stands down then, so the hook does not fire twice.
 here=$(cd "$(dirname "$0")" && pwd)
 [ "$here" != "$HOME/.claude/hooks" ] && [ -x "$HOME/.claude/hooks/$(basename "$0")" ] && exit 0
 command -v jq >/dev/null 2>&1 || exit 0

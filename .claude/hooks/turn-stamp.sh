@@ -3,8 +3,8 @@
 # session is using, at the end of every turn. The count comes from the last
 # main-thread API response in the transcript: input (uncached + cache write +
 # cache read) plus that response's output, which is what the next turn resends.
-# A copy of this hook in ~/.claude/hooks already runs in every project. This
-# project copy stands down then, so the hook does not fire twice.
+# A copy of this hook installed in ~/.claude/hooks runs in every project.
+# This project copy stands down then, so the hook does not fire twice.
 here=$(cd "$(dirname "$0")" && pwd)
 [ "$here" != "$HOME/.claude/hooks" ] && [ -x "$HOME/.claude/hooks/$(basename "$0")" ] && exit 0
 command -v jq >/dev/null 2>&1 || exit 0

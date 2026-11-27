@@ -36,8 +36,9 @@ The script prints each file it adds. Then, in the project:
    sync updates. `CLAUDE.md` points to it and never copies from it.
 5. The stack document says what `make verify` will run. The first epic
    creates the `Makefile` with that target. From then on the Stop hook
-   holds every editing agent to it. Until the target exists, the hook
-   does nothing.
+   holds every editing agent to it, or to the quicker `make verify-fast`
+   if the project defines one. Until a target exists, the hook does
+   nothing.
 6. Run the first epic: ask Claude to "run epic 1", and it follows the
    `epic-run` skill.
 7. To clean up code that already works, ask Claude to "audit the code
@@ -81,13 +82,15 @@ cd ../my-app && git diff          # read what changed, then commit
 
 ## Permissions
 
-The starter `.claude/settings.json` lets Claude run `make verify` and
-the `gh` commands that read or open pull requests and issues without
-asking each time. It does not pre-approve `gh pr merge`, so Claude asks
-before it merges a task pull request. To let an epic run unattended, add
+The starter `.claude/settings.json` lets Claude run `make verify`,
+`make verify-fast` and the `gh` commands that read pull requests, issues
+and CI runs, or open a pull request or an issue, without asking each
+time. It does not pre-approve `gh pr merge`, so Claude asks before it
+merges a task pull request. To let an epic run with fewer stops, add
 `"Bash(gh pr merge:*)"` to the `allow` list in your project's settings,
 and `"Bash(git push:*)"` so merger can delete merged branches and rebuild
-stacked ones.
+stacked ones. Claude still asks before other commands, such as the
+project's own test targets; add those as you meet them.
 Merging into `main` stays yours either way; the agents are told never to
 do it.
 
@@ -105,3 +108,21 @@ ask Claude to write one in the shape of
 copies the team's process rules, ask Claude to replace that copy with
 the pointer to `.claude/team/RULES.md`, keeping the project's own
 rules.
+
+The sync also keeps the project's own copy of each starter file, so
+four more things are left to do by hand:
+
+- **Settings.** If the project already had `.claude/settings.json`, the
+  team's session hooks are off. Copy the `hooks` block from this
+  repository's `.claude/settings.json` into it, and the `attribution`
+  and `permissions` entries you want.
+- **`docs/WORKFLOW.md`.** A new copy has parts in angle brackets; fill
+  them in from how the project already works. If the project had its
+  own, give it the starter's section headings, because the agents cite
+  them.
+- **The planning documents.** The agents read `docs/VISION.md`,
+  `docs/SPEC.md` and `docs/STACK.md`. Ask Claude to write each with the
+  `vision`, `spec` and `stack` skills, in that order, describing the
+  product as it is.
+- **`make verify`.** Add a `verify` target that runs the project's
+  local checks. Until it exists, the Stop hook does nothing.

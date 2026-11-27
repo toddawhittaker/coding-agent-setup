@@ -14,7 +14,9 @@
       "Bash(gh issue create:*)",
       "Bash(gh run list:*)",
       "Bash(gh run view:*)",
-      "Bash(make verify)"
+      "Bash(gh run watch:*)",
+      "Bash(make verify)",
+      "Bash(make verify-fast)"
     ]
   },
   "hooks": {

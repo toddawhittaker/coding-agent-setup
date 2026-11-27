@@ -45,7 +45,7 @@ each, tied to the requirement in the spec that calls for it.
 
 | Command | What it does |
 |---|---|
-| `make verify` | Runs the local checks: <which ones>. Must pass before a commit. |
+| `make verify` | Runs the full local checks: <which ones>. It is the merge check (docs/WORKFLOW.md, "Checks"). |
 | `make verify-fast` | Optional. Runs only the checks that finish in a few minutes; agents run it before they finish. |
 | `make <target>` | <...> |
 

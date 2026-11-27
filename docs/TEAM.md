@@ -85,7 +85,7 @@ way of working through a job with you.
 | `vision` | Write `docs/VISION.md`: who the product is for, the problem, principles, constraints, non-goals |
 | `spec` | Write `docs/SPEC.md`: stories, numbered requirements, security, accessibility, epics. Also adds a feature later |
 | `stack` | Write `docs/STACK.md`. It asks only what you will live with (cost, upkeep, where data is kept), then recommends one set of tools with a plain reason for each |
-| `doc-check` | Check the three documents against each other, and `CLAUDE.md` against them. Read-only |
+| `doc-check` | Check the three documents against each other, and `CLAUDE.md` against them. The check changes nothing; fixes go through each document's own skill |
 | `epic-run` | Take an epic from a new branch to a pull request ready for you to merge |
 | `refactor-audit` | Find, rank and fix quality problems without changing behaviour |
 | `ci-speed` | Measure where CI's minutes go, rank the waste, and keep only the changes that measurably helped |
@@ -121,7 +121,10 @@ setup` can pick up in a later session where an earlier one stopped.
 
 The four agents that edit files have a Stop hook that runs `make
 verify-fast` (or `make verify` when there is none) and will not let them
-finish while it fails ([docs/HOOKS.md](HOOKS.md)).
+finish while it fails ([docs/HOOKS.md](HOOKS.md)). When a failing test
+is itself the finding, because the code is wrong, the agent marks the
+test as expected to fail and reports it. The check then passes, and the
+task that fixes the code removes the mark.
 
 ## What the agents expect from a project
 

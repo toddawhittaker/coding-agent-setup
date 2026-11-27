@@ -1,13 +1,14 @@
 ---
 name: doc-check
-description: Use to check docs/VISION.md, docs/SPEC.md and docs/STACK.md against each other, and CLAUDE.md against all three, before the first epic, at a milestone gate, or after any of the three changes. Read-only. Reports gaps, contradictions, vague requirements and unanswered questions; fixes go through the skill that owns each document.
+description: Use to check docs/VISION.md, docs/SPEC.md and docs/STACK.md against each other, and CLAUDE.md against all three, before the first epic, at a milestone gate, or after any of the three changes. The check itself changes nothing. It reports gaps, contradictions, vague requirements and unanswered questions; fixes go through the skill that owns each document.
 ---
 
 # Checking the documents against each other
 
 Three documents written at different times drift apart. This check finds
 where they disagree or leave a gap, before anything is built on the gap.
-It changes nothing itself.
+The check itself changes nothing; what it finds is settled in step 6,
+through the skill that owns each document.
 
 ## Steps
 
@@ -63,9 +64,9 @@ It changes nothing itself.
      `interview` skill, four to a round at most.
    - Then make every change through the "Changing an approved ..."
      section of the skill that owns the document. `CLAUDE.md` has no
-     owning skill: move a line that drifted in to the document it
-     belongs in, through that document's skill, and leave at most a
-     pointer. The person has just decided these, so do not ask them to
+     owning skill, so edit it directly: move a line that drifted in to
+     the document it belongs in, through that document's skill, and
+     leave at most a pointer. The person has just decided these, so do not ask them to
      approve the text again: make the changes and say in a line or two
      what changed.
 7. **Check once more.** After the changes, read the changed sections and
