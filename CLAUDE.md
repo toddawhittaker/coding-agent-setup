@@ -59,9 +59,10 @@ team is and how it works belongs under `docs/`.
 ## Keeping your place
 
 If `HANDOFF.md` exists at the repository root, read it first: it holds
-the resume point of unfinished work. Keep it current during long work,
-in the same batch of tool calls as other work, and delete it when the
-work is done. Task status never goes in memory.
+the resume point of unfinished work. Its first line names the branch
+the work is on (`Branch: <name>`). Keep it current during long work, in
+the same batch of tool calls as other work, and delete it when the work
+is done. Task status never goes in memory.
 
 ## Checking a change
 

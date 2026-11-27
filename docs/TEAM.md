@@ -46,9 +46,12 @@ when the next runs show it saved time.
 ## Keeping your place
 
 Long work outlives one session. The orchestrator keeps a file,
-`HANDOFF.md`, at the root of the project: a resume point at the top and
-a log of dated lines below. A new session reads it first. Git ignores
-it, and it is deleted when the work is merged.
+`HANDOFF.md`, at the root of the project: the branch the work is on,
+a resume point, and a log of dated lines below. A new session reads it
+first. Git ignores it, and it is deleted when the work is merged. A
+file left behind is caught at the next session start: `handoff-check.sh`
+tells the user once its branch is merged, or once it has sat unchanged
+for a week (docs/HOOKS.md).
 
 Two rules keep this cheap and tidy:
 

@@ -106,9 +106,11 @@ Orchestration rules:
 
 - If `HANDOFF.md` exists at the repository root, read it before anything
   else. It holds the resume point of unfinished work. Git ignores it.
-- During long work, keep it current: a "Resume point" section at the top
-  (in progress, decided and why, left to do, exact next step), rewritten
-  as things change, and a "Log" section of dated lines below it.
+- During long work, keep it current: a `Branch: <name>` line first,
+  naming the branch the work is on, then a "Resume point" section (in
+  progress, decided and why, left to do, exact next step), rewritten as
+  things change, and a "Log" section of dated lines below it. A hook
+  uses the branch line to tell the user when the work has been merged.
 - Update it in the same batch of tool calls as other work, never as a
   step by itself. A tool call made alone costs a full re-read of the
   conversation; one made beside others costs almost nothing.

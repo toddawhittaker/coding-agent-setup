@@ -14,6 +14,15 @@ project.
 You copy it into a project with one script. After that the project has
 the whole team under its own `.claude/` folder.
 
+## Before you start
+
+You need Claude Code, `git`, `make`, `jq`, and the GitHub command-line
+tool `gh`, signed in with `gh auth login`. `gitleaks` (for the secret
+scan on commit) and `nvm` (for projects that use Node) are optional.
+The hooks are written for Linux, including Windows Subsystem for Linux.
+On macOS, two of them need GNU coreutils (`brew install coreutils`) to
+show the conversation's size.
+
 ## Quick start
 
 ```sh
@@ -24,8 +33,15 @@ cd ../my-app && git status     # read what was added, then commit it
 claude
 ```
 
-[docs/ADOPTING.md](docs/ADOPTING.md) has the full steps, including what to fill in and how to
-get updates later.
+To get updates later, pull this repository and run `scripts/sync.sh`
+again. Each sync replaces the project's agents, skills, hooks and output
+style with the copies from here, so change those here, not in the
+project. It never touches the starter files (`CLAUDE.md`,
+`.claude/settings.json`, `docs/WORKFLOW.md`); once written, those
+belong to the project.
+
+[docs/ADOPTING.md](docs/ADOPTING.md) has the full steps, including what to fill in after the
+first sync.
 
 ## What is here
 
@@ -46,6 +62,15 @@ docs/              how it works
 ```
 
 ## The team
+
+An agent is a separate Claude with one job, its own instructions and a
+fresh context. The main session hands it a task and gets back only the
+result, so the main conversation stays short and focused. Each agent
+names the model its job needs: searching runs on the smallest, merging
+on a mid-sized one, and design, building and review on the largest.
+A reviewer also starts
+without the builder's assumptions, so it judges the change as written
+rather than as intended.
 
 | Agent | Job |
 |---|---|
@@ -86,6 +111,36 @@ after a slash, such as `/project-setup`.
 
 The usual order is `project-setup` once, then `epic-run` for each epic in
 the spec. [docs/TEAM.md](docs/TEAM.md), "The skills", says more about each.
+
+## The hooks
+
+A hook is a script Claude Code runs at a fixed moment, such as when a
+session starts or when Claude finishes a turn. Claude does not choose to
+run it, so a hook is how you get behaviour that happens every time.
+
+| Hook | What it does |
+|---|---|
+| [verify-on-stop.sh](.claude/hooks/verify-on-stop.sh) | Runs `make verify` when an agent that edits code tries to finish, and sends it back if the check fails |
+| [use-node.sh](.claude/hooks/use-node.sh) | Uses the Node version named in `.nvmrc`, if there is one |
+| [idle-checkpoint.sh](.claude/hooks/idle-checkpoint.sh) | After 50 idle minutes, has Claude save its place to `HANDOFF.md` |
+| [context-alert.sh](.claude/hooks/context-alert.sh) | Tells you when the conversation is getting long |
+| [turn-stamp.sh](.claude/hooks/turn-stamp.sh) | Prints the time and context size after each turn |
+| [handoff-check.sh](.claude/hooks/handoff-check.sh) | Tells you when `HANDOFF.md` looks finished, so an old one does not mislead the next session |
+
+Two git hooks in [templates/.githooks/](templates/.githooks/) run when
+you commit: one refuses a commit that contains something shaped like a
+password or key, and one refuses a message that credits an AI assistant.
+
+## The output style
+
+An output style changes how Claude writes to you.
+[plain-english](.claude/output-styles/plain-english.md) is written for a
+smart reader who is new to software engineering: it leads with the
+answer, explains each technical term the first time, and gives choices
+with a recommendation. It is off by default; turn it on with `/config`.
+
+[docs/HOOKS.md](docs/HOOKS.md) says what each hook needs, how to turn one
+off, and how to turn the output style on for a whole project.
 
 ## The ideas behind it
 
