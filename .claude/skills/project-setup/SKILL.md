@@ -56,7 +56,7 @@ time.
      "Where the code lives" in `docs/WORKFLOW.md`. Leave the rest of
      `docs/WORKFLOW.md` for the first epic: its commands and CI times
      cannot be known before code exists. Leave "Where the project
-     stands" in place; the first epic's fold task deletes it. Commit.
+     stands" in place; the first epic's closing task deletes it. Commit.
    - Hold `CLAUDE.md` to [CLAUDE-FORMAT.md](./CLAUDE-FORMAT.md): under
      150 lines, and nothing from the vision, spec or stack beyond a
      pointer to it.

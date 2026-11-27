@@ -52,7 +52,7 @@ ones that go against habit, so follow them exactly.
      restructure first with identical pixels, then propose each
      unification apart, with the defects, for the owner to approve.
    - **Defects**: the behaviour is wrong. Fixing one changes behaviour,
-     so it is never folded into a refactoring. It becomes its own task
+     so it is never mixed into a refactoring. It becomes its own task
      that starts with a failing test, or a GitHub issue.
    - **Preferences**: a matter of taste, or a finding with no simpler
      shape named. Drop these.

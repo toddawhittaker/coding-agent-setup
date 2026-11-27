@@ -74,15 +74,15 @@ checkout can read it.
 
 - Code comments, tests and other docs cite SPEC.md sections or decision
   records, never the plan, because the plan goes away.
-- The epic's last task folds the plan's lasting rules, a sentence or two
-  each: a rule about how to build goes in STACK.md, "Notes for the
+- The epic's last task, the closing task, moves the plan's lasting
+  rules out of it, a sentence or two each: a rule about how to build goes in STACK.md, "Notes for the
   builders"; a rule about what the product does goes to SPEC.md as a
   proposed change the user approves at the epic pull request. Any "why"
   a later reader will ask goes in a decision record. Then it deletes the
   plan.
 - Parallel task pull requests do not edit `docs/STATUS.md`, because they
   would all conflict on it. Each one puts its proposed STATUS line (what it
-  delivered, gaps left) in its pull request body instead. The fold task
+  delivered, gaps left) in its pull request body instead. The closing task
   writes the epic's STATUS section once, from those bodies.
 - So `main` never holds a plan at a merge. Git history keeps it.
 

@@ -7,8 +7,8 @@ description: Use when the orchestrator starts or continues an epic (a feature ep
 
 An epic is one deliverable slice of the product, built as several small
 tasks. The main session orchestrates; agents do the work
-(`.claude/team/RULES.md`, "How work gets done"). Plans and folding follow docs/WORKFLOW.md, "Epic
-plans".
+(`.claude/team/RULES.md`, "How work gets done"). Plans and the closing
+task follow docs/WORKFLOW.md, "Epic plans".
 
 Keep the run's place in `HANDOFF.md` at the repository root, so it
 survives a context reset (`.claude/team/RULES.md`, "Keeping your
@@ -85,10 +85,10 @@ action, never as a step by itself.
    - a11y-reviewer when it touches the web UI;
    - devops-reviewer when it touches a Dockerfile, a CI workflow, a
      script, config or environment variables, or a database migration.
-   After the last task before the fold lands, run one integration
+   After the last task before the closing task lands, run one integration
    review on the epic head: code-reviewer for how the tasks fit together
    and dead code across the repo, plus a11y-reviewer for flows that
-   cross tasks. Land its fixes before the fold task starts.
+   cross tasks. Land its fixes before the closing task starts.
 10. **Fix round, per task.** Rule on each finding as its review returns:
     fix now, or record as a STATUS gap. A fix goes into the next task of
     the same lane when one is still to run, otherwise into a small fix
@@ -98,8 +98,8 @@ action, never as a step by itself.
     real database, a deployed preview, an outside service). Size it to
     what the epic touched; skip it when the epic reaches that system only
     through code that did not change.
-12. **Fold task** (last task PR, after every fix has landed): write the
-    epic's STATUS section from the task PR bodies, fold the plan's
+12. **Closing task** (last task PR, after every fix has landed): write
+    the epic's STATUS section from the task PR bodies, move the plan's
     lasting rules (docs/WORKFLOW.md, "Epic plans"), delete the plan, and
     carry a `Fixes #N` line for each issue. In the first epic, it also
     deletes "Where the project stands" from CLAUDE.md and the "(to come)"
@@ -107,7 +107,7 @@ action, never as a step by itself.
     `HANDOFF.md` into its prompt; a worktree agent cannot see that file.
 13. **Epic PR into main.** Cite the SPEC.md and STACK.md sections and how
     it was verified (WORKFLOW.md, "Pull requests"), and list any SPEC.md
-    change the fold proposed, for the user to approve. Keep the body in the
+    change the closing task proposed, for the user to approve. Keep the body in the
     scratchpad and create the PR with `gh pr create --base main
     --body-file <path>`.
 14. **Check it yourself.** After merging `main` in, run `make verify` on
