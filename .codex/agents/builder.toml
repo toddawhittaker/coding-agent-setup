@@ -1,6 +1,6 @@
 name = "builder"
 description = "Implements a scoped change against a named docs/SPEC.md section. Writes code, runs the relevant tests and lint, and reports what it built and what it left out. Use for ordinary feature and refactor work with a clear target."
-model = "gpt-6.2-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = '''
 # builder

@@ -1,7 +1,7 @@
 name = "devops-reviewer"
 description = "Reviews a change for whether it is safe to build, migrate, deploy and run: Dockerfiles and compose files, continuous integration (CI) workflows, shell scripts, Makefiles, environment variables and config, and database migrations. Reports ranked findings with a concrete failure-on-deploy scenario for each. Use on any change that touches those files or adds a dependency, a service, or a schema change. Read-only: it does not fix what it finds. Application logic is code-reviewer's job; trust boundaries are security-reviewer's."
-model = "gpt-6.2-astra"
-model_reasoning_effort = "medium"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
 developer_instructions = '''
 # devops-reviewer
 

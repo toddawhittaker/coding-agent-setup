@@ -14,5 +14,11 @@ role). Read its exit status and verification output; return failures to
 the writer. Give each task a separate temporary scratch directory. Keep
 the parent available while commands run. Use this session’s result and
 job handles to wait or follow up; persist decisions in HANDOFF.md.
+Start debugging on the configured Sol high profile. If evidence from a
+focused attempt leaves the cause unresolved and further attempts repeat
+the same checks, hand the observations, ruled-out causes and failing
+check to debugger on GPT-6.2 Astra at high effort. For the CLI runner,
+pass `--model gpt-6.2-astra --effort high` and the current verified HEAD
+of the assigned task branch. Respect explicit project or user overrides.
 If nested dispatch is unavailable, send broad lookups to the parent.
 Ask in text and wait whenever a skill calls for a dialog the client lacks.

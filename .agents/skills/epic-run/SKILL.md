@@ -51,7 +51,7 @@ as a step by itself.
    agent merges the epic branch in (or merger rebuilds its branch by
    diff-apply), so its PR shows only its own change.
 5. **Pick models** per `.codex/team/RULES.md`, "Orchestration rules":
-   the search model for mechanical work, and otherwise the model and effort in the
+   the low-effort search profile for mechanical work, and otherwise the model and effort in the
    agent's file, unless AGENTS.md, "Project rules", says otherwise.
 6. **Write the shared rules file** in the scratchpad (template below) and
    point every task prompt at it. Each prompt adds the task row, the base

@@ -1,7 +1,7 @@
 name = "a11y-reviewer"
 description = "Reviews the web UI for accessibility and phone use: keyboard use, visible focus, names and roles, contrast in both themes, screen-reader behaviour, and touch targets at phone width. Use on any UI change, and on any dialog, menu, form, or new control. Read-only: it does not fix what it finds. Correctness is code-reviewer's job. Trust boundaries are security-reviewer's job."
-model = "gpt-6.2-astra"
-model_reasoning_effort = "medium"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
 developer_instructions = '''
 # a11y-reviewer
 

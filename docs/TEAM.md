@@ -7,10 +7,11 @@ source under `team/` and run `make render`.
 
 ## Choosing a runtime
 
-The table below gives Claude model aliases. In Codex the search role
-is named `team-explorer`; it and `merger` use GPT-6.2 Sol at low effort.
-The other nine roles use GPT-6.2 Astra with the effort listed for each
-role. The mappings live in `team/providers/`. An account must have
+The agent table lists each provider's model and reasoning effort. Codex
+names its search role `team-explorer`. Sol and Astra refer to GPT-6.2.
+For a debugger that has exhausted a line of inquiry on Sol high, pass
+its findings to Astra high for a fresh diagnosis. Configure Codex roles
+independently in `team/providers/codex.json`. An account must have
 access to the selected model. A model change is a deliberate project
 choice. Pass an explicit project override to the runner with `--model`
 and `--effort`.
@@ -131,19 +132,19 @@ setup` can pick up in a later session where an earlier one stopped.
 
 ## The agents
 
-| Agent | Job | Model, effort | Edits files |
-|---|---|---|---|
-| Explore | Finds files and lines; quotes, never judges | Haiku, low | No |
-| architect | Placement, reuse, task ownership, spec and stack options, milestone reviews | Opus, high | No |
-| builder | Implements one scoped change against a spec section | Opus, medium | Yes |
-| tester | Decides what must be true and proves it with tests | Opus, medium | Yes |
-| debugger | Reproduces a failure, finds the root cause, makes the narrow fix | Opus, high | Yes |
-| ui-designer | Builds screens from user goals; also reviews designs and workflows | Opus, medium | Yes |
-| code-reviewer | Bugs first, then simpler alternatives | Opus, medium | No |
-| security-reviewer | Trust boundaries, access control, injection, secrets | Opus, medium | No |
-| a11y-reviewer | Keyboard, screen reader, contrast, phone use ("a11y" is short for accessibility) | Opus, medium | No |
-| devops-reviewer | Build, CI, config, containers, migrations, rollback | Opus, medium | No |
-| merger | Lands a list of task pull requests; escalates real failures | Sonnet, low | No |
+| Agent | Job | Claude, effort | Codex, effort | Edits files |
+|---|---|---|---|---|
+| Explore | Finds files and lines; quotes, never judges | Haiku, low | Sol, low | No |
+| architect | Placement, reuse, task ownership, spec and stack options, milestone reviews | Opus, high | Astra, high | No |
+| builder | Implements one scoped change against a spec section | Opus, medium | Sol, medium | Yes |
+| tester | Decides what must be true and proves it with tests | Opus, medium | Sol, medium | Yes |
+| debugger | Reproduces a failure, finds the root cause, makes the narrow fix | Opus, high | Sol, high | Yes |
+| ui-designer | Builds screens from user goals; also reviews designs and workflows | Opus, medium | Sol, medium | Yes |
+| code-reviewer | Bugs first, then simpler alternatives | Opus, medium | Sol, high | No |
+| security-reviewer | Trust boundaries, access control, injection, secrets | Opus, medium | Astra, medium | No |
+| a11y-reviewer | Keyboard, screen reader, contrast, phone use ("a11y" is short for accessibility) | Opus, medium | Sol, high | No |
+| devops-reviewer | Build, CI, config, containers, migrations, rollback | Opus, medium | Sol, high | No |
+| merger | Lands a list of task pull requests; escalates real failures | Sonnet, low | Sol, low | No |
 
 The four agents that edit files have a Stop hook that runs `make
 verify-fast` (or `make verify` when there is none) and will not let them

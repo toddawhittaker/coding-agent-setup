@@ -48,13 +48,13 @@ def render(provider):
                 name = terms["search"] if role == "Explore" else role
                 dest = dest.with_name(name + ".toml")
                 description = front.split("description: |\n", 1)[1].splitlines()
-                model = terms["models"][native["model"]]
+                profile = terms["models"][name]
                 # TOML multiline literal strings keep the full prompt readable.
                 if "'''" in body:
                     raise ValueError(f"Unsupported TOML delimiter in {src}")
                 content = (f'name = "{name}"\n' +
                            "description = " + json.dumps(" ".join(line.strip() for line in description)) +
-                           f'\nmodel = "{model}"\nmodel_reasoning_effort = "{native["effort"]}"\n' +
+                           f'\nmodel = "{profile["model"]}"\nmodel_reasoning_effort = "{profile["effort"]}"\n' +
                            "developer_instructions = " + "'''\n" + body.strip() + "\n'''\n")
         elif group == "output-styles" and provider == "codex":
             dest = directory / "team/plain-english.md"

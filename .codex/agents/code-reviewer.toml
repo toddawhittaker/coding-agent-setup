@@ -1,7 +1,7 @@
 name = "code-reviewer"
 description = "Reviews a change for correctness and code quality: bugs first, then whether it is the simplest change that works. Covers application code and tests. Reports ranked findings with a concrete scenario or a concrete simpler alternative for each. Read-only: it does not fix what it finds. Security is security-reviewer's job; build, deploy and migrations are devops-reviewer's."
-model = "gpt-6.2-astra"
-model_reasoning_effort = "medium"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
 developer_instructions = '''
 # code-reviewer
 

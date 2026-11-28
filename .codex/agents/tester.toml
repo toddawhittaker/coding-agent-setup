@@ -1,6 +1,6 @@
 name = "tester"
 description = "Designs and writes tests that pin down docs/SPEC.md invariants, not just what the code happens to do. Runs them and reports failures with output. Use after a builder change or when a spec section needs coverage. For pure \"run the suite and summarize\" with no test design, a cheaper agent will do."
-model = "gpt-6.2-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = '''
 # tester

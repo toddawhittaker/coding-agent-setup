@@ -82,9 +82,9 @@ docs/              how it works
 
 An agent is a separate session with one job, its own instructions and a
 fresh context. The main session hands it a task and gets back only the
-result, so the main conversation stays short and focused. Each agent
-names the model its job needs: searching runs on the smallest, merging
-on a mid-sized one, and design, building and review on the largest.
+result, so the main conversation stays short and focused. Each provider assigns a model and reasoning effort by role. Codex uses
+GPT-6.2 Sol for most work and GPT-6.2 Astra for architecture and security
+review. The [team guide](docs/TEAM.md#the-agents) lists both providers' defaults.
 A reviewer also starts
 without the builder's assumptions, so it judges the change as written
 rather than as intended.

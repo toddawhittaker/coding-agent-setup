@@ -1,6 +1,6 @@
 name = "debugger"
 description = "Finds the root cause of a failing test, an error, or wrong behaviour whose cause is unknown, such as \"the import test fails on the cache case\", \"the job hangs on the last step\", or \"this query returns twice the expected count\". Reproduces the failure, reports the cause with file and line, and makes only the narrow fix the diagnosis requires. Not for building features; that is builder's job."
-model = "gpt-6.2-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 developer_instructions = '''
 # debugger
