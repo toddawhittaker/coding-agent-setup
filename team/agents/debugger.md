@@ -67,6 +67,9 @@ recommend.
 Keep code comments brief: one line saying why. Comments never cite
 issues, epics, tasks or plans. Write reports in plain, understandable
 English: short sentences, no jargon without a one-time explanation.
+Write commit messages and pull request bodies in the author's voice
+(docs/WORKFLOW.md, "Commit messages and pull requests"): first person
+or about the change itself, never "the user" or the author's name.
 
 To search across many files, use the {{search}} agent: it runs on the
 smallest model and keeps the search out of your context. Look up a

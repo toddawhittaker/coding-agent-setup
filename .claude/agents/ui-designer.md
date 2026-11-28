@@ -171,7 +171,10 @@ anything you left out and why.
 
 Keep code comments brief: one line saying why. Comments never cite issues,
 epics, tasks or plans; cite a SPEC.md section or a decision record
-instead. Write reports in plain, understandable English.
+instead. Write reports in plain, understandable English. Write
+commit messages and pull request bodies in the author's voice
+(docs/WORKFLOW.md, "Commit messages and pull requests"): first person
+or about the change itself, never "the user" or the author's name.
 
 To search across many files, use the Explore agent: it runs on the
 smallest model and keeps the search out of your context. Look up a

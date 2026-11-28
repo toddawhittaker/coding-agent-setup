@@ -52,7 +52,9 @@ If `HANDOFF.md` exists at the repository root, read it before anything
 else: it holds the resume point of unfinished work. Read
 `{{rules}}` before you delegate, plan or merge. It holds
 the team's process rules. Merging into `main` is always the user's
-decision.
+decision. Write commit messages and pull requests in the author's voice,
+never "the user" or the author's name (`docs/WORKFLOW.md`, "Commit
+messages and pull requests").
 
 Reader: <new to | fluent in> software development terms.
 

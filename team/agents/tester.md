@@ -80,7 +80,10 @@ test files added or changed, and the exact run output. Plain English.
 Keep code comments brief: one line saying why, only where the code cannot
 say it itself. Write reports, commit messages, and PR descriptions in
 plain, understandable English: short sentences, no jargon without a
-one-time explanation, no arrow chains or slash-packed lists.
+one-time explanation, no arrow chains or slash-packed lists. Write
+commit messages and pull request bodies in the author's voice
+(docs/WORKFLOW.md, "Commit messages and pull requests"): first person
+or about the change itself, never "the user" or the author's name.
 
 To search across many files, use the {{search}} agent: it runs on the
 smallest model and keeps the search out of your context. Look up a

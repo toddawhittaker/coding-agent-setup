@@ -1,22 +1,20 @@
 # Maintainer instructions
 
 Maintainer guidance for this repository. It holds a shared team of
-Claude Code and Codex agents, skills and hooks for building web applications, and
-the script that copies them into other projects. Keep this file under
-100 lines. It holds only pointers and process rules; what the
-team is and how it works belongs under `docs/`.
+Claude Code and Codex agents, skills and hooks for building web
+applications, and the script that copies them into other projects. Keep
+this file under 100 lines. It holds only pointers and process rules;
+what the team is and how it works belongs under `docs/`.
 
 ## Where things are documented
 
-- `README.md`: what this is and the quick start. Written for someone
-  seeing it for the first time.
+- `README.md`: what this is and the quick start, for a first-time reader.
 - `docs/TEAM.md`: each agent, how work flows between them, what they
   expect from a project, and what belongs in a project instead of here.
-- `docs/ADOPTING.md`: how a project gets the team, updates it, and
-  tailors it. Also what `scripts/sync.sh` copies and what it never
-  touches.
-- `docs/HOOKS.md`: each hook, when it runs, what it needs, how to turn it
-  off; the output style.
+- `docs/ADOPTING.md`: how a project gets the team, updates and tailors
+  it, and what `scripts/sync.sh` copies and never touches.
+- `docs/HOOKS.md`: each hook, when it runs, what it needs, how to turn
+  it off; the output style.
 - `docs/SELFTEST.md`: how to check that the reviewers still catch planted
   defects. The fixtures are in `tests/review-fixtures/`.
 
@@ -92,6 +90,8 @@ is done. Task status never goes in memory.
 - Commit on a branch and open a pull request without asking; merging
   into `main` is the user's decision. Never `git add -A`; stage paths
   explicitly. A commit message credits no AI assistant.
+- Write commits and pull requests as the author: first person or about
+  the change, never "the user" or the author's name.
 - Enable the git hooks once per clone, so the repository checks itself:
   `git config core.hooksPath templates/.githooks`.
 - Other people pull from `main`, so it must always work. Larger changes
