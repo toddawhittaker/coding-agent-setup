@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
-  <img src="docs/images/logo-light.svg" alt="claude-setup" width="316" height="80">
+  <img src="docs/images/logo-light.svg" alt="coding-agent-setup" width="443" height="80">
 </picture>
 
 # A web application team for Claude Code and Codex
@@ -17,7 +17,7 @@ with one provider and build or review with the other. Both use the same
 project decisions, Git history, verification commands, and handoff.
 
 You can also ask either assistant to “Add the team from
-https://github.com/toddawhittaker/claude-setup to this project for both
+https://github.com/toddawhittaker/coding-agent-setup to this project for both
 providers.” See [Instructions for AI agents](#instructions-for-ai-agents).
 
 ## Before you start
@@ -36,8 +36,8 @@ show the conversation's size.
 ## Quick start
 
 ```sh
-git clone https://github.com/toddawhittaker/claude-setup.git
-cd claude-setup
+git clone https://github.com/toddawhittaker/coding-agent-setup.git
+cd coding-agent-setup
 # Choose one command. The target must be the root of a Git repository.
 scripts/sync.sh --provider claude ../my-app
 scripts/sync.sh --provider codex ../my-app
