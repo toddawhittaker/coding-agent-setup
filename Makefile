@@ -1,5 +1,9 @@
-.PHONY: verify
+.PHONY: verify render
 
-# The fast checks. The Stop hook runs this for agents that edit files.
+render:
+	@python3 scripts/render.py
+
 verify:
 	@scripts/check.sh
+	@python3 scripts/render.py --check
+	@python3 tests/test_team.py

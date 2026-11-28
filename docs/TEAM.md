@@ -1,12 +1,33 @@
 # The team
 
 Eleven agents, nine skills. Each agent has one job and a description that
-tells Claude when to use it. The files are in `.claude/agents/` and
-`.claude/skills/`.
+guides role selection. Claude uses `.claude/agents/` and `.claude/skills/`.
+Codex uses `.codex/agents/` and `.agents/skills/`. Edit their common
+source under `team/` and run `make render`.
+
+## Choosing a runtime
+
+The table below gives Claude model aliases. In Codex the search role
+is named `team-explorer`; it and `merger` use GPT-6.2 Sol at low effort.
+The other nine roles use GPT-6.2 Astra with the effort listed for each
+role. The mappings live in `team/providers/`. An account must have
+access to the selected model. A model change is a deliberate project
+choice. Pass an explicit project override to the runner with `--model`
+and `--effort`.
+
+A Codex child normally inherits its parent's checkout and permissions.
+Use the project's `.codex/run-role <name>` with the task on standard input
+for a read-only reviewer or a client without named-role dispatch. A
+writer started by the runner requires a separate linked worktree, its
+assigned branch, and its approved base commit. The runner selects the
+role's model and evaluates the same verification command after an edit.
+For UI inspection use `.codex/run-role ui-designer --read-only`.
+Read the provider's team rules before delegating. Project-specific roles
+can live beside the supplied profiles under a different name.
 
 ## How the work flows
 
-The main Claude session is the **orchestrator**. It talks to you, writes
+The main session is the **orchestrator**. It talks to you, writes
 prompts, starts agents, checks what they claim, and reports. It does not
 write the code itself. That keeps its context small and its attention on
 you.
@@ -98,13 +119,13 @@ way of working through a job with you.
 The planning skills serve two kinds of reader, and ask once which you
 are: how familiar you are with software development terms such as epic,
 commit and merge. The answer is kept as a `Reader:` line in the
-project's `CLAUDE.md`; put the line in your own `~/.claude/CLAUDE.md` to
-never be asked. A reader new to the terms is asked only what they can
+project's shared instruction file. You can also set it in your personal
+`~/.claude/CLAUDE.md` or Codex home `AGENTS.md`. A reader new to the terms is asked only what they can
 judge: who the product is for, what it must do, and what they will live
 with. Tools are recommended to them, with reasons, not offered as a
 menu. A fluent reader gets the usual terms, each option's pros and cons,
-and the tool choices to make. Questions come through dialogs, never a
-wall of text, and each recommendation names the general rule behind it.
+and the tool choices to make. Claude uses a dialog; Codex uses one when available, otherwise it asks
+the same questions in text, and each recommendation names the general rule behind it.
 Each document has a status line, `draft` or `approved`, so `project-
 setup` can pick up in a later session where an earlier one stopped.
 

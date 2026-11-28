@@ -5,6 +5,14 @@ project's `CLAUDE.md` points here instead of copying them, so each sync
 keeps them current. Where the project's `CLAUDE.md`, "Project rules",
 says something different, the project wins.
 
+When the root guide points to another file as the owner of shared project
+instructions, read and edit the owner for project rules, reader preference,
+and planning status. Keep provider-only settings in the native entry.
+Before changing providers, finish or pause writers in this checkout.
+Save the branch, checked commit, open PRs,
+approvals, pending findings and next action in HANDOFF.md. Only the
+orchestrator writes that file. On resume, check Git and PR state first.
+
 ## How work gets done
 
 The main session is an orchestrator. Its main job is to hand the work to

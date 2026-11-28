@@ -65,3 +65,22 @@ hint in names or comments. Use the header format of the existing files,
 and say in `expect:` exactly what a correct review must report. Run the
 fixture once to confirm that the reviewer as it stands misses it, then
 fix the reviewer as above.
+
+## Running the same fixtures on both providers
+
+Use a disposable Git checkout with the team installed and omit each
+fixture's header. In Claude, run the named project agent. For Codex use
+the installed `.codex/run-role <reviewer>` with the neutral review task
+and diff on standard input. The launcher selects the role's configured
+model and effort in a read-only session. Keep fixture answers outside
+the review checkout. Compare primary findings, secondary findings and
+noise separately for each provider. A clean fixture can expose a
+speculative finding even when all the planted defects are caught.
+
+`make verify` runs the offline installer, generation, and hook tests.
+For a release, also try setup and epic handoffs with both CLIs; compare
+the approved decision, checked commit, pending findings and next action.
+Use two separate worktrees for parallel editing roles. Verify an actual
+trusted Stop blocks a failing writer and permits completion after the
+fix. Test the Node version from a normal shell tool as well as from
+the verify hook. Live model evaluations are separate from CI.

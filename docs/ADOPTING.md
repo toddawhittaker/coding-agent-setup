@@ -1,13 +1,13 @@
 # Using the team in a project
 
 This repository is the one place the team is edited. Each project gets a
-copy under its own `.claude/`, made by `scripts/sync.sh`. A copy means
+copy of each selected provider, made by `scripts/sync.sh`. A copy means
 the project works by itself, anyone who clones it gets the team, and
 every agent file is there to read.
 
 ## What you need
 
-- Claude Code, `git`, and `make`.
+- Claude Code or Codex CLI, Python 3.11+ for the Codex role runner, `git`, and `make`.
 - The GitHub command-line tool `gh`, signed in (`gh auth login`) with
   the `workflow` scope, and set up for `git push` (`gh auth setup-git`).
   The epic process uses pull requests, and the first epic pushes a CI
@@ -28,8 +28,45 @@ and tells you what to install.
 ```sh
 git clone https://github.com/toddawhittaker/claude-setup.git
 cd claude-setup
-scripts/sync.sh ../my-app        # my-app must already be a git repository
+scripts/sync.sh ../my-app        # first install defaults to Claude; choose --provider for Codex
 ```
+
+A first install defaults to Claude. To choose explicitly, pass
+`--provider claude`, `--provider codex`, or `--provider both` before
+the project path. Selection is additive. The short update command
+discovers the installed providers from their team-version files and
+refreshes all of them from the same revision.
+
+The native CLI compatibility checks use Claude Code 2.1.332 and Codex
+CLI 0.167.1. Other clients may expose different agent or hook controls.
+
+## Using Codex or both providers
+
+1. Commit the install. Start `codex` in the project, trust the repository,
+   and review its command hooks in `/hooks`. Codex skips untrusted hooks.
+   Use `.codex/start` when commands need the Node selected by `.nvmrc`.
+2. Ask to “set up the project” or invoke `$project-setup`. The skill
+   checks the machine and GitHub setup, then obtains the same approvals
+   for vision, spec, and stack as Claude's `/project-setup`.
+3. For a new dual project, edit shared project rules in `AGENTS.md`;
+   `CLAUDE.md` imports it. For an established Claude project, a new
+   Codex entry points to the existing `CLAUDE.md`. Existing instruction
+   files are kept. If both already contain rules, run project-setup to
+   reconcile them. Keep provider-only directions in the appropriate
+   entry and preserve subdirectory overrides.
+4. To switch, ask the outgoing session to save its work in `HANDOFF.md`
+   with the checked commit, approvals, open PRs, findings, and next step.
+   Start the other CLI in the same checkout and ask it to resume. This
+   local file is ignored by Git. A different clone or linked worktree
+   needs the handoff supplied separately.
+5. Existing `.codex/config.toml`, `.codex/hooks.json`, and
+   `.codex/rules/team.rules` are starters. Compare retained copies with
+   this repository; merge the entries you want and review changed hook
+   definitions in `/hooks`. The rules cover selected GitHub operations.
+   Make targets use the site's sandbox and approval policy.
+   See [hook differences](HOOKS.md#codex-cli).
+
+## Claude Code onboarding
 
 The script prints each file it adds. Then, in the project:
 
@@ -59,7 +96,13 @@ The script prints each file it adds. Then, in the project:
 | Shared | `.claude/agents/`, `.claude/skills/`, `.claude/hooks/`, `.claude/output-styles/`, `.claude/team/` | Replaced with the copy from here |
 | Starter | `.claude/settings.json`, `docs/WORKFLOW.md`, `docs/adr/0000-template.md`, `.githooks/pre-commit`, `.githooks/commit-msg` | Written only if missing. After that they are the project's |
 
-It also adds three lines to `.gitignore` (Claude Code's two local files
+Codex installs managed `.agents/skills/`, `.codex/agents/`,
+`.codex/hooks/`, `.codex/team/`, `.codex/start`, and `.codex/run-role`.
+It adds the shared handoff ignore and records `.codex/team-version`.
+The installer creates missing Codex and dual-project entry files.
+Existing entries are always project-owned.
+
+For Claude it also adds three lines to `.gitignore` (Claude Code's two local files
 and `HANDOFF.md`), and writes the version it copied to
 `.claude/team-version`.
 
@@ -105,12 +148,12 @@ do it.
 ## Moving an existing project onto the shared team
 
 A project may already have agents with these names, with rules about
-its product written inside them. The sync replaces those files. Before
+its product written inside them. On first adoption the sync reports a collision. After moving project rules, choose `--replace-existing` to adopt committed same-name files. Before
 the first sync, move the product rules into the project's `CLAUDE.md`
 "Project rules" and its spec. Then sync, and read the diff for any rule
 that was missed.
 
-The sync never writes or changes `CLAUDE.md`. If the project has none,
+The Claude-only sync leaves `CLAUDE.md` to project-setup. If the project has none,
 ask Claude to write one in the shape of
 `.claude/skills/project-setup/CLAUDE-FORMAT.md`. If it has one that
 copies the team's process rules, ask Claude to replace that copy with

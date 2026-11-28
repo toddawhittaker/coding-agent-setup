@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Launch Codex with this checkout's selected Node on the shell tool's PATH.
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+# shellcheck source=.codex/hooks/node-path.sh
+. "$here/hooks/node-path.sh"
+bin=$(node_bin_for "$(dirname "$here")")
+if [[ -n "$bin" ]]; then
+  export PATH="$bin:$PATH"
+  exec codex -c allow_login_shell=false -c "shell_environment_policy.set.PATH=$(jq -Rn --arg p "$PATH" '$p')" "$@"
+fi
+exec codex "$@"

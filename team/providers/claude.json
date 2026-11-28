@@ -1,0 +1,23 @@
+{
+  "guide": "CLAUDE.md",
+  "rules": ".claude/team/RULES.md",
+  "agents_dir": ".claude/agents/",
+  "format": "CLAUDE-FORMAT.md",
+  "client": "Claude Code",
+  "launch": "start Claude in this folder",
+  "invoke": "the Skill tool with",
+  "question": "AskUserQuestion",
+  "mechanical": "Haiku",
+  "resume": "SendMessage",
+  "writer_base": "- Worktree agents start at `main`. Always give the exact base commit and\n  tell them to `git reset --hard` to it.",
+  "task_base": "- In your worktree: `git fetch origin && git reset --hard <base from your\n  prompt>`, then `git switch -c <epic-slug>/<task>`.",
+  "dialog_only": "Never put a decision in a block of text.",
+  "dialog_rule": "Put each decision the user must make in AskUserQuestion, never in a\n  block of text",
+  "search": "Explore",
+  "global_guard": "# A copy of this hook installed in ~/.claude/hooks runs in every project.\n# This project copy stands down then, so the hook does not fire twice.\nhere=$(cd \"$(dirname \"$0\")\" && pwd)\n[ \"$here\" != \"$HOME/.claude/hooks\" ] && [ -x \"$HOME/.claude/hooks/$(basename \"$0\")\" ] && exit 0\n",
+  "root_dir": "dir=${CLAUDE_PROJECT_DIR:-$PWD}",
+  "checkpoint": "The one exception is the idle checkpoint hook, which\n  asks for that single write.",
+  "dispatch": "",
+  "question_round": "one AskUserQuestion call",
+  "verify_root": ""
+}

@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Guidance for Claude Code in this repository. It holds a shared team of
-Claude Code agents, skills and hooks for building web applications, and
+Maintainer guidance for this repository. It holds a shared team of
+Claude Code and Codex agents, skills and hooks for building web applications, and
 the script that copies them into other projects. Keep this file under
 100 lines. It holds only pointers and process rules; what the
 team is and how it works belongs under `docs/`.
@@ -22,14 +22,15 @@ team is and how it works belongs under `docs/`.
 
 ## Layout
 
-- `.claude/agents/`, `.claude/skills/`, `.claude/hooks/`,
-  `.claude/output-styles/`, `.claude/team/`: the **shared** files.
-  `sync.sh` replaces a project's copy of these on every sync. A
-  project's `CLAUDE.md` is written by the `project-setup` skill, never
-  copied.
-- `.claude/settings.json` and everything under `templates/`: **starter**
-  files. `sync.sh` writes them only when the project has none.
-- `scripts/sync.sh` copies; `scripts/check.sh` is what `make verify` runs.
+- `team/` holds the editable prompts, skills, rules, style, shared hook
+  code, and provider substitutions. Run `make render` after edits.
+- `.claude/`, `.agents/skills/` and `.codex/` are the native install
+  trees. Provider-only hooks, launchers and settings live directly in
+  their native tree. The generated paths are listed by scripts/render.py.
+- `scripts/sync.sh` copies managed files, creates missing starters and
+  keeps project-owned settings and instructions. See docs/ADOPTING.md.
+- `make verify` checks native files against their sources and exercises
+  the installer and hooks in disposable Git repositories.
 
 ## Rules for changing the team
 
@@ -47,7 +48,7 @@ team is and how it works belongs under `docs/`.
   a heading in `templates/`, `.claude/team/RULES.md` or
   `.claude/skills/project-setup/CLAUDE-FORMAT.md`, grep the agents and
   the skills for the old name.
-- Agent files use the model aliases `opus`, `sonnet` and `haiku`, never a
+- Claude agent files use the model aliases `opus`, `sonnet` and `haiku`, never a
   dated model ID.
 - Add an agent only when a job keeps coming up that no existing agent
   covers (docs/TEAM.md, "What belongs here and what belongs in a
