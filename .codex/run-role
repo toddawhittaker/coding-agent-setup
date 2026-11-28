@@ -27,9 +27,10 @@ if runtime.parent != root:
 writer = not args.read_only and args.role in {"builder", "debugger", "tester", "ui-designer"}
 if writer:
     def git(*cmd):
-        return subprocess.check_output(["git", *cmd], text=True).strip()
-    if (not args.branch or not args.base or
-            git("rev-parse", "--git-dir") == git("rev-parse", "--git-common-dir") or
+        return subprocess.check_output(["git", *cmd], cwd=root, text=True).strip()
+    if (not args.branch or args.branch == "main" or not args.base or
+            (root / git("rev-parse", "--git-dir")).resolve() ==
+            (root / git("rev-parse", "--git-common-dir")).resolve() or
             git("branch", "--show-current") != args.branch or
             git("rev-parse", "HEAD") != args.base):
         parser.error("writer needs its assigned linked worktree, --branch and --base at HEAD")

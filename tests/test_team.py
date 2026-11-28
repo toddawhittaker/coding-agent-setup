@@ -176,10 +176,13 @@ class TeamTest(unittest.TestCase):
     def test_writers_require_isolation(self):
         self.sync("--provider", "both")
         self.commit()
-        result = run(self.repo / ".codex/run-role", "builder", "--branch", "main", "--base", "HEAD",
-                     cwd=self.repo, input="task", check=False)
-        self.assertNotEqual(0, result.returncode)
-        self.assertIn("linked worktree", result.stderr)
+        run("git", "switch", "-c", "task", cwd=self.repo)
+        head = run("git", "rev-parse", "HEAD", cwd=self.repo).stdout.strip()
+        for cwd in [self.repo, self.repo / "docs"]:
+            result = run(self.repo / ".codex/run-role", "builder", "--branch", "task", "--base", head,
+                         cwd=cwd, input="task", check=False)
+            self.assertNotEqual(0, result.returncode)
+            self.assertIn("linked worktree", result.stderr)
 
 
 if __name__ == "__main__":
