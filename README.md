@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
-  <img src="docs/images/logo-light.svg" alt="coding-agent-setup" width="443" height="80">
+  <img src="docs/images/logo-light.svg" alt="coding-agent-setup" width="440" height="80">
 </picture>
 
 # A web application team for Claude Code and Codex
