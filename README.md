@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
-  <img src="docs/images/logo-light.svg" alt="coding-agent-setup" width="440" height="80">
-</picture>
+[![coding-agent-setup](docs/images/logo-light.svg)](docs/images/logo-light.svg#gh-light-mode-only)[![coding-agent-setup](docs/images/logo-dark.svg)](docs/images/logo-dark.svg#gh-dark-mode-only)
 
 # A web application team for Claude Code and Codex
 
