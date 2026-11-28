@@ -45,6 +45,9 @@ continuous integration (CI) on each PR, a green CI run is also required
   the apply leaves conflicts. Before the force-push, confirm with
   `git log -1` that `HEAD` is the commit you just made and that
   `git diff <base>..HEAD` is not empty.
+- Write the rebuild commit's message in the author's voice
+  (docs/WORKFLOW.md, "Commit messages and pull requests"): about the
+  change itself, never "the user" or the author's name.
 - Run checks in a worktree of your own, never in the main checkout or
   another agent's worktree. Install dependencies there first, the way
   docs/WORKFLOW.md says, so the checks run instead of failing on a

@@ -149,7 +149,8 @@ as a step by itself.
     it was verified (WORKFLOW.md, "Pull requests"), list any SPEC.md
     change the closing task proposed, for the user to approve, and carry
     a `Fixes #N` line for each issue the epic closes: GitHub closes an
-    issue only from a PR into the default branch. Keep the body in the
+    issue only from a PR into the default branch. Write it in the
+    author's voice (WORKFLOW.md, "Commit messages and pull requests"). Keep the body in the
     scratchpad and create the PR with `gh pr create --base main
     --body-file <path>`. Where the project has CI, read its full run on
     the PR yourself; a failure becomes a fix task.
@@ -221,6 +222,9 @@ docs/EPIC-<n>.md on the epic branch; read your task's row.
   epic/<n>-<name> --body-file <path>`. Body: `Refs #N`, the SPEC.md
   and STACK.md sections served, how it was verified, the STATUS line.
   Do not merge.
+- Write commit messages and the PR body in the author's voice
+  (docs/WORKFLOW.md, "Commit messages and pull requests"), never "the
+  user" or the author's name.
 - Stay inside your listed files; name any exception in the report.
 - Never touch a real deployment or a container you did not create.
 - If a choice is left open, stop and report it rather than guessing.

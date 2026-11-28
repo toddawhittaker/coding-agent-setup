@@ -150,12 +150,19 @@ conflict. It reruns its check up to twice when a failure looks like a
 flake, and escalates anything else. It never edits code to make a check
 pass.
 
-## Commit messages
+## Commit messages and pull requests
 
 Write a commit message in plain English: what changed and why, in
-complete sentences. A commit message credits no AI assistant: no
-co-author line that names one and no "generated with" line. The person
-who commits owns the change, whatever helped write it. The `commit-msg`
+complete sentences. Write it, and every pull request title and body, as
+its author would: in the first person ("I moved the check so…") or by
+describing the change itself ("Move the check so…"). Never refer to the
+author in the third person: not "the user", not their name, not "as
+requested". A squash merge copies the pull request body into the
+history on `main`, so the body is history too.
+
+A commit message credits no AI assistant: no co-author line that names
+one and no "generated with" line. The person who commits owns the
+change, whatever helped write it. The `commit-msg`
 hook in `.githooks/` refuses a message that has such a line, and
 `.claude/settings.json` stops Claude Code adding its own. The hook reads
 its pattern from `.githooks/ai-credit.pattern`. A CI job that checks
