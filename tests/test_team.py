@@ -56,7 +56,7 @@ class TeamTest(unittest.TestCase):
         self.sync()
         self.assertFalse((self.repo / ".claude").exists())
         self.sync("--provider", "claude")
-        self.assertIn("@AGENTS.md", (self.repo / "CLAUDE.md").read_text())
+        self.assertEqual("@AGENTS.md\n", (self.repo / "CLAUDE.md").read_text())
         self.assertEqual("Reader: fluent\n", owner.read_text())
         self.assertEqual((self.repo / ".claude/team-version").read_bytes(),
                          (self.repo / ".codex/team-version").read_bytes())
@@ -88,6 +88,10 @@ class TeamTest(unittest.TestCase):
 
     def test_native_discovery_and_references(self):
         self.sync("--provider", "both")
+        self.assertEqual("@AGENTS.md\n", (self.repo / "CLAUDE.md").read_text())
+        guide = (self.repo / "AGENTS.md").read_text()
+        for provider in ("claude", "codex"):
+            self.assertIn(f".{provider}/team/RULES.md", guide)
         for location in [".agents/skills", ".claude/skills"]:
             skills = list((self.repo / location).glob("*/SKILL.md"))
             self.assertEqual(9, len(skills))

@@ -119,11 +119,14 @@ if "$codex"; then
     else
       printf '# Project instructions\n\nThis file owns the shared project instructions.\n'
     fi >"$stage/guide"
+    if "$claude"; then
+      echo 'For Claude Code use .claude/team/RULES.md.' >>"$stage/guide"
+    fi
     echo 'Read HANDOFF.md first when it exists. For Codex use .codex/team/RULES.md.' >>"$stage/guide"
     queue "$stage/guide" AGENTS.md keep
   fi
   if "$claude" && [[ ! -e CLAUDE.md ]]; then
-    printf '@AGENTS.md\n\nEdit AGENTS.md for shared project instructions. For Claude Code use .claude/team/RULES.md.\n' >"$stage/entry"
+    printf '@AGENTS.md\n' >"$stage/entry"
     queue "$stage/entry" CLAUDE.md keep
   fi
 fi

@@ -49,7 +49,9 @@ CLI 0.167.1. Other clients may expose different agent or hook controls.
    checks the machine and GitHub setup, then obtains the same approvals
    for vision, spec, and stack as Claude's `/project-setup`.
 3. For a new dual project, edit shared project rules in `AGENTS.md`;
-   `CLAUDE.md` imports it. For an established Claude project, a new
+   `CLAUDE.md` contains just `@AGENTS.md`. If you add Claude to a project
+   with an existing `AGENTS.md`, include “For Claude Code use
+   .claude/team/RULES.md” in the shared guide. For an established Claude project, a new
    Codex entry points to the existing `CLAUDE.md`. Existing instruction
    files are kept. If both already contain rules, run project-setup to
    reconcile them. Keep provider-only directions in the appropriate

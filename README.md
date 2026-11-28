@@ -78,6 +78,13 @@ scripts/sync.sh    copies all of the above into a project
 docs/              how it works
 ```
 
+To change how the builder works, edit `team/agents/builder.md`. To change
+the interview procedure for both providers, edit `team/skills/interview/SKILL.md`.
+Run `make render` and commit the source and generated files together.
+CI runs `make verify` and flags a native copy that differs from its source.
+Provider-specific model choices, tool settings and wording live under
+`team/providers/`.
+
 ## The team
 
 An agent is a separate session with one job, its own instructions and a
@@ -189,7 +196,7 @@ off, and how to turn the output style on for a whole project.
   output style.
 - [docs/SELFTEST.md](docs/SELFTEST.md): how to check the reviewers against changes with a
   known defect planted in them.
-- [CLAUDE.md](CLAUDE.md): the rules for changing this repository itself.
+- [AGENTS.md](AGENTS.md): the shared maintainer instructions. Claude imports these through `CLAUDE.md`.
 
 ## Instructions for AI agents
 
