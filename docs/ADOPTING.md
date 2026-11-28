@@ -96,7 +96,7 @@ The script prints each file it adds. Then, in the project:
 | Kind | Files | On each sync |
 |---|---|---|
 | Shared | `.claude/agents/`, `.claude/skills/`, `.claude/hooks/`, `.claude/output-styles/`, `.claude/team/` | Replaced with the copy from here |
-| Starter | `.claude/settings.json`, `docs/WORKFLOW.md`, `docs/adr/0000-template.md`, `.githooks/pre-commit`, `.githooks/commit-msg` | Written only if missing. After that they are the project's |
+| Starter | `.claude/settings.json`, `docs/WORKFLOW.md`, `docs/adr/0000-template.md`, `.githooks/pre-commit`, `.githooks/commit-msg`, `.githooks/ai-credit.pattern` | Written only if missing. After that they are the project's |
 
 Codex installs managed `.agents/skills/`, `.codex/agents/`,
 `.codex/hooks/`, `.codex/team/`, `.codex/start`, and `.codex/run-role`.
@@ -118,6 +118,13 @@ cd coding-agent-setup && git pull
 scripts/sync.sh ../my-app
 cd ../my-app && git diff          # read what changed, then commit
 ```
+
+A starter file is the project's own, so the sync never replaces it. It
+prints `kept` for each one that differs from the copy here, followed by
+what the copy here gained since the version the project last synced
+(the commit in `.claude/team-version` or `.codex/team-version`). Bring
+over the parts you want by hand. When that commit is not in your clone
+of this repository, the sync names the file to compare with instead.
 
 ## Making it fit your project
 

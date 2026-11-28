@@ -26,11 +26,12 @@ while IFS= read -r file; do
   [ -x "$file" ] || bad "$file is named by a hook but is missing or not executable"
 done < <(grep -rhoE '\.claude/hooks/[a-z-]+\.sh' .claude/settings.json .claude/agents | sort -u)
 
-for file in .claude/hooks/*.sh .codex/hooks/*.sh .codex/start scripts/*.sh templates/.githooks/*; do
+githooks=(templates/.githooks/pre-commit templates/.githooks/commit-msg)
+for file in .claude/hooks/*.sh .codex/hooks/*.sh .codex/start scripts/*.sh "${githooks[@]}"; do
   bash -n "$file" || bad "$file does not parse"
 done
 if command -v shellcheck >/dev/null 2>&1; then
-  shellcheck -x .claude/hooks/*.sh .codex/hooks/*.sh .codex/start scripts/*.sh templates/.githooks/* || fail=1
+  shellcheck -x .claude/hooks/*.sh .codex/hooks/*.sh .codex/start scripts/*.sh "${githooks[@]}" || fail=1
 else
   echo "check: shellcheck is not installed; skipped" >&2
 fi

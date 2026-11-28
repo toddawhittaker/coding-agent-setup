@@ -34,8 +34,11 @@ green runs plus about a fifth. The merger agent reports a run over it,
 and the ci-speed skill finds what to cut. Delete this paragraph if there
 is no CI.>`
 
-The end-to-end tests run with `<command>`. Run only the tests for the
-pages a task touched; the full suite runs `<where and when>`.
+The end-to-end tests run with `<command>`. Before its pull request a
+task agent runs `<the tests for the pages its files touch. A project
+with a slow suite says "only the test files the task edited or added"
+here>`. The orchestrator runs the tests for the pages the task touched
+before it merges, and the full suite runs `<where and when>`.
 
 ## Local development
 
@@ -154,7 +157,11 @@ complete sentences. A commit message credits no AI assistant: no
 co-author line that names one and no "generated with" line. The person
 who commits owns the change, whatever helped write it. The `commit-msg`
 hook in `.githooks/` refuses a message that has such a line, and
-`.claude/settings.json` stops Claude Code adding its own.
+`.claude/settings.json` stops Claude Code adding its own. The hook reads
+its pattern from `.githooks/ai-credit.pattern`. A CI job that checks
+pull request titles and bodies reads the same file, with
+`grep -Eiq -f .githooks/ai-credit.pattern <file>`, so the two cannot
+drift apart.
 
 ## Secret scanning
 

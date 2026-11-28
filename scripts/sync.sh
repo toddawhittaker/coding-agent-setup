@@ -82,13 +82,35 @@ dirty=$(git status --porcelain --untracked-files=all -- "${managed[@]}" "${marke
 [[ -z "$dirty" ]] || die "commit or discard changes to managed files before syncing:
 $dirty"
 
+# Report a starter the project owns, with what the team's copy gained
+# since the version this project last synced, when that commit is known.
+kept() {
+  local src=${1#"$here/"} rel=$2 old="" marker changes
+  for marker in .claude/team-version .codex/team-version; do
+    if [[ -z "$old" && -f "$marker" ]]; then old=$(head -n 1 "$marker"); fi
+  done
+  old=${old%-dirty}
+  if [[ "$1" != "$here/"* || -z "$old" ]] ||
+      ! git -C "$here" rev-parse -q --verify "$old^{commit}" >/dev/null 2>&1; then
+    echo "  kept     $rel (project-owned; compare with $src)"
+    return
+  fi
+  changes=$(git -C "$here" diff --no-color "$old" -- "$src")
+  if [[ -z "$changes" ]]; then
+    echo "  kept     $rel (project-owned; the starter has not changed since $old)"
+    return
+  fi
+  echo "  kept     $rel (project-owned; the starter $src changed since $old:)"
+  printf '%s\n' "           ${changes//$'\n'/$'\n'           }"
+}
+
 # Stage independent files on this filesystem, then publish with atomic renames.
 queue() {
   local src=$1 rel=$2 mode=$3 i=${#published[@]}
   if [[ -f "$rel" ]]; then
     if cmp -s "$src" "$rel" && [[ ( -x "$src" && -x "$rel" ) || ( ! -x "$src" && ! -x "$rel" ) ]]; then return; fi
     if [[ "$mode" == keep ]]; then
-      echo "  kept     $rel (project-owned; compare with ${src#"$here/"})"
+      kept "$src" "$rel"
       return
     fi
     cp -p -- "$rel" "$stage/$i.old"

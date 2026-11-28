@@ -203,11 +203,13 @@ docs/EPIC-<n>.md on the epic branch; read your task's row.
   on the base without your change.
 - Before the PR (fast checks only): every command you run must finish in
   under 3 minutes, in the foreground. Run <the fast checks, from
-  docs/WORKFLOW.md "Checks">, the unit tests for what you changed, and the
-  end-to-end tests for the pages your files touch. The Stop hook's check
-  is the one exception to the 3-minute limit. Never run the full
-  end-to-end suite: the orchestrator runs its checks, CI runs the full
-  suite, and failures come back to you. Report the commands and counts.
+  docs/WORKFLOW.md "Checks">, the unit tests for what you changed, and
+  <the end-to-end tests docs/WORKFLOW.md "Checks" gives a task agent;
+  when it names none, the tests for the pages your files touch>. The
+  Stop hook's check is the one exception to the 3-minute limit. Never
+  run the full end-to-end suite: the orchestrator runs its checks, CI
+  runs the full suite, and failures come back to you. Report the
+  commands and counts.
 - Unless yours is the closing task, do not edit docs/STATUS.md, the
   plan, or the SPEC.md epic list. Put a proposed STATUS line (delivered,
   gaps left) in the PR body.

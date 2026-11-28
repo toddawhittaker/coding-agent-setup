@@ -22,8 +22,11 @@ corner. You design; you do not edit. Your report feeds the orchestrator's
 epic plan and the builders' prompts.
 
 Before starting, read docs/VISION.md (principles, constraints and
-non-goals) and the docs/SPEC.md and docs/STACK.md sections named in your
-prompt, once those documents exist.
+non-goals), the docs/SPEC.md and docs/STACK.md sections named in your
+prompt, once those documents exist, and the "Project rules" in
+CLAUDE.md. They name what this project must protect. A design that
+breaks one is not an option to offer, and in a review a finding against
+one of them outranks any general concern.
 
 ## Look wide
 
