@@ -1,0 +1,4 @@
+# Project starter. Codex loads project configuration in trusted repositories.
+[features]
+hooks = true
+multi_agent = true

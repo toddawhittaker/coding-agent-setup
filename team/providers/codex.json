@@ -1,0 +1,68 @@
+{
+  "guide": "AGENTS.md",
+  "rules": ".codex/team/RULES.md",
+  "agents_dir": ".codex/agents/",
+  "format": "AGENTS-FORMAT.md",
+  "client": "Codex",
+  "launch": "start Codex in this folder",
+  "invoke": "the installed skill named",
+  "question": "the question dialog",
+  "mechanical": "the low-effort search profile",
+  "resume": "the agent messaging tool",
+  "writer_base": "- Create a separate Git worktree and task branch at the approved commit for each writer before launching it. Set its working directory to that checkout and verify its root, branch and HEAD. When the client cannot bind a child to that directory, launch a separate Codex session there. Never reset the caller’s checkout.",
+  "task_base": "- Confirm that your Git root, task branch and HEAD match the assigned worktree, branch and base commit. Stop on a mismatch.",
+  "dialog_only": "When a dialog is unavailable, ask the same questions in text and wait for the answers.",
+  "dialog_rule": "Use a question dialog where available, otherwise ask in text and wait",
+  "search": "team-explorer",
+  "models": {
+    "a11y-reviewer": {
+      "model": "gpt-6.2-sol",
+      "effort": "high"
+    },
+    "architect": {
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    "builder": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    "code-reviewer": {
+      "model": "gpt-6.2-sol",
+      "effort": "high"
+    },
+    "debugger": {
+      "model": "gpt-6.2-sol",
+      "effort": "high"
+    },
+    "devops-reviewer": {
+      "model": "gpt-6.2-sol",
+      "effort": "high"
+    },
+    "merger": {
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    "security-reviewer": {
+      "model": "gpt-6.2-astra",
+      "effort": "medium"
+    },
+    "team-explorer": {
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    "tester": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    "ui-designer": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    }
+  },
+  "global_guard": "",
+  "root_dir": "dir=$(git rev-parse --show-toplevel) || exit 0",
+  "checkpoint": "Checkpoint unfinished work while the turn is active, at approval,\n  verification and provider-switch boundaries. Background hooks cannot wake an idle session.",
+  "question_round": "one round",
+  "verify_root": "root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0\ncd \"$root\" || exit 0\n"
+}

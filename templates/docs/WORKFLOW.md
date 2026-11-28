@@ -43,16 +43,17 @@ pages a task touched; the full suite runs `<where and when>`.
 to get a fresh test database.>`
 
 If the project uses Node, put the version in `.nvmrc`. A SessionStart
-hook puts that version on PATH in Claude sessions; people run `nvm use`.
+hook selects it in Claude. Launch Codex with `.codex/start` or use
+`nvm use` in your own shell.
 
 ## Branches
 
 - `main` is always releasable. It changes only through a pull request.
   The one exception is before the first epic starts: the vision, the
-  spec, the stack, `CLAUDE.md` and the filled-in starter files are
+  spec, the stack, the project instruction file and the filled-in starter files are
   committed straight to `main`, because there is no code yet to break.
 - After the first epic, a change to the vision, the spec, the stack,
-  `CLAUDE.md` or this file that is not part of an epic goes on a
+  the project instruction file or this file that is not part of an epic goes on a
   short-lived branch named `docs/<slug>` and reaches `main` by a pull
   request. An epic that depends on the change
   is cut after that merge.
@@ -134,7 +135,7 @@ There are four kinds of pull request:
   is fixed or explicitly deferred, and the checks are green. Only the
   user merges an epic pull request into `main`.
 - A **documents pull request**, from a `docs/<slug>` branch into `main`,
-  changes only the vision, the spec, the stack, `CLAUDE.md` or this
+  changes only the vision, the spec, the stack, the project instruction file or this
   file. Only the user merges it.
 - A **one-off pull request**, from a `fix/<slug>` branch into `main`,
   makes one small change that belongs to no epic. Only the user merges

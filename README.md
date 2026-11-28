@@ -3,24 +3,26 @@
   <img src="docs/images/logo-light.svg" alt="claude-setup" width="316" height="80">
 </picture>
 
-# A Claude Code team for building web apps
+# A web application team for Claude Code and Codex
 
-A ready-made set of Claude Code agents, skills, and hooks for building
+A ready-made set of agents, skills, and hooks for building
 web applications: an architect, a builder, a tester, a debugger, a
 designer, four reviewers, and the process that ties them together. The
 agents name no product, framework or host, so one team serves every
 project.
 
-You copy it into a project with one script. After that the project has
-the whole team under its own `.claude/` folder.
+Install Claude Code, Codex CLI, or both in a project. Each installation is
+a copy that travels with the repository. With both installed you can plan
+with one provider and build or review with the other. Both use the same
+project decisions, Git history, verification commands, and handoff.
 
-You can also ask Claude Code to do it: start it in your project's folder
-and say "Add the team from https://github.com/toddawhittaker/claude-setup
-to this project." It follows [Instructions for AI agents](#instructions-for-ai-agents).
+You can also ask either assistant to “Add the team from
+https://github.com/toddawhittaker/claude-setup to this project for both
+providers.” See [Instructions for AI agents](#instructions-for-ai-agents).
 
 ## Before you start
 
-You need Claude Code, `git`, `make`, `jq`, and the GitHub command-line
+Install your chosen CLI, Python 3.11+ for the Codex role runner, `git`, `make`, `jq`, and the GitHub command-line
 tool `gh`, signed in with `gh auth login` and set up for `git push`
 with `gh auth setup-git`. Git needs your name and email
 (`git config --global user.name` and `user.email`), using the email your
@@ -36,24 +38,30 @@ show the conversation's size.
 ```sh
 git clone https://github.com/toddawhittaker/claude-setup.git
 cd claude-setup
-scripts/sync.sh ../my-app      # an existing git repository
-cd ../my-app && git status     # read what was added, then commit it
-claude
+# Choose one command. The target must be the root of a Git repository.
+scripts/sync.sh --provider claude ../my-app
+scripts/sync.sh --provider codex ../my-app
+scripts/sync.sh --provider both ../my-app
 ```
 
-To get updates later, pull this repository and run `scripts/sync.sh`
-again. Each sync replaces the project's agents, skills, hooks, output
-style and team rules with the copies from here, so change those here,
-not in the project. It never touches `CLAUDE.md` or the starter files
-(`.claude/settings.json`, `docs/WORKFLOW.md`); once written, those
-belong to the project.
+Review and commit the installed files. Start `claude` or `codex` in the
+project and say “set up the project.” With Codex, trust the project and
+review the installed hooks in `/hooks`. Use `.codex/start` for projects
+with an nvm-managed Node version. To change providers mid-task, ask the
+current session to checkpoint, then ask the other to resume in the same
+checkout. [Installation and updates](docs/ADOPTING.md) cover existing
+project settings and how the two root instruction files work together.
 
-[docs/ADOPTING.md](docs/ADOPTING.md) has the full steps, including what to fill in after the
-first sync.
+A first install with `scripts/sync.sh ../my-app` defaults to Claude.
+The same command updates every previously installed provider. Passing
+another provider adds it to the project.
 
 ## What is here
 
 ```
+team/              editable role prompts, skills, rules, style and shared hooks
+.codex/            Codex role profiles, rules, hooks and CLI launchers
+.agents/skills/    Codex skill discovery
 .claude/
   agents/          eleven agents, one file each
   skills/          nine skills: six that plan a project by interview
@@ -70,13 +78,20 @@ scripts/sync.sh    copies all of the above into a project
 docs/              how it works
 ```
 
+To change how the builder works, edit `team/agents/builder.md`. To change
+the interview procedure for both providers, edit `team/skills/interview/SKILL.md`.
+Run `make render` and commit the source and generated files together.
+CI runs `make verify` and flags a native copy that differs from its source.
+Provider-specific model choices, tool settings and wording live under
+`team/providers/`.
+
 ## The team
 
-An agent is a separate Claude with one job, its own instructions and a
+An agent is a separate session with one job, its own instructions and a
 fresh context. The main session hands it a task and gets back only the
-result, so the main conversation stays short and focused. Each agent
-names the model its job needs: searching runs on the smallest, merging
-on a mid-sized one, and design, building and review on the largest.
+result, so the main conversation stays short and focused. Each provider assigns a model and reasoning effort by role. Codex uses
+GPT-6.2 Sol for most work and GPT-6.2 Astra for architecture and security
+review. The [team guide](docs/TEAM.md#the-agents) lists both providers' defaults.
 A reviewer also starts
 without the builder's assumptions, so it judges the change as written
 rather than as intended.
@@ -104,7 +119,7 @@ A skill is a written procedure that the main session follows with you.
 An agent does one job in a separate context; a skill is how the main
 session works through a larger job, calling agents as it goes. You start
 one by asking for the job ("set up a new project") or by typing its name
-after a slash, such as `/project-setup`.
+after a slash in Claude, such as `/project-setup`, or with `$project-setup` in Codex.
 
 | Skill | Use it to |
 |---|---|
@@ -123,7 +138,7 @@ the spec. [docs/TEAM.md](docs/TEAM.md), "The skills", says more about each.
 
 ## The hooks
 
-A hook is a script Claude Code runs at a fixed moment, such as when a
+The following table describes the Claude adapter. A hook is a script Claude Code runs at a fixed moment, such as when a
 session starts or when Claude finishes a turn. Claude does not choose to
 run it, so a hook is how you get behaviour that happens every time.
 
@@ -136,6 +151,10 @@ run it, so a hook is how you get behaviour that happens every time.
 | [turn-stamp.sh](.claude/hooks/turn-stamp.sh) | Prints the time and context size after each turn |
 | [handoff-check.sh](.claude/hooks/handoff-check.sh) | Tells you when `HANDOFF.md` looks finished, so an old one does not mislead the next session |
 
+Codex uses native events for verification, handoff warnings, timestamps, and
+context alerts. Its active-turn checkpoint and Node launcher are described
+in [the hook guide](docs/HOOKS.md#codex-cli).
+
 Two git hooks in [templates/.githooks/](templates/.githooks/) run when
 you commit: one refuses a commit that contains something shaped like a
 password or key, and one refuses a message that credits an AI assistant.
@@ -146,7 +165,9 @@ An output style changes how Claude writes to you.
 [plain-english](.claude/output-styles/plain-english.md) is written for a
 smart reader who is new to software engineering: it leads with the
 answer, explains each technical term the first time, and gives choices
-with a recommendation. It is off by default; turn it on with `/config`.
+with a recommendation. It is off by default. Use `/config` in Claude. For
+Codex, add “Follow .codex/team/plain-english.md for user-facing replies”
+to the Codex entry in your project instructions.
 
 [docs/HOOKS.md](docs/HOOKS.md) says what each hook needs, how to turn one
 off, and how to turn the output style on for a whole project.
@@ -175,7 +196,7 @@ off, and how to turn the output style on for a whole project.
   output style.
 - [docs/SELFTEST.md](docs/SELFTEST.md): how to check the reviewers against changes with a
   known defect planted in them.
-- [CLAUDE.md](CLAUDE.md): the rules for changing this repository itself.
+- [AGENTS.md](AGENTS.md): the shared maintainer instructions. Claude imports these through `CLAUDE.md`.
 
 ## Instructions for AI agents
 
@@ -185,50 +206,31 @@ other script from this repository.
 
 1. **Find the project.** It is the folder the person is working in. If
    it is not a git repository, run `git init` there.
-2. **Look before you copy.** If the folder already has `.claude/team-version`,
-   this is an update: tell the person that the team's agents, skills,
-   hooks, output style and process rules will be replaced with the
-   current copies, and go on. Otherwise, if the folder has any files besides `.git` and a
-   starting `README`, `LICENSE` or `.gitignore`, stop and warn the person in plain words before doing anything. Say what
-   the copy will do to an existing project:
-   - Files in `.claude/agents/`, `.claude/skills/`, `.claude/hooks/`,
-     `.claude/output-styles/` and `.claude/team/` that share a name with
-     the team's are replaced. Any rules about their product written in
-     those files are lost from the working copy (git history keeps the
-     old version).
-   - Their own `CLAUDE.md`, `.claude/settings.json` and
-     `docs/WORKFLOW.md` are kept as they are. So the team's session
-     hooks are not turned on until the settings are merged by hand, and
-     their `CLAUDE.md` does not point to the team's process rules until
-     it is updated as docs/ADOPTING.md describes.
-   - Three lines are added to `.gitignore`, and `.claude/team-version`
-     is written. Nothing is deleted.
-
-   Recommend committing their work first, and point them to
-   [docs/ADOPTING.md, "Moving an existing project onto the shared team"](docs/ADOPTING.md#moving-an-existing-project-onto-the-shared-team).
-   Go on only if they say yes.
-3. **Copy the team.** Clone this repository into a new temporary folder
-   outside the project, run its `scripts/sync.sh` with the project's
-   path, and show the person the output. Then delete the temporary
-   folder. If the clone fails, the person may not have access to this
-   repository; say so and stop. If the script stops because files it
-   would replace have uncommitted changes, show the person which, and
-   let them commit or discard them.
-4. **Commit.** Stage, each by path, the files the script marked `new` or
-   `updated`, `.gitignore` if it added lines there, and
-   `.claude/team-version`. Leave a file it marked `kept` alone: that one
-   is the person's own. Commit with the message "Add the Claude Code
-   team" (or "Update the Claude Code team").
-5. **Hand over.** Agents and skills load when a session starts, so tell
-   the person to quit Claude Code and start it again in this folder. On
-   a new project, they then say "set up the project". On an existing
-   one, they first update `CLAUDE.md` as docs/ADOPTING.md describes.
+2. **Select the providers.** Use the person's selection. For a new
+   installation with no preference, use the CLI the person is running.
+   For an update, use the short command to update installed providers.
+   The version markers are `.claude/team-version` and `.codex/team-version`.
+3. **Check existing content.** Before adopting a nonempty project for
+   the first time, explain that same-name team files are managed and
+   project settings and root instructions belong to the project. Ask
+   before adopting it. On a collision, show the affected paths and move
+   project-specific rules with the owner's agreement. Only use
+   `--replace-existing` when the owner agrees to replace committed files.
+4. **Install.** Clone this repository into a temporary folder outside
+   the project. Run its `scripts/sync.sh` with the selection and project
+   root. Show the output. If dirty managed files block the update, let
+   the person commit or discard their changes. Remove your temporary clone.
+5. **Commit and start.** Stage only the paths printed as new or updated.
+   Leave unrelated changes and kept starters alone. Commit the install.
+   Restart the chosen CLI. For Codex, explain project and hook trust.
+   On an existing project, review the retained settings and root-guide
+   ownership with the person. Then run the project-setup skill.
 
 ## Trying an agent here
 
-This repository has the team in its own `.claude/`, so `claude` started
-here can use every agent. That is the quickest way to test a change to
-an agent file before you sync it anywhere.
+Run either CLI in this repository. Make shared prompt changes under
+`team/`, run `make render`, then `make verify`. Both installed
+formats are checked in for discovery and inspection.
 
 ## Licence
 

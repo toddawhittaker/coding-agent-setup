@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Run a named team role in a separate Codex CLI session in this checkout."""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("role")
+parser.add_argument("--branch", help="assigned task branch for a writer")
+parser.add_argument("--base", help="approved starting commit for a writer")
+parser.add_argument("--read-only", action="store_true", help="inspect without editing, including UI reviews")
+parser.add_argument("--model", help="explicit model override from the project or task")
+parser.add_argument("--effort", help="explicit reasoning effort from the project or task")
+args = parser.parse_args()
+runtime = Path(__file__).resolve().parent
+roles = {p.stem: p for p in (runtime / "agents").glob("*.toml")}
+if args.role not in roles:
+    parser.error("unknown role: " + args.role)
+profile = tomllib.loads(roles[args.role].read_text())
+root = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
+if runtime.parent != root:
+    parser.error("invoke the role runner installed in the assigned checkout")
+writer = not args.read_only and args.role in {"builder", "debugger", "tester", "ui-designer"}
+if writer:
+    def git(*cmd):
+        return subprocess.check_output(["git", *cmd], cwd=root, text=True).strip()
+    if (not args.branch or args.branch == "main" or not args.base or
+            (root / git("rev-parse", "--git-dir")).resolve() ==
+            (root / git("rev-parse", "--git-common-dir")).resolve() or
+            git("branch", "--show-current") != args.branch or
+            git("rev-parse", "HEAD") != args.base):
+        parser.error("writer needs its assigned linked worktree, --branch and --base at HEAD")
+cmd = [str(runtime / "start"), "exec", "-C", str(root), "-m", args.model or profile["model"],
+       "-c", "model_reasoning_effort=" + json.dumps(args.effort or profile["model_reasoning_effort"])]
+if args.read_only or (not writer and args.role != "merger"):
+    cmd += ["-s", "read-only", "-c", 'approval_policy="never"', "--ignore-rules"]
+task = sys.stdin.read().strip()
+if not task:
+    parser.error("provide the scoped task on standard input")
+result = subprocess.run([*cmd, "-"], input=profile["developer_instructions"] + "\n\nTask\n" + task,
+                        text=True, cwd=root, env={**os.environ, "CODEX_TEAM_WRITER": args.role if writer else ""})
+if result.returncode == 0 and writer:
+    # A standalone session ends with Stop, not SubagentStop. Return the same
+    # check output to the orchestrator even if project hooks are disabled.
+    result = subprocess.run([runtime / "hooks/verify-on-stop.sh"],
+                            input=json.dumps({"cwd": str(root)}), text=True, cwd=root)
+sys.exit(result.returncode)

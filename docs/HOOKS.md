@@ -102,3 +102,29 @@ It is not on by default. Turn it on with `/config`, under "Output
 style", or for everyone who works in a project by adding
 `"outputStyle": "plain-english"` to that project's
 `.claude/settings.json`.
+
+## Codex CLI
+
+Codex loads `.codex/hooks.json` from a trusted project. Run `/hooks`,
+review the command definitions and trust the ones you want. After a
+definition changes it needs review again. An existing hooks file belongs
+to the project; compare a kept starter with the version here. Disable
+individual hooks in the CLI or edit that starter. Codex hooks and
+Claude hooks have separate registrations and state.
+
+| Behavior | How it runs in Codex |
+|---|---|
+| Editing role verification | Synchronous `SubagentStop` matches builder, tester, debugger and ui-designer. A writer started by `.codex/run-role` uses a scoped `Stop` hook and the launcher also checks its final result. Both run the same `make verify-fast` or `make verify` helper Claude uses. Failure returns the tail of the log. |
+| Node | Start Codex with `.codex/start`. It resolves the project's nvm version, sets the shell tool's PATH, and uses non-login shells so a profile cannot replace that PATH. Role sessions and the make hook use the same resolver. Running plain `codex` uses your ordinary shell environment. |
+| Stale handoff | At startup or resume, display the shared Git branch/age check as a user-visible message. `HANDOFF_STALE_DAYS` works on both providers. |
+| Turn stamp and context alert | Save the latest completed main model request's token usage for that session. Show the time at Stop and the count when available. At prompt submission, warn above `CONTEXT_ALERT_TOKENS`. Compaction and session end clear the count. State lives under `$XDG_STATE_HOME/codex-team/usage` or `~/.local/state/codex-team/usage`. |
+| Idle save | Claude keeps its 50-minute timer. Codex background hooks cannot start a turn while idle. The Codex team rules call for an active checkpoint at approvals, verification boundaries and provider switches. |
+
+The two Git hooks run through Git for either provider. Enable them once
+per clone after installing gitleaks. To opt into the Codex plain-English
+style, add “In Codex, follow .codex/team/plain-english.md for user-facing
+replies” to your project instructions. The prose comes from the same
+source as Claude's selectable output style.
+
+See the [Codex hook reference](https://developers.openai.com/codex/hooks)
+for event fields, return codes, hook trust and background execution.

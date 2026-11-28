@@ -47,7 +47,20 @@ time.
      starts on `main`. If a GitHub copy already exists with another
      default branch, say so and leave the rename on GitHub to the
      person.
-2. **Find the place.** If `CLAUDE.md` is missing, write it now in the shape
+2. **Find the place.** First resolve the project instruction file. In a
+   dual install (both team-version files exist), use AGENTS.md for a new
+   project. If one entry imports or points to the other, read and edit
+   the owner for all references to the project guide below. Preserve the
+   entry file. If both contain independent project rules, show the
+   differences and ask which file should own the common rules before
+   editing. Retain provider-specific instructions and scoped overrides.
+   For a dual install, include both team-rule paths in the owner and
+   label each by provider, so each session reads its own runtime rules.
+   When the owner contains only the installer’s routing instructions,
+   fill in its project sections as for a missing file. Keep a pointer-only
+   entry short. All later skills update the owner, including the first
+   epic’s closing task.
+   If `CLAUDE.md` is missing, write it now in the shape
    given in [CLAUDE-FORMAT.md](./CLAUDE-FORMAT.md) and commit it. Mark
    each document that does not exist yet "(to come)", leave out the
    `Reader:` line (the `interview` skill adds it), and leave the product

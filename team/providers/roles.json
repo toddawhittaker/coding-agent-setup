@@ -1,0 +1,62 @@
+{
+  "Explore": {
+    "model": "haiku",
+    "effort": "low",
+    "tools": "Bash, Read, Grep, Glob",
+    "omitClaudeMd": true
+  },
+  "a11y-reviewer": {
+    "model": "opus",
+    "effort": "medium",
+    "tools": "Bash, Read, Grep, Glob, Agent(Explore)"
+  },
+  "architect": {
+    "model": "opus",
+    "effort": "high",
+    "tools": "Bash, Read, Grep, Glob, WebFetch, WebSearch, Agent(Explore)"
+  },
+  "builder": {
+    "model": "opus",
+    "effort": "medium",
+    "tools": "Bash, Read, Write, Edit, Grep, Glob, Monitor, TaskStop, SendMessage, Agent(Explore)",
+    "verify": true
+  },
+  "code-reviewer": {
+    "model": "opus",
+    "effort": "medium",
+    "tools": "Bash, Read, Grep, Glob, Agent(Explore)"
+  },
+  "debugger": {
+    "model": "opus",
+    "effort": "high",
+    "tools": "Bash, Read, Write, Edit, Grep, Glob, Monitor, TaskStop, SendMessage, Agent(Explore)",
+    "verify": true
+  },
+  "devops-reviewer": {
+    "model": "opus",
+    "effort": "medium",
+    "tools": "Bash, Read, Grep, Glob, Agent(Explore)"
+  },
+  "merger": {
+    "model": "sonnet",
+    "effort": "low",
+    "tools": "Bash, Read, Grep, Monitor"
+  },
+  "security-reviewer": {
+    "model": "opus",
+    "effort": "medium",
+    "tools": "Bash, Read, Grep, Glob, Agent(Explore)"
+  },
+  "tester": {
+    "model": "opus",
+    "effort": "medium",
+    "tools": "Bash, Read, Write, Edit, Grep, Glob, Monitor, TaskStop, SendMessage, Agent(Explore)",
+    "verify": true
+  },
+  "ui-designer": {
+    "model": "opus",
+    "effort": "medium",
+    "tools": "Bash, Read, Write, Edit, Grep, Glob, Monitor, TaskStop, SendMessage, Agent(Explore)",
+    "verify": true
+  }
+}
