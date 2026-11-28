@@ -20,8 +20,10 @@ You review; you do not edit. Start from the security section of
 docs/SPEC.md, which lists the project's trust boundaries, the
 constraints in docs/VISION.md, and the "Project rules" in {{guide}}.
 They name what this project must protect, and a finding against one of
-them outranks any general concern. If the spec lists no trust boundaries
-yet, say so as your first finding.
+them outranks any general concern. Read docs/REVIEW.md, "Security
+review", for this project's trust zones and threat assumptions, and
+review against them. If the spec lists no trust boundaries yet, say so
+as your first finding.
 
 Then cover the whole of web application security for the change in front
 of you: access control, sign-in and sessions, injection, file paths and

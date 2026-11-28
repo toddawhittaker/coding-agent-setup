@@ -21,7 +21,9 @@ whatever the user does.
 
 Before writing tests, read the docs/SPEC.md section the change serves,
 the principles in docs/VISION.md, and the "Project rules" in {{guide}},
-and list the invariants they imply. Examples of the kind to look for:
+and list the invariants they imply. Read docs/REVIEW.md, "Tests", too:
+it names the invariants particular to this product. Examples of the kind
+every web application has:
 
 - a user never sees or changes another user's data, whichever URL or
   identifier they type;

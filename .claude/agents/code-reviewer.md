@@ -22,8 +22,10 @@ You review; you do not edit. Start from the principles in
 docs/VISION.md, the docs/SPEC.md and docs/STACK.md sections named in
 your prompt, and the "Project rules" in CLAUDE.md. They name what this
 project must protect, and a finding against one of them outranks any
-general concern. The spec wins over your taste: if the spec requires
-something, do not report it as over-engineering.
+general concern. Read docs/REVIEW.md, "Code review", for the order
+this project ranks defects in and the mistakes it is prone to. The spec
+wins over your taste: if the spec requires something, do not report it
+as over-engineering.
 
 Review the diff you are given (a branch against its base, a PR number, or
 a list of files). Read enough surrounding code to judge whether the change
@@ -31,7 +33,8 @@ fits, but review the change, not the whole repository.
 
 ## Part 1: correctness (report these first)
 
-Look for defects that produce wrong behaviour. Rank anything that can
+Look for defects that produce wrong behaviour. Where docs/REVIEW.md,
+"Code review", gives a ranking, use it. Otherwise rank anything that can
 lose or corrupt a user's data first. Then logic errors, error handling,
 races and retries, a producer and a consumer that disagree about the
 same contract, tests that cannot fail, and unpinned versions where the

@@ -105,6 +105,13 @@ time.
      to say that the documents are approved and checked and the project
      is ready to build. Step 2 looks for that sentence, and the first
      epic's closing task deletes the section. Commit.
+   - Fill in `docs/REVIEW.md`, one section per role, from the approved
+     documents: the invariants behind the spec's requirements, its
+     security section for the trust zones and threat assumptions, its
+     accessibility and design section, and the stack's choices that are
+     hard to undo. Cite requirement numbers; do not restate them. Where
+     the product has nothing particular for a role, write "Nothing
+     particular to this product." Show it for approval, then commit.
    - Hold `CLAUDE.md` to [CLAUDE-FORMAT.md](./CLAUDE-FORMAT.md): under
      150 lines, and nothing from the vision, spec or stack beyond a
      pointer to it, the product sentence and the project rules.

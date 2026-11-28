@@ -43,8 +43,8 @@ team is and how it works belongs under `docs/`.
   project belongs in that project's shared instruction file or spec. If an agent
   needs a project fact, it reads it from the files listed in
   docs/TEAM.md, "What the agents expect from a project".
-- The agents cite sections of a project's `docs/WORKFLOW.md` and
-  instruction file by heading. When renaming a heading in `templates/`,
+- The agents cite sections of a project's `docs/WORKFLOW.md`,
+  `docs/REVIEW.md` and instruction file by heading. When renaming a heading in `templates/`,
   `team/rules/RULES.md` or `team/skills/project-setup/GUIDE-FORMAT.md`,
   search the shared agents and skills for the old heading.
 - Claude agent files use the model aliases `opus`, `sonnet` and `haiku`, never a

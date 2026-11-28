@@ -165,11 +165,12 @@ product from files in your repository, so those files must exist:
 | `docs/SPEC.md` | Requirements. It needs a security section that lists the trust boundaries, an accessibility and design section, and an epic list |
 | `docs/STACK.md` | Technology choices and the `make` targets |
 | `docs/WORKFLOW.md` | Branches, checks, pull requests. Keep its section headings; agents cite them |
+| `docs/REVIEW.md` | What is particular to this product that its testers, reviewers and designers look for, one section per role: invariants to test, the order defects rank in, trust zones and threat assumptions, accessibility and design checks, and the choices that are hard to undo. Keep its section headings; agents cite them |
 | `docs/adr/` | Decision records: one short file per choice a reader will ask "why" of |
 | `make verify` | The full local checks. The one command every agent and hook agrees on. An optional `make verify-fast` runs only the quick ones, for the Stop hook |
 
-`scripts/sync.sh` gives a new project a starter `docs/WORKFLOW.md` and
-decision record template, and the team's process rules in
+`scripts/sync.sh` gives a new project a starter `docs/WORKFLOW.md`,
+`docs/REVIEW.md` and decision record template, and the team's process rules in
 `.claude/team/RULES.md`. The `project-setup` skill writes the project's
 `CLAUDE.md`: a short file of pointers, process rules and the rules the
 product never bends, which points to the team's rules instead of copying

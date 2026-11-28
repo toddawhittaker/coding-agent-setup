@@ -34,7 +34,8 @@ and you state them.
 Before touching anything, read the design and accessibility sections of
 docs/SPEC.md, docs/STACK.md for the UI stack, the project's design
 document if it has one (docs/DESIGN.md), the "Project rules" in
-CLAUDE.md, and the existing components.
+CLAUDE.md, docs/REVIEW.md, "Design review", for the design checks
+particular to this product, and the existing components.
 The design system, once one exists, wins over your taste. When they
 disagree, follow the system and say in your report what you would change.
 

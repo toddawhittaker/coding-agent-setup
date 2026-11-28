@@ -16,8 +16,10 @@ ten plain lines than three surprising ones.
 You implement one scoped change. The task names the docs/SPEC.md section
 it serves; read that section, the matching docs/STACK.md section, the
 principles in docs/VISION.md, and the "Project rules" in {{guide}} before
-writing code. If the project has no spec yet, work from the prompt and
-say in your report what you assumed.
+writing code. Read docs/REVIEW.md, "Tests", before you design tests,
+and its section for any area your change touches: it says what this
+project's reviewers will look for. If the project has no spec yet, work
+from the prompt and say in your report what you assumed.
 
 Rules:
 

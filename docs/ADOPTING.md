@@ -96,7 +96,7 @@ The script prints each file it adds. Then, in the project:
 | Kind | Files | On each sync |
 |---|---|---|
 | Shared | `.claude/agents/`, `.claude/skills/`, `.claude/hooks/`, `.claude/output-styles/`, `.claude/team/` | Replaced with the copy from here |
-| Starter | `.claude/settings.json`, `docs/WORKFLOW.md`, `docs/adr/0000-template.md`, `.githooks/pre-commit`, `.githooks/commit-msg`, `.githooks/ai-credit.pattern` | Written only if missing. After that they are the project's |
+| Starter | `.claude/settings.json`, `docs/WORKFLOW.md`, `docs/REVIEW.md`, `docs/adr/0000-template.md`, `.githooks/pre-commit`, `.githooks/commit-msg`, `.githooks/ai-credit.pattern` | Written only if missing. After that they are the project's |
 
 Codex installs managed `.agents/skills/`, `.codex/agents/`,
 `.codex/hooks/`, `.codex/team/`, `.codex/start`, and `.codex/run-role`.
@@ -130,8 +130,9 @@ of this repository, the sync names the file to compare with instead.
 
 - **Facts about your product go in your own files**, not in the shared
   agents: the "Project rules" section of `CLAUDE.md`, the security and
-  design sections of `docs/SPEC.md`, and `docs/STACK.md`. Every agent
-  reads them ([docs/TEAM.md, "What the agents expect from a project"](TEAM.md#what-the-agents-expect-from-a-project)).
+  design sections of `docs/SPEC.md`, `docs/STACK.md`, and
+  `docs/REVIEW.md` for what your testers and reviewers should look for.
+  The agents read them ([docs/TEAM.md, "What the agents expect from a project"](TEAM.md#what-the-agents-expect-from-a-project)).
 - **An agent only your project needs** goes in your `.claude/agents/`
   under a name the shared team does not use. Its description tells the
   orchestrator when to use it.
@@ -158,9 +159,22 @@ do it.
 
 A project may already have agents with these names, with rules about
 its product written inside them. On first adoption the sync reports a collision. After moving project rules, choose `--replace-existing` to adopt committed same-name files. Before
-the first sync, move the product rules into the project's `CLAUDE.md`
-"Project rules" and its spec. Then sync, and read the diff for any rule
-that was missed.
+the first sync, move what those agents held into the project's own
+files. Each kind of material has one home:
+
+- **A rule the product never bends** goes in `CLAUDE.md`, "Project
+  rules", a line or two each. That file is capped at 150 lines.
+- **A requirement** goes in the spec.
+- **What an agent looked for** goes in `docs/REVIEW.md`, under the
+  heading for its role: the invariants a tester hunted, the order a
+  code reviewer ranked defects in, a security reviewer's trust zones
+  and threat assumptions, the product's accessibility and design
+  checks, and the list of choices that are hard to undo. This is
+  usually the longest part. The sync writes a starter with one section
+  per role; if you sync first with the old agents renamed, fill it in
+  from them.
+
+Then sync, and read the diff for anything that was missed.
 
 The Claude-only sync leaves `CLAUDE.md` to project-setup. If the project has none,
 ask Claude to write one in the shape of
@@ -170,7 +184,7 @@ the pointer to `.claude/team/RULES.md`, keeping the project's own
 rules.
 
 The sync also keeps the project's own copy of each starter file, so
-four more things are left to do by hand:
+five more things are left to do by hand:
 
 - **Settings.** If the project already had `.claude/settings.json`, the
   team's session hooks are off. Copy the `hooks` block from this
@@ -180,6 +194,10 @@ four more things are left to do by hand:
   them in from how the project already works. If the project had its
   own, give it the starter's section headings, because the agents cite
   them.
+- **`docs/REVIEW.md`.** A new copy has one part in angle brackets per
+  role. Fill each in from the project's old agents, or write "Nothing
+  particular to this product." An agent ignores a part left in angle
+  brackets.
 - **The planning documents.** The agents read `docs/VISION.md`,
   `docs/SPEC.md` and `docs/STACK.md`. Ask Claude to write each with the
   `vision`, `spec` and `stack` skills, in that order, describing the

@@ -69,7 +69,7 @@ team/              editable role prompts, skills, rules, style and shared hooks
   team/RULES.md    the team's process rules; a project's CLAUDE.md points here
   settings.json    turns the session hooks on; starter permissions
 templates/         starter files for a project: docs/WORKFLOW.md,
-                   a decision record template, and git hooks that scan for
+                   docs/REVIEW.md, a decision record template, and git hooks that scan for
                    secrets and refuse AI co-author lines
 scripts/sync.sh    copies all of the above into a project
 docs/              how it works

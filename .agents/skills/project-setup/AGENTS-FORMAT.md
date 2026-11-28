@@ -38,6 +38,8 @@ this section when the first epic's code lands.
   it is built.
 - `docs/STATUS.md`: what each epic delivered and the gaps it left.
 - `docs/WORKFLOW.md`: branches, checks, pull requests, commits.
+- `docs/REVIEW.md`: what this product's testers, reviewers and
+  designers look for, one section per role.
 - `docs/adr/`: decision records. Copy `docs/adr/0000-template.md`.
 - GitHub issues: wanted work that is not yet an epic or task.
 
@@ -65,6 +67,12 @@ or two.
 - <A rule the product never bends, drawn from the vision's principles,
   its limits and what it will not do.>
 ```
+
+"Project rules" holds only the rule itself. The longer material behind
+it, such as the invariants a tester should look for, a reviewer's
+ranking of defects, or the trust zones, goes in `docs/REVIEW.md` under
+the heading for that role. The pointer above is enough; the agents read
+that file by section name.
 
 Mark a document that does not exist yet "(to come)" in the pointer
 list, and remove the mark when it is approved.
