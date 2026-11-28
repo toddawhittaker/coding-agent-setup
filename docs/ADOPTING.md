@@ -26,8 +26,8 @@ and tells you what to install.
 ## First time
 
 ```sh
-git clone https://github.com/toddawhittaker/claude-setup.git
-cd claude-setup
+git clone https://github.com/toddawhittaker/coding-agent-setup.git
+cd coding-agent-setup
 scripts/sync.sh ../my-app        # first install defaults to Claude; choose --provider for Codex
 ```
 
@@ -114,7 +114,7 @@ changes, because replacing it would lose them. It never deletes a file.
 ## Getting updates
 
 ```sh
-cd claude-setup && git pull
+cd coding-agent-setup && git pull
 scripts/sync.sh ../my-app
 cd ../my-app && git diff          # read what changed, then commit
 ```
