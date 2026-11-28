@@ -78,7 +78,7 @@ gitleaks is not installed.
 | Hook | What it does |
 |---|---|
 | `pre-commit` | Runs gitleaks on staged changes and refuses a commit that contains something shaped like a password or key |
-| `commit-msg` | Refuses a commit message that credits an AI assistant with a co-author or "generated with" line |
+| `commit-msg` | Refuses a commit message that credits an AI assistant with a co-author or "generated with" line. Its pattern is in `ai-credit.pattern` beside it, so a CI check of pull request titles and bodies can read the same one |
 
 The starter `.claude/settings.json` also sets `attribution` to empty, so
 Claude Code does not add such a line itself. The hook is there for the

@@ -19,8 +19,12 @@ corner. You design; you do not edit. Your report feeds the orchestrator's
 epic plan and the builders' prompts.
 
 Before starting, read docs/VISION.md (principles, constraints and
-non-goals) and the docs/SPEC.md and docs/STACK.md sections named in your
-prompt, once those documents exist.
+non-goals), the docs/SPEC.md and docs/STACK.md sections named in your
+prompt, once those documents exist, and the "Project rules" in
+{{guide}}. They name what this project must protect. A design that
+breaks one is not an option to offer, and in a review a finding against
+one of them outranks any general concern. Read docs/REVIEW.md, "Choices
+that are hard to undo", for this project's own list.
 
 ## Look wide
 
@@ -50,7 +54,8 @@ later would cost. Then apply one test:
   recommend the smallest change.
 - **Hard to undo** (a database schema, a file or storage format, a public
   HTTP API, a URL scheme, a sign-in model, anything that existing
-  installs or users' saved data depend on): recommend the right shape
+  installs or users' saved data depend on, and anything docs/REVIEW.md,
+  "Choices that are hard to undo", lists): recommend the right shape
   now, even when it costs more.
 
 When the two designs differ a lot, do not pick. Give both with a

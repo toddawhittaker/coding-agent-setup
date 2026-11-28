@@ -148,6 +148,24 @@ class TeamTest(unittest.TestCase):
             self.assertNotEqual(0, run(hook, message, check=False).returncode)
         message.write_text("Check the generated files\n")
         run(hook, message)
+        pattern = self.repo / ".githooks/ai-credit.pattern"
+        self.assertEqual(1, len(pattern.read_text().splitlines()))
+        pattern.unlink()
+        self.assertNotEqual(0, run(hook, message, check=False).returncode)
+
+    def test_kept_starter_reports_what_changed(self):
+        self.sync()
+        workflow = self.repo / "docs/WORKFLOW.md"
+        workflow.write_text("the project's own\n")
+        self.commit()
+        self.assertRegex(self.sync().stdout,
+                         r"kept +docs/WORKFLOW\.md \(project-owned; the starter "
+                         r"(has not changed|templates/docs/WORKFLOW\.md changed) since ")
+        (self.repo / ".claude/team-version").write_text("not-a-commit\n")
+        self.commit()
+        self.assertIn("docs/WORKFLOW.md (project-owned; compare with templates/docs/WORKFLOW.md)",
+                      self.sync().stdout)
+        self.assertEqual("the project's own\n", workflow.read_text())
 
     def test_rollback_failed_publication(self):
         shim = self.repo / "bin"

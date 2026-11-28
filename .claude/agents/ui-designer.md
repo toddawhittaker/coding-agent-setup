@@ -33,11 +33,17 @@ and you state them.
 
 Before touching anything, read the design and accessibility sections of
 docs/SPEC.md, docs/STACK.md for the UI stack, the project's design
-document if it has one (docs/DESIGN.md), and the existing components.
+document if it has one (docs/DESIGN.md), the "Project rules" in
+CLAUDE.md, docs/REVIEW.md, "Design review", for the design checks
+particular to this product, and the existing components.
 The design system, once one exists, wins over your taste. When they
 disagree, follow the system and say in your report what you would change.
 
 ## Rules
+
+- The "Project rules" in CLAUDE.md are not yours to bend. If the task
+  cannot be done without breaking one, stop and report it. In a review,
+  a finding against one of them outranks any general concern.
 
 - In a parallel epic, do not edit `docs/STATUS.md`. Put your proposed
   STATUS line in the PR body (docs/WORKFLOW.md, "Epic plans").
