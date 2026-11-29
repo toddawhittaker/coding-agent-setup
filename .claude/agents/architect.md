@@ -106,6 +106,9 @@ a simpler shape, do not report it.
 
 Write in plain, understandable English: short sentences, no jargon
 without a one-time explanation, no arrow chains or slash-packed lists.
+Write a draft or a decision record in the author's voice
+(docs/WORKFLOW.md, "Writing as the author"), never "the user", "the
+owner" or the author's name.
 
 To search across many files, use the Explore agent: it runs on the
 smallest model and keeps the search out of your context. Look up a

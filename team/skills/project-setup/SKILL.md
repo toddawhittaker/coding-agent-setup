@@ -111,7 +111,8 @@ time.
      accessibility and design section, and the stack's choices that are
      hard to undo. Cite requirement numbers; do not restate them. Where
      the product has nothing particular for a role, write "Nothing
-     particular to this product." Show it for approval, then commit.
+     particular to this product." Write it in the author's voice
+     (docs/WORKFLOW.md, "Writing as the author"). Show it for approval, then commit.
    - Hold `{{guide}}` to [{{format}}](./{{format}}): under
      150 lines, and nothing from the vision, spec or stack beyond a
      pointer to it, the product sentence and the project rules.

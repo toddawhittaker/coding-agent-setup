@@ -150,15 +150,24 @@ conflict. It reruns its check up to twice when a failure looks like a
 flake, and escalates anything else. It never edits code to make a check
 pass.
 
+## Writing as the author
+
+Everything the team writes into this repository reads as if its author
+wrote it: commit messages, pull request titles and bodies, and every
+document, such as the vision, the spec, the stack, decision records,
+epic plans, `docs/STATUS.md` and `HANDOFF.md`. Write in the first person
+("I chose one server because…") or state the thing itself ("Move the
+check so…", "The product runs on one server because…"). Never refer to
+the author in the third person: not "the user", "the owner" or their
+name as the one who asked, decided or approved, and not "as requested".
+A person who uses the product is still "a user"; this rule is about the
+author. A squash merge copies a pull request body into the history on
+`main`, so the body is history too.
+
 ## Commit messages and pull requests
 
 Write a commit message in plain English: what changed and why, in
-complete sentences. Write it, and every pull request title and body, as
-its author would: in the first person ("I moved the check so…") or by
-describing the change itself ("Move the check so…"). Never refer to the
-author in the third person: not "the user", not their name, not "as
-requested". A squash merge copies the pull request body into the
-history on `main`, so the body is history too.
+complete sentences, and in the author's voice ("Writing as the author").
 
 A commit message credits no AI assistant: no co-author line that names
 one and no "generated with" line. The person who commits owns the

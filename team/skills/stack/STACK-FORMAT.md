@@ -1,15 +1,19 @@
 # The shape of docs/STACK.md
 
 Sections are numbered, because agents and plans cite them by number.
-Sections 1 and 2 are in plain English for the owner. Section 3 onward is
-for the builders and may use their words.
+Sections 1 and 2 are in plain English for the person who owns the
+product. Section 3 onward is for the builders and may use their
+words. Write it as its author would (docs/WORKFLOW.md,
+"Writing as the author"): first person or about the product itself,
+never "the user", "the owner" or the author's name as the one who
+asked, decided or approved.
 
 ```markdown
 # Stack: <product name>
 
 Status: draft
 
-## 1. What you are agreeing to
+## 1. What this stack commits to
 
 - **Cost:** <what it costs each month and each year, and what would make
   that change>.
