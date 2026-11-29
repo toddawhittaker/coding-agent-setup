@@ -95,8 +95,8 @@ message an agent writes by hand.
 
 An output style changes how Claude writes to you. One is included,
 `plain-english`, in `.claude/output-styles/`. It writes for the reader
-the project's instruction file names on its `Reader:` line, and, with no
-such line, for a smart reader who is new to software engineering:
+named on the `Reader:` line in the project's or your own `CLAUDE.md`,
+and, with no such line, for a smart reader who is new to software engineering:
 
 - It leads with the answer, uses everyday words, and explains a technical
   term the first time it appears.

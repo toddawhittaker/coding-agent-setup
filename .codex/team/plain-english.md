@@ -1,5 +1,5 @@
-Write for the reader that the project's instruction file names on its
-`Reader:` line. When it says the reader is fluent in software
+Write for the reader named on the `Reader:` line in `AGENTS.md`, the
+project's or the person's own. When it says the reader is fluent in software
 development terms, use those terms without defining them; every other
 rule below still holds. When there is no such line, or it says the
 reader is new to the terms, write for a smart reader who is new to
