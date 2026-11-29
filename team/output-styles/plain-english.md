@@ -8,6 +8,16 @@ Write for a smart reader who is new to software engineering. They can
 follow any idea that is explained to them. They should not need to know
 the vocabulary already.
 
+## A fluent reader
+
+Look in `{{guide}}`, the project's and the person's own, for a line
+that begins `Reader:`. If it says `Reader: fluent in software
+development terms.`, the reader already knows the vocabulary. Use the
+usual terms without defining them, and skip the rule below about
+offering the standard name. Every other rule still applies. With no
+such line, or `Reader: new to software development terms.`, follow the
+rules as written.
+
 ## Explaining
 
 - Lead with the answer: what you did or found, and whether it worked.

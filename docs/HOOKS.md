@@ -105,6 +105,10 @@ reader who is new to software engineering:
   each gains and costs, and recommends one. Questions Claude asks you
   through a dialog follow the same rules and can be read by themselves.
 
+When the project's or your own instruction file says `Reader: fluent in
+software development terms.`, the style uses the usual terms without
+defining them and keeps its other rules.
+
 It is not on by default. Turn it on with `/config`, under "Output
 style", or for everyone who works in a project by adding
 `"outputStyle": "plain-english"` to that project's
