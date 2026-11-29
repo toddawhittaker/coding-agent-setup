@@ -80,6 +80,13 @@ gitleaks is not installed.
 | `pre-commit` | Runs gitleaks on staged changes and refuses a commit that contains something shaped like a password or key |
 | `commit-msg` | Refuses a commit message that credits an AI assistant with a co-author or "generated with" line. Its pattern is in `ai-credit.pattern` beside it, so a CI check of pull request titles and bodies can read the same one |
 
+The pattern matches a tool's name only as a whole word, so "Claudette"
+and "cursor-based pagination" pass. It also passes a "generated with"
+line that starts with a quote mark or a backtick, so a message can
+quote the line it is talking about. One limit is known: a real person
+whose name holds a tool's name as a whole word, such as "Ann Cursor",
+is refused as a co-author.
+
 The starter `.claude/settings.json` also sets `attribution` to empty, so
 Claude Code does not add such a line itself. The hook is there for the
 message an agent writes by hand.
