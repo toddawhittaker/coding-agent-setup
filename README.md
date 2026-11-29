@@ -159,9 +159,11 @@ password or key, and one refuses a message that credits an AI assistant.
 ## The output style
 
 An output style changes how Claude writes to you.
-[plain-english](.claude/output-styles/plain-english.md) is written for a
-smart reader who is new to software engineering: it leads with the
-answer, explains each technical term the first time, and gives choices
+[plain-english](.claude/output-styles/plain-english.md) writes for the reader
+on the `Reader:` line in the project's or your own
+`CLAUDE.md`, or with none for a smart reader new to
+software engineering: it leads with the answer, explains each technical
+term the first time for a new reader, and gives choices
 with a recommendation. It is off by default. Use `/config` in Claude. For
 Codex, add “Follow .codex/team/plain-english.md for user-facing replies”
 to the Codex entry in your project instructions.
