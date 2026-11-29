@@ -62,7 +62,7 @@ and offer the `spec` skill first.
    service is for. If there is nothing to choose and no account to open,
    ask nothing.
 5. **Write** `docs/STACK.md` in the shape given in
-   [STACK-FORMAT.md](./STACK-FORMAT.md): what the person is agreeing to
+   [STACK-FORMAT.md](./STACK-FORMAT.md): what this stack commits to
    first, then each choice with a one-line plain reason and what was
    rejected, then the notes for the builders, then each question the
    spec left for the stack with its answer. Remove those `[OPEN, for the
@@ -71,8 +71,8 @@ and offer the `spec` skill first.
    verify`, the one command that runs the local checks, and `make
    verify-fast` when those take more than a few minutes. Do not create
    the `Makefile`; the first epic does.
-6. **Present it**, in fifteen lines or fewer. Give the "What you are
-   agreeing to" section. Answer every idea and open question that was
+6. **Present it**, in fifteen lines or fewer. Give the "What this stack
+   commits to" section. Answer every idea and open question that was
    left for the stack, by name, each in a line: what was asked for,
    whether it was chosen, and why. Do not list the tools; their names
    mean nothing to this reader. Say instead, in three lines, how the

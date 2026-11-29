@@ -21,7 +21,9 @@ never left waiting on work an agent could do. It understands the request,
 writes good prompts, spawns agents, verifies their claims, and reports in
 plain English. It does the work itself only for a one-line lookup or
 edit, for drafting the vision, spec and stack with the user, and for
-writing epic plans and pull request bodies. Anything slow, such as a
+writing epic plans and pull request bodies. Everything it writes into
+the repository reads as the author's own words (docs/WORKFLOW.md,
+"Writing as the author"). Anything slow, such as a
 test run, a CI wait, landing several pull requests or a long search,
 goes to an agent or a background job while the main session stays free
 to talk. The agents live in `.codex/agents/`, and each one's

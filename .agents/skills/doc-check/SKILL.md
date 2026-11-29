@@ -39,6 +39,10 @@ through the skill that owns each document.
      something was decided has drifted in and belongs in another
      document. "Where the project stands" is the one exception until the
      code exists. Each project rule agrees with the vision.
+   - **Voice.** Each document reads as its author's own words
+     (docs/WORKFLOW.md, "Writing as the author"). Flag any line that
+     calls the author "the user", "the owner" or by name as the one who
+     asked, decided or approved.
    - **Left open.** Every `[OPEN` mark, including `[OPEN, for the
      stack: ...]`, and every assumption.
 3. **Check the report yourself.** Open the sections it cites and drop

@@ -28,7 +28,8 @@ as a step by itself.
 2. **Design (feature epics only).** Run architect before writing the plan.
    Fix batches skip this.
 3. **Plan.** Write `docs/EPIC-<n>.md` (tasks, owner agent, model, files
-   each task may touch, issues it closes) and land it on the epic branch
+   each task may touch, issues it closes), in the author's voice
+   (docs/WORKFLOW.md, "Writing as the author"), and land it on the epic branch
    through a plan PR. In the first epic there is no `make verify` yet,
    so that plan PR's check is a read of its diff. In that epic, give the
    task that creates the `Makefile` the commands and local development
@@ -150,8 +151,8 @@ as a step by itself.
     change the closing task proposed, for the user to approve, and carry
     a `Fixes #N` line for each issue the epic closes: GitHub closes an
     issue only from a PR into the default branch. Write it in the
-    author's voice (WORKFLOW.md, "Commit messages and pull requests"). Keep the body in the
-    scratchpad and create the PR with `gh pr create --base main
+    author's voice (WORKFLOW.md, "Writing as the author"). Keep the
+    body in the scratchpad and create the PR with `gh pr create --base main
     --body-file <path>`. Where the project has CI, read its full run on
     the PR yourself; a failure becomes a fix task.
 15. **Stop.** Report the PR and, where the project has CI, the time of
@@ -222,9 +223,9 @@ docs/EPIC-<n>.md on the epic branch; read your task's row.
   epic/<n>-<name> --body-file <path>`. Body: `Refs #N`, the SPEC.md
   and STACK.md sections served, how it was verified, the STATUS line.
   Do not merge.
-- Write commit messages and the PR body in the author's voice
-  (docs/WORKFLOW.md, "Commit messages and pull requests"), never "the
-  user" or the author's name.
+- Write commit messages, the PR body and any document in the author's
+  voice (docs/WORKFLOW.md, "Writing as the author"), never "the user",
+  "the owner" or the author's name.
 - Stay inside your listed files; name any exception in the report.
 - Never touch a real deployment or a container you did not create.
 - If a choice is left open, stop and report it rather than guessing.

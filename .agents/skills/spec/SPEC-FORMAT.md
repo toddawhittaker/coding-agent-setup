@@ -1,7 +1,10 @@
 # The shape of docs/SPEC.md
 
 Plain English. No tools named. Sections and requirements are numbered,
-because agents, plans and commits cite them by number.
+because agents, plans and commits cite them by number. Write it as its author would (docs/WORKFLOW.md,
+"Writing as the author"): first person or about the product itself,
+never "the user", "the owner" or the author's name as the one who
+asked, decided or approved.
 
 ```markdown
 # Spec: <product name>
@@ -10,10 +13,9 @@ Status: draft
 
 ## How to read this
 
-Sections 1 and 5 are the owner's to judge: what the product does, and in
-what order it is built. Sections 2 to 4 are written for the builders
-from the owner's answers. Section 6 lists what was assumed and what is
-still open.
+Sections 1 and 5 say what the product does and in what order it is
+built. Sections 2 to 4 are written for the builders. Section 6 lists
+what was assumed and what is still open.
 
 Words used here: **P0** is a must-have, with no first usable version
 without it; **P1** is a should-have; **P2** is for later. An **epic** is

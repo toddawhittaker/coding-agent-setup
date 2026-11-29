@@ -1,6 +1,9 @@
 # The shape of docs/VISION.md
 
-One page. Plain English. No features and no tools.
+One page. Plain English. No features and no tools. Write it as its author would (docs/WORKFLOW.md,
+"Writing as the author"): first person or about the product itself,
+never "the user", "the owner" or the author's name as the one who
+asked, decided or approved.
 
 ```markdown
 # Vision: <product name>
@@ -36,7 +39,7 @@ of reason each.
 
 ## Ideas for later
 
-Features and tools the person asked for that do not belong in a vision.
+Features and tools that came up but do not belong in a vision.
 Each has the need behind it and where it will be decided: "the spec" for
 a feature, "the stack" for a tool.
 
